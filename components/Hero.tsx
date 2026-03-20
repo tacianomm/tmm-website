@@ -30,7 +30,7 @@ const Hero: React.FC = () => {
             Bridging the gap between technology, business strategy, and user experience.
           </p>
 
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
              <Link
               to="/work"
               className="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-700 md:py-4 md:text-lg transition-all shadow-lg hover:shadow-indigo-500/30"
@@ -44,6 +44,7 @@ const Hero: React.FC = () => {
             >
               Contact Me
             </Link>
+            <a className="gumroad-button" href="https://tacianom.gumroad.com/l/product-consulting" data-gumroad-overlay-checkout="true">Buy on</a>
           </div>
         </motion.div>
       </div>

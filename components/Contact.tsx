@@ -1,9 +1,36 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import SectionWrapper from './SectionWrapper';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { SOCIALS } from '../constants';
 
 const Contact: React.FC = () => {
+  useEffect(() => {
+    // Function to inject the Sender.net script
+    const initSender = () => {
+      (function (s: any, e: Document, n: string, d: string, er: string) {
+        s['Sender'] = er;
+        s[er] = s[er] || function () {
+          (s[er].q = s[er].q || []).push(arguments)
+        }, s[er].l = 1 * (new Date() as any);
+        var a = e.createElement(n) as HTMLScriptElement,
+            m = e.getElementsByTagName(n)[0];
+        a.async = true;
+        a.src = d;
+        if (m && m.parentNode) {
+            m.parentNode.insertBefore(a, m)
+        }
+      })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+      
+      // Initialize the specific form
+      (window as any).sender('135c4561a75487');
+    };
+
+    // Use a small timeout to ensure the DOM element with data-sender-form-id is fully rendered by React
+    const timer = setTimeout(initSender, 200);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <SectionWrapper id="contact">
       <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
@@ -45,20 +72,20 @@ const Contact: React.FC = () => {
                  ))}
                </div>
             </div>
+
+            <div className="mt-12">
+               <p className="text-sm text-indigo-200 mb-4 uppercase tracking-wider font-semibold">Consulting</p>
+               <a className="gumroad-button" href="https://tacianom.gumroad.com/l/product-consulting" data-gumroad-overlay-checkout="true">Buy on</a>
+            </div>
           </div>
 
           <div className="p-10 flex items-center justify-center">
-             <div className="text-center">
-                <h3 className="text-2xl font-bold text-slate-900 mb-4">Send me a message</h3>
-                <p className="text-slate-600 mb-8">
-                    Interested in collaborating or have a question?
+             <div className="w-full">
+                <h3 className="text-2xl font-bold text-slate-900 mb-4">Send a Message</h3>
+                <p className="text-slate-600 mb-6">
+                    Enter your email below to get in touch or subscribe to updates.
                 </p>
-                <a 
-                    href="mailto:tacianomm@gmail.com" 
-                    className="inline-block w-full py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors"
-                >
-                    Email Me Directly
-                </a>
+                <div style={{ textAlign: 'left', minHeight: '300px' }} className="sender-form-field" data-sender-form-id="dL9zqg"></div>
              </div>
           </div>
         </div>

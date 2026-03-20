@@ -62,21 +62,26 @@ const About: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-10">
-             <h3 className="text-xl font-semibold text-slate-900 mb-4">Connect on Social Media</h3>
-             <div className="flex gap-4">
-                {SOCIALS.map((social) => (
-                  <a 
-                    key={social.platform}
-                    href={social.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-3 bg-white border border-slate-200 rounded-full text-slate-600 hover:text-indigo-600 hover:border-indigo-600 hover:shadow-md transition-all"
-                    title={social.platform}
-                  >
-                    {getIcon(social.platform)}
-                  </a>
-                ))}
+          <div className="mt-10 flex flex-col sm:flex-row gap-8 items-start sm:items-center justify-between">
+             <div>
+               <h3 className="text-xl font-semibold text-slate-900 mb-4">Connect on Social Media</h3>
+               <div className="flex gap-4">
+                  {SOCIALS.map((social) => (
+                    <a 
+                      key={social.platform}
+                      href={social.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-3 bg-white border border-slate-200 rounded-full text-slate-600 hover:text-indigo-600 hover:border-indigo-600 hover:shadow-md transition-all"
+                      title={social.platform}
+                    >
+                      {getIcon(social.platform)}
+                    </a>
+                  ))}
+               </div>
+             </div>
+             <div className="pt-2 sm:pt-8">
+               <a className="gumroad-button" href="https://tacianom.gumroad.com/l/product-consulting" data-gumroad-overlay-checkout="true">Buy on</a>
              </div>
           </div>
         </div>

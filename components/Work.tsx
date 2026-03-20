@@ -9,7 +9,8 @@ const Work: React.FC = () => {
     <SectionWrapper id="work">
       <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Professional Experience</h2>
-        <p className="mt-4 text-xl text-slate-600">A track record of scaling products and leading teams.</p>
+        <p className="mt-4 text-xl text-slate-600 mb-8">A track record of scaling products and leading teams.</p>
+        <a className="gumroad-button" href="https://tacianom.gumroad.com/l/product-consulting" data-gumroad-overlay-checkout="true">Buy on</a>
       </div>
 
       <div className="space-y-8">

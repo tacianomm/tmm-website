@@ -8,7 +8,8 @@ const Projects: React.FC = () => {
     <SectionWrapper id="projects">
       <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Featured Projects</h2>
-        <p className="mt-4 text-xl text-slate-600">Innovation, Research, and Development.</p>
+        <p className="mt-4 text-xl text-slate-600 mb-8">Innovation, Research, and Development.</p>
+        <a className="gumroad-button" href="https://tacianom.gumroad.com/l/product-consulting" data-gumroad-overlay-checkout="true">Buy on</a>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
