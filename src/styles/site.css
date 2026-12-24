@@ -7,7 +7,8 @@
 .b-phone{display:none}
 /* Hero layers drift with the pointer (Motion.tsx sets --px and --py, each from -0.5 to 0.5) */
 .b-main #top .fxw{translate:calc(var(--px,0) * -26px) calc(var(--py,0) * -18px)}
-.b-main #top .cl{translate:calc(var(--px,0) * 14px) calc(var(--py,0) * 10px)}
+/* on each tile, not on their wrapper: a moved wrapper would become the box the tiles are placed in and collapse the cloud */
+.b-main #top .ft{transform:translate(calc(var(--px,0) * 14px),calc(var(--py,0) * 10px))}
 .b-main #top .pt{translate:calc(var(--px,0) * 30px) calc(var(--py,0) * 22px)}
 .board .pg>*{min-width:0}
 /* Menu for phones and tablets */
@@ -37,13 +38,13 @@ html.menu-open{overflow:hidden}
   .board .pg>div:first-child:has(>nav){height:68px!important}
   .board nav{left:20px!important;right:20px!important;top:22px!important}
   .board nav>div,.board nav>a.m{display:none!important}
-  /* Sections: one column, breathing room */
+  /* Sections: one column, breathing room. Style-text selectors must match both spellings: the server writes "display:flex", and once a script touches an element the browser rewrites it as "display: flex". */
   .board .pg>section{padding:64px 20px 56px!important}
   .board .pg>section:first-of-type{padding-top:36px!important}
   .board [style*="grid-template-columns"],.board .ch,.board .blk{grid-template-columns:minmax(0,1fr)!important}
   .board .ch{gap:28px!important;padding:44px 0!important}
   .board .blk{gap:12px!important}
-  .board [style*="display:flex"]:not([style*="flex-direction:column"]):not(nav):not(.ni):not(.pill):not(.tk):not(.sk){flex-wrap:wrap!important}
+  .board :is([style*="display:flex"],[style*="display: flex"]):not([style*="flex-direction:column"]):not([style*="flex-direction: column"]):not(nav):not(.ni):not(.pill):not(.tk):not(.sk){flex-wrap:wrap!important}
   .board [style*="max-width"]:not(img){max-width:100%!important}
   .board .b{font-size:15.5px!important;max-width:100%!important}
   .board .pg .m{font-size:10.5px}
@@ -115,9 +116,9 @@ html.menu-open{overflow:hidden}
   .b-contact .cc>span:first-child{width:40px!important}
   .b-contact .cc>span:first-child svg{width:17px!important;height:17px!important}
   /* About: the three framed photos keep their overlap, sized to the column */
-  .b-about .rv[style*="aspect-ratio:40 / 34"]{margin-top:10px}
-  .b-about .rv[style*="aspect-ratio:40 / 34"]>div:nth-child(1){width:42.5%}
-  .b-about .rv[style*="aspect-ratio:40 / 34"]>div:nth-child(2){width:50%}
-  .b-about .rv[style*="aspect-ratio:40 / 34"]>div:nth-child(3){width:57.5%}
-  .b-about .rv[style*="aspect-ratio:40 / 34"]>div>.dg{display:block;width:100%!important}
+  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]{margin-top:10px}
+  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]>div:nth-child(1){width:42.5%}
+  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]>div:nth-child(2){width:50%}
+  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]>div:nth-child(3){width:57.5%}
+  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]>div>.dg{display:block;width:100%!important}
 }
