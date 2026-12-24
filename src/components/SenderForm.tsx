@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 type SenderWindow = Window & { Sender?: string; sender?: { (...args: unknown[]): void; q?: unknown[]; l?: number } };
 
-/** The Sender.net sign-up form from the current site (same account and form ids). T-273: replace with a more modern tool. */
+/** The Sender.net sign-up form from the current site (same account and form ids). T-276: replace with a more modern tool. */
 export default function SenderForm() {
   useEffect(() => {
     const w = window as SenderWindow;
