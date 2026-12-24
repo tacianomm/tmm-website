@@ -3,7 +3,20 @@
 .b-project .pstats .ni svg{stroke-width:1.7}
 .board .pill.is-off{opacity:.5;cursor:default}
 .board .pill.is-off:hover{background:transparent;color:inherit}
-.sender-form-field{margin-top:.6cqw}
+.b-phone .h1{text-wrap:balance;margin:0}
+/* Page titles on the inner pages rise out of a mask, as the home headline does line by line */
+@keyframes h1in{from{clip-path:inset(0 0 100% 0);translate:0 .42em}to{clip-path:inset(-.3em -1em -.5em -1em);translate:0 0}}
+.board h1.k:not(:has(.ln)):not(.rv){animation:h1in 1s var(--ease-out) .12s both}
+/* Contact form: the drawn field and button as real controls */
+.b-contact .cf{margin:0}
+.b-contact input.fi{font-family:inherit;color:var(--bone);outline:none;transition:border-color .32s cubic-bezier(.4,0,.2,1),box-shadow .32s cubic-bezier(.4,0,.2,1)}
+.b-contact input.fi::placeholder{color:#8FA9A8;opacity:1}
+.b-contact input.fi:focus-visible{border-color:var(--mint);box-shadow:0 0 0 3px rgba(159,229,204,.2)}
+.b-contact button.pill{font-family:inherit;line-height:inherit;cursor:pointer}
+.b-contact button.pill:disabled{cursor:default;opacity:.75}
+.b-contact .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.b-contact .cf-msg{min-height:1.5em;margin:1cqw 0 0;color:var(--mint)}
+.b-contact .cf-msg a{text-decoration:underline;text-underline-offset:3px}
 .b-phone{display:none}
 /* Hero layers drift with the pointer (Motion.tsx sets --px and --py, each from -0.5 to 0.5) */
 .b-main #top .fxw{translate:calc(var(--px,0) * -26px) calc(var(--py,0) * -18px)}
@@ -12,19 +25,26 @@
 .b-main #top .pt{translate:calc(var(--px,0) * 30px) calc(var(--py,0) * 22px)}
 .board .pg>*{min-width:0}
 /* Menu for phones and tablets */
-.mm{display:none}
+.mm{display:block}
+/* Desktop: the top nav scrolls away with the page, so the Menu button fades in once it is out of sight (MobileMenu sets .past) */
+@media (min-width:861px){
+  .mm-btn{right:2.2vw!important;top:18px!important;opacity:0;pointer-events:none;translate:0 -10px;transition:opacity .32s var(--ease-std),translate .6s var(--ease-out),background .32s var(--ease-std),color .32s var(--ease-std)}
+  .mm.past .mm-btn,.mm.on .mm-btn{opacity:1;pointer-events:auto;translate:0 0}
+  .mm-btn:hover{background:var(--bone);color:var(--navy)}
+  .mm-panel{padding-left:max(24px,9vw)!important}
+}
 .mm-btn{position:fixed;right:16px;top:14px;z-index:60;font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bone);background:rgba(6,17,28,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(159,229,204,.5);border-radius:99px;padding:11px 16px;cursor:pointer}
-.mm-panel{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:84px 24px 40px;background:radial-gradient(120vmax 80vmax at 100% 0,rgba(27,116,108,.5),transparent 60%),#06111C;clip-path:circle(0 at calc(100% - 48px) 34px);transition:clip-path .7s var(--ease-io);visibility:hidden}
-.mm.on .mm-panel{clip-path:circle(150vmax at calc(100% - 48px) 34px);visibility:visible}
-.mm-panel a{display:flex;align-items:baseline;gap:14px;font:800 clamp(34px,10.5vw,64px)/1.02 'Tektur','Archivo',sans-serif;font-stretch:75%;text-transform:uppercase;color:var(--bone);text-decoration:none;opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease-out),transform .6s var(--ease-out),color .2s}
+.mm-panel{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:84px 24px 40px;background:radial-gradient(120vmax 80vmax at 100% 0,rgba(27,116,108,.5),transparent 60%),#06111C;clip-path:circle(0 at calc(100% - 48px) 34px);transition:clip-path .7s var(--ease-io),visibility 0s .7s;visibility:hidden}
+.mm.on .mm-panel{clip-path:circle(150vmax at calc(100% - 48px) 34px);visibility:visible;transition:clip-path .7s var(--ease-io),visibility 0s}
+/* width set through font-variation-settings: the build tool folds font-stretch into the font shorthand as a percentage, which browsers reject, and the whole font line was dropped */
+.mm-panel a{display:flex;align-items:baseline;gap:14px;font:800 clamp(34px,10.5vw,64px)/1.02 'Tektur','Archivo',sans-serif;font-variation-settings:"wdth" 75;text-transform:uppercase;color:var(--bone);text-decoration:none;opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease-out),transform .6s var(--ease-out),color .2s}
 .mm.on .mm-panel a{opacity:1;transform:none}
 .mm-panel a:hover,.mm-panel a:focus-visible{color:var(--mint)}
-.mm-panel a span{font:500 11px/1 'JetBrains Mono',monospace;color:var(--mint);font-stretch:100%}
+.mm-panel a span{font:500 11px/1 'JetBrains Mono',monospace;color:var(--mint);font-variation-settings:normal}
 .mm-panel p{margin:26px 0 0;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#8FA9A8}
 html.menu-open{overflow:hidden}
 
 @media (max-width:860px){
-  .mm{display:block}
   .board .pg>*{max-width:100%;box-sizing:border-box}
   .board .pg>section{overflow-x:clip}
   .board .pg{overflow-x:clip}
@@ -115,6 +135,14 @@ html.menu-open{overflow:hidden}
   .b-contact .cc{grid-template-columns:40px minmax(0,1fr)!important;gap:14px!important;padding:14px 0!important}
   .b-contact .cc>span:first-child{width:40px!important}
   .b-contact .cc>span:first-child svg{width:17px!important;height:17px!important}
+  /* Contact form: roomier panel, and a 16 px field so iOS does not zoom on focus */
+  .b-contact .rv:has(>.cf){padding:22px 20px 16px!important;border-radius:16px!important}
+  .b-contact .rv:has(>.cf) h2{font-size:26px!important}
+  .b-contact .rv:has(>.cf) .b{margin:8px 0 16px!important}
+  .b-contact .cf label{margin-bottom:8px!important}
+  .b-contact input.fi{padding:14px 16px!important;font-size:16px!important;border-radius:10px!important}
+  .b-contact .cf button.pill{margin-top:12px!important;padding:14px 18px!important}
+  .b-contact .cf-msg{margin-top:10px}
   /* About: the three framed photos keep their overlap, sized to the column */
   .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]{margin-top:10px}
   .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]>div:nth-child(1){width:42.5%}

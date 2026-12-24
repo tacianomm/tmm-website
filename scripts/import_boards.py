@@ -42,6 +42,12 @@ def patch(key, body):
     body = body.replace('<a href="/">[ How I work ]</a>', '<a href="/#how">[ How I work ]</a>')
     body, n = re.subn(r'<a class="pill" href="#top">(<svg.*?</svg>)Resume</a>', r'<span class="pill is-off" title="Resume PDF coming soon">\1Resume</span>', body, flags=re.S)
     if key == 'work':
+        # the page title is the page's one h1 (the board drew it as an h2)
+        body, n = re.subn(r'<h2( class="k rv"[^>]*max-width: 60cqw">.*?)</h2>', r'<h1\1</h1>', body, count=1, flags=re.S); assert n == 1
+    if key == 'phone':
+        # the phone hero repeats the home headline: keep one h1 in the document, give this copy the same role for screen readers
+        body, n = re.subn(r'<h1 class="k"([^>]*)>(.*?)</h1>', r'<div role="heading" aria-level="1" class="k h1"\1>\2</div>', body, count=1, flags=re.S); assert n == 1
+    if key == 'work':
         for slug in ['global-banks','ai-for-1-2m-users','mortgage-api','marketplace-300k','joinerii']:
             old = 'href="#work" style="margin-top: 1.6cqw">Open the full story'; assert old in body
             body = body.replace(old, 'href="/work/%s" style="margin-top: 1.6cqw">Open the full story' % slug, 1)

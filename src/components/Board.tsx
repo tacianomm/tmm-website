@@ -3,7 +3,7 @@ import path from 'node:path';
 import Link from 'next/link';
 import parse, { attributesToProps, domToReact, Element, type DOMNode, type HTMLReactParserOptions } from 'html-react-parser';
 import manifest from '../../content/img-manifest.json';
-import SenderForm from './SenderForm';
+import ContactForm from './ContactForm';
 
 type Img = { w: number; h: number; widths: number[] };
 const images = manifest as Record<string, Img>;
@@ -42,7 +42,7 @@ export function renderHtml(html: string) {
       if (node.name === 'a' && /^https?:/.test(node.attribs.href ?? '')) {
         return <a {...attributesToProps(node.attribs)} target="_blank" rel="noopener noreferrer">{domToReact(node.children as DOMNode[], options)}</a>;
       }
-      if (node.name === 'div' && 'data-sender-form' in node.attribs) return <SenderForm />;
+      if (node.name === 'div' && 'data-sender-form' in node.attribs) return <ContactForm />;
     },
   };
   return parse(html, options);
