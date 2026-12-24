@@ -43,10 +43,11 @@ html.menu-open{overflow:hidden}
   .board [style*="grid-template-columns"],.board .ch,.board .blk{grid-template-columns:minmax(0,1fr)!important}
   .board .ch{gap:28px!important;padding:44px 0!important}
   .board .blk{gap:12px!important}
-  .board [style*="display:flex"]:not(nav):not(.ni):not(.pill):not(.tk):not(.sk){flex-wrap:wrap!important}
+  .board [style*="display:flex"]:not([style*="flex-direction:column"]):not(nav):not(.ni):not(.pill):not(.tk):not(.sk){flex-wrap:wrap!important}
   .board [style*="max-width"]:not(img){max-width:100%!important}
   .board .b{font-size:15.5px!important;max-width:100%!important}
-  .board .m{font-size:10.5px}
+  .board .pg .m{font-size:10.5px}
+  .b-awards .gcp .m{font-size:9.5px!important}
   .board .lap,.board .mon{width:min(100%,520px)!important}
   .board .ph{width:26%!important;border-width:3px;border-radius:14px}
   .board .ch .dg{width:auto!important;flex:1 1 28%!important}
@@ -106,4 +107,17 @@ html.menu-open{overflow:hidden}
   .b-education .bp .skc{white-space:normal!important;padding:7px 12px!important;font-size:12.5px}
   .b-education .bp .pjc{flex:1 1 100%;padding:12px 14px!important;margin-top:6px}
   .b-education .bp .pjc .k{font-size:17px!important}
+  /* Icons sized in cqw shrink to dots on a phone: give them a floor */
+  .board:not(.b-phone) .pg :is(p,a,span,h2,h3,div)>svg[style*="cqw"]{min-width:14px;min-height:14px}
+  .b-main .sat svg,.b-main .orb2 svg{min-width:0;min-height:0}
+  /* Contact: icon rings */
+  .b-contact .cc{grid-template-columns:40px minmax(0,1fr)!important;gap:14px!important;padding:14px 0!important}
+  .b-contact .cc>span:first-child{width:40px!important}
+  .b-contact .cc>span:first-child svg{width:17px!important;height:17px!important}
+  /* About: the three framed photos keep their overlap, sized to the column */
+  .b-about .rv[style*="aspect-ratio:40 / 34"]{margin-top:10px}
+  .b-about .rv[style*="aspect-ratio:40 / 34"]>div:nth-child(1){width:42.5%}
+  .b-about .rv[style*="aspect-ratio:40 / 34"]>div:nth-child(2){width:50%}
+  .b-about .rv[style*="aspect-ratio:40 / 34"]>div:nth-child(3){width:57.5%}
+  .b-about .rv[style*="aspect-ratio:40 / 34"]>div>.dg{display:block;width:100%!important}
 }
