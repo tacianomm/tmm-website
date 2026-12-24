@@ -5,6 +5,10 @@
 .board .pill.is-off:hover{background:transparent;color:inherit}
 .sender-form-field{margin-top:.6cqw}
 .b-phone{display:none}
+/* Hero layers drift with the pointer (Motion.tsx sets --px and --py, each from -0.5 to 0.5) */
+.b-main #top .fxw{translate:calc(var(--px,0) * -26px) calc(var(--py,0) * -18px)}
+.b-main #top .cl{translate:calc(var(--px,0) * 14px) calc(var(--py,0) * 10px)}
+.b-main #top .pt{translate:calc(var(--px,0) * 30px) calc(var(--py,0) * 22px)}
 .board .pg>*{min-width:0}
 /* Menu for phones and tablets */
 .mm{display:none}
@@ -20,7 +24,8 @@ html.menu-open{overflow:hidden}
 
 @media (max-width:860px){
   .mm{display:block}
-  .board .pg>*{max-width:100%}
+  .board .pg>*{max-width:100%;box-sizing:border-box}
+  .board .pg>section{overflow-x:clip}
   .board .pg{overflow-x:clip}
   .board .pg{--kmin:5.4px}
   /* Home: the drawn phone hero replaces the desktop hero */
@@ -70,4 +75,35 @@ html.menu-open{overflow:hidden}
   .b-main .sat span{padding:3px 8px!important;gap:5px!important;font-size:9.5px}
   .b-main .sat svg{width:10px!important;height:10px!important}
   .b-main .pf{max-width:100%!important;margin-top:10px!important;padding:2px 6px!important;font-size:12.5px!important}
+  /* Timeline: the winding line becomes one vertical line */
+  .b-timeline .tm{padding-top:20px!important}
+  .b-timeline .tm>div{aspect-ratio:auto!important;display:flex;flex-direction:column;gap:26px;border-left:2px solid rgba(159,229,204,.45);padding-left:24px;margin-left:6px}
+  .b-timeline .tm>div>svg{display:none}
+  .b-timeline .tm>div>.rv{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;right:auto!important;width:auto!important;margin:0!important}
+  .b-timeline .ws::before{content:"";position:absolute;left:-32px;top:9px;width:12px;height:12px;border-radius:50%;background:#9FE5CC;box-shadow:0 0 0 5px rgba(159,229,204,.18)}
+  .b-timeline .tm .dg{display:block;width:min(100%,300px)!important}
+  .b-timeline .ws .b{font-size:14.5px!important}
+  /* Awards: every row becomes one column */
+  .b-awards .gaw,.b-awards .gch,.b-awards .gtm{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;padding:34px 0!important}
+  .b-awards .gaw.rvs .gtx,.b-awards .gch.rvs .grw{order:0!important}
+  .b-awards .gpp{height:62vw!important}
+  .b-awards .gsl{width:62px!important}
+  .b-awards .gsl.big{width:84px!important}
+  .b-awards .grw{justify-self:start;margin:10px 0 0 14px}
+  .b-awards .grd{width:44vw!important}
+  .b-awards .gcp{width:64px!important}
+  .b-awards .gto:nth-child(2){margin-top:0!important}
+  .b-awards .gto .b{max-width:100%!important}
+  .b-awards .gtc{padding:8px 14px!important;gap:8px!important}
+  .b-awards .gbk{height:230px!important}
+  .b-awards :not(.gpp)>.dg{width:44vw!important}
+  .b-awards .stg{white-space:normal!important}
+  .b-awards .li{min-width:0}
+  /* Education: the skills map becomes three lists; a tap still lights up the matching cards */
+  .b-education .bp{aspect-ratio:auto!important;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+  .b-education .bp>svg{display:none}
+  .b-education .bp>*{position:static!important;translate:none!important;width:auto!important;left:auto!important;top:auto!important}
+  .b-education .bp .skc{white-space:normal!important;padding:7px 12px!important;font-size:12.5px}
+  .b-education .bp .pjc{flex:1 1 100%;padding:12px 14px!important;margin-top:6px}
+  .b-education .bp .pjc .k{font-size:17px!important}
 }

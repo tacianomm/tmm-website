@@ -49,6 +49,20 @@ export default function Motion() {
         ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.to(state, { v: value, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = fmt(state.v); }, onComplete: () => { el.textContent = text; } }) });
       });
     });
+    // Timeline: the winding line draws as the page scrolls
+    const lines = gsap.context(() => {
+      document.querySelectorAll<SVGPathElement>('path.wl').forEach((path) => {
+        const len = path.getTotalLength();
+        gsap.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: path.closest('section'), start: 'top 70%', end: 'bottom 90%', scrub: 0.6 } });
+      });
+    });
+    // Hero: layers drift a little with the pointer
+    const hero = document.querySelector<HTMLElement>('.b-main #top');
+    const drift = { x: 0, y: 0 };
+    const toX = gsap.quickTo(drift, 'x', { duration: 1.2, ease: 'power3.out', onUpdate: () => hero?.style.setProperty('--px', drift.x.toFixed(4)) });
+    const toY = gsap.quickTo(drift, 'y', { duration: 1.2, ease: 'power3.out', onUpdate: () => hero?.style.setProperty('--py', drift.y.toFixed(4)) });
+    const onMove = (e: PointerEvent) => { if (!hero || !fine) return; const r = hero.getBoundingClientRect(); if (r.bottom < 0) return; toX((e.clientX - r.left) / r.width - 0.5); toY((e.clientY - r.top) / r.height - 0.5); };
+    window.addEventListener('pointermove', onMove, { passive: true });
     // Loops rest off screen
     const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('offscreen', !e.isIntersecting)), { rootMargin: '200px 0px' });
     document.querySelectorAll('.board section, .board footer, .board > div > div').forEach((s) => io.observe(s));
@@ -68,7 +82,8 @@ export default function Motion() {
     return () => {
       window.removeEventListener('load', onLoad);
       document.removeEventListener('click', onTap, true);
-      io.disconnect(); ctx.revert();
+      window.removeEventListener('pointermove', onMove);
+      io.disconnect(); ctx.revert(); lines.revert();
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
     };
