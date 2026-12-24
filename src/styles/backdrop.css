@@ -1,0 +1,14 @@
+/* Backgrounds in code: a slow aurora fixed behind the page, grain and a dot grid that scroll with it, and textured green bands.
+   Sections carry data-bg (set by scripts/import_boards.py), so nothing depends on inline style text. */
+:root{--nz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 1 0 0 0 0 .95 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;inset:-22vmax;will-change:transform;
+  background:radial-gradient(40vmax 30vmax at 80% 24%,rgba(27,116,108,.52),transparent 70%),radial-gradient(36vmax 28vmax at 12% 66%,rgba(52,108,168,.36),transparent 70%),radial-gradient(26vmax 20vmax at 56% 92%,rgba(159,229,204,.12),transparent 70%);
+  animation:aurora 46s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(-5vmax,3.5vmax,0) rotate(9deg) scale(1.14)}}
+.board>.pg{background:var(--nz) 0 0/240px 240px,radial-gradient(circle,rgba(159,229,204,.09) 0 1px,transparent 1.3px) 0 0/30px 30px!important}
+.pg>[data-bg=navy]{background:transparent!important}
+.pg>section#top{background:#06111C!important}
+.pg>[data-bg=green]{background:var(--nz) 0 0/240px 240px,radial-gradient(54cqw 30cqw at 8% 0,rgba(159,229,204,.2),transparent 70%) no-repeat,radial-gradient(52cqw 32cqw at 100% 100%,rgba(52,108,168,.26),transparent 72%) no-repeat,repeating-linear-gradient(118deg,rgba(159,229,204,.04) 0 1px,transparent 1px 1.15cqw),linear-gradient(168deg,#13493F 0%,#0B2B28 42%,#08201D 100%)!important}
+.pg>section#how{background:var(--nz) 0 0/240px 240px,radial-gradient(60cqw 34cqw at 50% 46%,rgba(159,229,204,.1),transparent 70%) no-repeat,repeating-linear-gradient(118deg,rgba(159,229,204,.032) 0 1px,transparent 1px 1.15cqw),linear-gradient(180deg,#06111C 0%,#0B2B28 22%,#092523 100%)!important}
+[data-bg=panel]{background:var(--nz) 0 0/240px 240px,radial-gradient(64cqw 26cqw at 50% 104%,rgba(159,229,204,.26),transparent 72%) no-repeat,radial-gradient(40cqw 22cqw at 8% 0,rgba(159,229,204,.13),transparent 70%) no-repeat,repeating-linear-gradient(118deg,rgba(159,229,204,.036) 0 1px,transparent 1px 1.15cqw),linear-gradient(172deg,#13493F 0%,#0B2B28 42%,#08201D 100%)!important}

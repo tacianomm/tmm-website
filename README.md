@@ -1,20 +1,16 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# tacianomm.com.br (v2)
 
-# Run and deploy your AI Studio app
+Portfolio of Taciano Moraes. Next.js (App Router, static export), MDX for the project pages, GSAP and Lenis for motion.
 
-This contains everything you need to run your app locally.
+- `content/boards/*.html`: the pages, imported from the approved design canvas by `scripts/import_boards.py`. Copy changes live in that script, each as an exact replacement.
+- `content/projects/*.mdx`: the ten project pages. Order in `content/projects/index.ts`.
+- `src/styles/boards/*.css`: generated, scoped per page. `src/styles/backdrop.css`, `site.css`: backgrounds, phone and tablet layout, menu.
+- `src/components/Motion.tsx`: smooth scroll, reveals, counters, touch behaviour. Everything stops for visitors who ask for reduced motion.
+- `public/img/`: AVIF and WebP sets built by `scripts/images.mjs` from sources kept outside this repo.
 
-View your app in AI Studio: https://ai.studio/apps/fc3d7f39-2920-4271-8738-f0202331a8b4
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```
+npm install
+npm run dev        # local preview
+npm run build      # static site in out/
+python3 scripts/guard.py   # before every commit
+```

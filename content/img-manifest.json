@@ -1,0 +1,789 @@
+{
+ "ar-action-needed": {
+  "w": 2880,
+  "h": 1936,
+  "widths": [
+   360,
+   720,
+   1280,
+   2400
+  ]
+ },
+ "ar-mvp-dashboard-fold": {
+  "w": 2880,
+  "h": 1800,
+  "widths": [
+   360,
+   720,
+   1280,
+   2400
+  ]
+ },
+ "arteria-team-event": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   360,
+   720,
+   1280,
+   1600
+  ]
+ },
+ "book-cidades-inteligentes": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "citizen-monitoring-network": {
+  "w": 1032,
+  "h": 774,
+  "widths": [
+   360,
+   720,
+   1032
+  ]
+ },
+ "cmu-classroom": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   360,
+   720,
+   1280,
+   1920
+  ]
+ },
+ "design-sprint-aguas-cuiaba": {
+  "w": 1080,
+  "h": 715,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "design-sprint-aguas-cuiaba-group": {
+  "w": 1080,
+  "h": 714,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "doha-night": {
+  "w": 2048,
+  "h": 1152,
+  "widths": [
+   360,
+   720,
+   1280,
+   2048
+  ]
+ },
+ "ecomamor-honour": {
+  "w": 1080,
+  "h": 607,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "edoo-1m-campaign": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "edoo-call-india": {
+  "w": 1366,
+  "h": 768,
+  "widths": [
+   360,
+   720,
+   1280,
+   1366
+  ]
+ },
+ "edoo-india-team-farewell": {
+  "w": 1080,
+  "h": 608,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "edoo-paper-wireframes": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   360,
+   720,
+   1024
+  ]
+ },
+ "edoo-record-tv-interview": {
+  "w": 1024,
+  "h": 768,
+  "widths": [
+   360,
+   720,
+   1024
+  ]
+ },
+ "edoo-sticky-wall": {
+  "w": 1168,
+  "h": 657,
+  "widths": [
+   360,
+   720,
+   1168
+  ]
+ },
+ "edoo-team": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "edoo-workshop": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   360,
+   720,
+   1280
+  ]
+ },
+ "enap-immersion": {
+  "w": 1080,
+  "h": 810,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "fractal-0": {
+  "w": 2400,
+  "h": 1500,
+  "widths": [
+   360,
+   720,
+   1280,
+   2400
+  ]
+ },
+ "fractal-1": {
+  "w": 2400,
+  "h": 1500,
+  "widths": [
+   360,
+   720,
+   1280,
+   2400
+  ]
+ },
+ "fractal-2": {
+  "w": 2400,
+  "h": 1500,
+  "widths": [
+   360,
+   720,
+   1280,
+   2400
+  ]
+ },
+ "fundacao-estudar-leadership": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "futuresight-offsite-shore": {
+  "w": 1440,
+  "h": 1802,
+  "widths": [
+   360,
+   720,
+   1280,
+   1440
+  ]
+ },
+ "futuresight-team-dinner": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   360,
+   720,
+   1280,
+   1600
+  ]
+ },
+ "joinerii-home-mobile": {
+  "w": 1170,
+  "h": 2532,
+  "widths": [
+   360,
+   720,
+   1170
+  ]
+ },
+ "joinerii-partners": {
+  "w": 2880,
+  "h": 1800,
+  "widths": [
+   360,
+   720,
+   1280,
+   2400
+  ]
+ },
+ "joinerii-quiz": {
+  "w": 1440,
+  "h": 900,
+  "widths": [
+   360,
+   720,
+   1280,
+   1440
+  ]
+ },
+ "mentor-nasa-space-apps": {
+  "w": 1080,
+  "h": 810,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "mentor-startup-weekend-catalao": {
+  "w": 1021,
+  "h": 622,
+  "widths": [
+   360,
+   720,
+   1021
+  ]
+ },
+ "nasa-ames-shuttle": {
+  "w": 1080,
+  "h": 607,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "nasa-ames-silicon-valley": {
+  "w": 1080,
+  "h": 607,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "nasa-space-apps-mentors-stage": {
+  "w": 967,
+  "h": 726,
+  "widths": [
+   360,
+   720,
+   967
+  ]
+ },
+ "pm-meetup-first-centre-west": {
+  "w": 1080,
+  "h": 721,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "pm-meetup-second": {
+  "w": 1080,
+  "h": 720,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "screen-ar-kickoff": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "screen-dental-calls": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "screen-joi": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "screen-legal-lm": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "screen-m-ar": {
+  "w": 500,
+  "h": 1082,
+  "widths": [
+   360,
+   500
+  ]
+ },
+ "screen-m-dental": {
+  "w": 500,
+  "h": 1082,
+  "widths": [
+   360,
+   500
+  ]
+ },
+ "screen-m-legal": {
+  "w": 500,
+  "h": 1082,
+  "widths": [
+   360,
+   500
+  ]
+ },
+ "screen-ops": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "screen-qa": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   360,
+   720,
+   1200
+  ]
+ },
+ "sempreende-career-course": {
+  "w": 1015,
+  "h": 960,
+  "widths": [
+   360,
+   720,
+   1015
+  ]
+ },
+ "sesi-go-lab-sprint-brasilia": {
+  "w": 1080,
+  "h": 810,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "sport-aikido-practice": {
+  "w": 1440,
+  "h": 1800,
+  "widths": [
+   360,
+   720,
+   1280,
+   1440
+  ]
+ },
+ "sport-aikido-throw": {
+  "w": 1440,
+  "h": 1800,
+  "widths": [
+   360,
+   720,
+   1280,
+   1440
+  ]
+ },
+ "sport-cycling-handlebar": {
+  "w": 612,
+  "h": 612,
+  "widths": [
+   360,
+   612
+  ]
+ },
+ "sport-cycling-sky": {
+  "w": 612,
+  "h": 612,
+  "widths": [
+   360,
+   612
+  ]
+ },
+ "sport-ropes-course": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "sport-skydive": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "sport-slackline-gym": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "sport-snowboard-friends": {
+  "w": 1440,
+  "h": 1800,
+  "widths": [
+   360,
+   720,
+   1280,
+   1440
+  ]
+ },
+ "sport-snowboard-hill": {
+  "w": 640,
+  "h": 1136,
+  "widths": [
+   360,
+   640
+  ]
+ },
+ "sport-snowboard-run": {
+  "w": 540,
+  "h": 960,
+  "widths": [
+   360,
+   540
+  ]
+ },
+ "sport-wakeboard-dock": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "sport-wakeboard-lake": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "sport-wakeboard-ride": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "staircase-first-day": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "staircase-team-dinner": {
+  "w": 990,
+  "h": 452,
+  "widths": [
+   360,
+   720,
+   990
+  ]
+ },
+ "talk-b-corps": {
+  "w": 1080,
+  "h": 720,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "talk-centeia-smart-cities": {
+  "w": 1080,
+  "h": 810,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "talk-design-thinking": {
+  "w": 800,
+  "h": 1422,
+  "widths": [
+   360,
+   720,
+   800
+  ]
+ },
+ "talk-on-stage": {
+  "w": 2048,
+  "h": 1365,
+  "widths": [
+   360,
+   720,
+   1280,
+   2048
+  ]
+ },
+ "teaching-crop": {
+  "w": 470,
+  "h": 690,
+  "widths": [
+   360,
+   470
+  ]
+ },
+ "tedx-audience": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   360,
+   720,
+   1024
+  ]
+ },
+ "tedx-letters": {
+  "w": 640,
+  "h": 410,
+  "widths": [
+   360,
+   640
+  ]
+ },
+ "tedx-stage": {
+  "w": 640,
+  "h": 432,
+  "widths": [
+   360,
+   640
+  ]
+ },
+ "tedxgoiania-2026-poster": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   360,
+   720,
+   1254
+  ]
+ },
+ "tedxgoiania-sign": {
+  "w": 720,
+  "h": 477,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "tedxsummit-doha-sand": {
+  "w": 1080,
+  "h": 607,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "tedxsummit-doha-stage": {
+  "w": 2048,
+  "h": 1152,
+  "widths": [
+   360,
+   720,
+   1280,
+   2048
+  ]
+ },
+ "tedxufg-stage": {
+  "w": 1500,
+  "h": 1000,
+  "widths": [
+   360,
+   720,
+   1280,
+   1500
+  ]
+ },
+ "uber-hackathon-team": {
+  "w": 704,
+  "h": 473,
+  "widths": [
+   360,
+   704
+  ]
+ },
+ "ufg-institute": {
+  "w": 2000,
+  "h": 666,
+  "widths": [
+   360,
+   720,
+   1280,
+   2000
+  ]
+ },
+ "ufg-last-classes": {
+  "w": 1080,
+  "h": 810,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "ufg-teaching-lab": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "unicietec-design-thinking-course": {
+  "w": 1080,
+  "h": 737,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vol-cmu-call": {
+  "w": 1080,
+  "h": 641,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vol-ecomamor-certificate": {
+  "w": 1080,
+  "h": 608,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vol-ecomamor-group": {
+  "w": 1080,
+  "h": 810,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vol-ecomamor-hands": {
+  "w": 1080,
+  "h": 607,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vol-ecomamor-room": {
+  "w": 1080,
+  "h": 810,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vol-ecomamor-talk": {
+  "w": 908,
+  "h": 687,
+  "widths": [
+   360,
+   720,
+   908
+  ]
+ },
+ "vol-ecomamor-workshop": {
+  "w": 1080,
+  "h": 607,
+  "widths": [
+   360,
+   720,
+   1080
+  ]
+ },
+ "vol-global-peace-panel-crop": {
+  "w": 976,
+  "h": 557,
+  "widths": [
+   360,
+   720,
+   976
+  ]
+ }
+}

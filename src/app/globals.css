@@ -1,0 +1,25 @@
+@font-face{font-family:'Archivo';src:url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Tektur';src:url(/fonts/tektur-latin-wdth-normal.woff2) format('woff2');font-weight:400 900;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 800;font-display:swap}
+:root{--navy:#06111C;--green:#0B2B28;--mint:#9FE5CC;--bone:#ECE8DC;--ease-io:cubic-bezier(.86,0,.07,1);--ease-std:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(.165,.84,.44,1)}
+html{background:var(--navy);-webkit-text-size-adjust:100%;scrollbar-color:#1B5A58 var(--navy)}
+body{margin:0;background:var(--navy);color:var(--bone);font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+picture{display:contents}
+picture>source{display:none}
+::selection{background:var(--mint);color:var(--navy)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;z-index:99;background:var(--mint);color:var(--navy);padding:.6rem 1rem;font-weight:600}
+.skip:focus{left:0}
+/* Reveals: hidden only while the motion script is in charge (html.js is set before first paint and removed if the script never starts). */
+html.js .rv:not(.in){opacity:0}
+/* Loops rest while their section is off screen. */
+.offscreen,.offscreen *{animation-play-state:paused!important}
+/* Page change */
+.pt{animation:ptin .8s var(--ease-out) both}
+@keyframes ptin{from{opacity:0;transform:translateY(14px)}}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

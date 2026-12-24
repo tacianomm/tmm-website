@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Turn the round 7 canvas boards into site content: content/boards/<key>.html and src/styles/boards/<key>.css (scoped).
+Copy changes approved by Taciano on 24 Dec 2026 are applied here, each as an exact replacement that must match.
+Usage: python3 scripts/import_boards.py <dir with *.dc.html>"""
+import sys, re, json, pathlib, hashlib
+SRC = pathlib.Path(sys.argv[1]); ROOT = pathlib.Path(__file__).resolve().parent.parent
+BLOB = json.load(open(ROOT/'content/blob-map.json'))
+BOARDS = {'Main':'main','Home2':'home2','Work':'work','Timeline':'timeline','Learn':'education','Give':'awards','About':'about','Contact':'contact','Project':'project','Phone':'phone'}
+ROUTES = {'Main.dc.html':'/','Work.dc.html':'/work','Learn.dc.html':'/education','Give.dc.html':'/awards','Timeline.dc.html':'/timeline','About.dc.html':'/about','Contact.dc.html':'/contact','Project.dc.html':'/work/voice-agents'}
+# (board keys, old, new, min count)
+COPY = [
+ (['project'], 'The first greeting was losing 30 to 40% of callers. So the greeting was cut.', 'In one pilot, 30 to 40% of callers disengaged once the agent said it was an AI. The fixes: an honest greeting with a callback option, an SMS fallback and a faster handoff to a person.'),
+ (['main','phone'], 'Collections pilot in nine days', 'Mock to pilot-ready in nine days'),
+ (['work'], 'From kick-off to a collections pilot', 'From a one-day mock to a pilot-ready app'),
+ (['project'], 'Kick-off to a collections pilot', 'One-day mock to a pilot-ready app'),
+ (['project'], 'The collections pilot went from kick-off to live in nine days.', 'The collections app went from a one-day mock to pilot-ready in nine days.'),
+ (['project'], 'Five ideas were dropped before a line of code.', 'Five were dropped.'),
+ (['project'], 'Dropped before a line of code', 'Dropped'),
+ (['project'], 'Project 01 of 09', 'Project 01 of 10'),
+ (['work'], 'Five roles, nine projects.', 'Five roles, ten projects.'),
+ (['main'], '<b>Revenue leak calculator</b>', '<b>Three lead magnets</b>'),
+ (['main'], 'Live on three venture sites', 'Live on venture sites'),
+ (['project'], 'I built the first version of each agent myself.', 'I built the first version of each agent, then worked with engineering on the voice stack.'),
+]
+
+ICON = lambda d: '<svg viewBox="0 0 24 24">'+d+'</svg>'
+SERENIDADE = """<div class="ch rv" style="align-items: center">
+<div>
+<p class="m" style="color: #9FE5CC">Dec 2019 to Nov 2021</p>
+<h3 class="k" style="font-size: 5cqw; margin: 1cqw 0 .9cqw">Serenidade</h3>
+<p style="font-size: clamp(14px, 1.42cqw, 21px); font-weight: 600">Co-founder and CTO</p>
+<p class="b" style="margin-top: 1.1cqw">An app I co-founded and led as CTO: 84,000 registered users, and 136,000 downloads in its first year.</p>
+<a class="m go" href="/work/serenidade" style="margin-top: 1.6cqw">Open the full story ↗</a>
+</div>
+<div>
+<div class="dg" style="width: 34cqw"><div data-picture-slot class="m" style="width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center; background: rgba(159,229,204,.1); color: #9FE5CC">Serenidade screen</div></div>
+<div class="st"><div><div class="ni"><span aria-hidden="true">"""+ICON('<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>')+"""</span><div class="k">136K</div></div><p class="m">Downloads in the first year</p></div><div><div class="ni"><span aria-hidden="true">"""+ICON('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>')+"""</span><div class="k">84K</div></div><p class="m">Registered users</p></div></div>
+</div>
+</div>
+"""
+def patch(key, body):
+    body = body.replace('<a href="/">[ How I work ]</a>', '<a href="/#how">[ How I work ]</a>')
+    body, n = re.subn(r'<a class="pill" href="#top">(<svg.*?</svg>)Resume</a>', r'<span class="pill is-off" title="Resume PDF coming soon">\1Resume</span>', body, flags=re.S)
+    if key == 'work':
+        for slug in ['global-banks','ai-for-1-2m-users','mortgage-api','marketplace-300k','joinerii']:
+            old = 'href="#work" style="margin-top: 1.6cqw">Open the full story'; assert old in body
+            body = body.replace(old, 'href="/work/%s" style="margin-top: 1.6cqw">Open the full story' % slug, 1)
+        i = body.index('On my own time'); j = body.rindex('<div class="ch', 0, i); body = body[:j] + SERENIDADE + body[j:]
+    if key == 'education':
+        for t, slug in {'Venture studio toolkit':'venture-studio-toolkit','AI agents for global banks':'global-banks','AI features for 1.2M users':'ai-for-1-2m-users','One mortgage API':'mortgage-api','Marketplace to 300K users':'marketplace-300k'}.items():
+            body, n = re.subn(r'(<a class="pjc[^>]*href=")/work("[^>]*><span[^>]*>%s ↗)' % re.escape(t), r'\1/work/%s\2' % slug, body); assert n == 1, t
+        body, n = re.subn(r'<a (class="pjc[^>]*?) href="/work"([^>]*>)(<span[^>]*>)A memory layer for Claude agents ↗(.*?)</a>', r'<div \1\2\3A memory layer for Claude agents\4</div>', body, flags=re.S); assert n == 1
+    if key == 'contact':
+        body, n = re.subn(r'<label class="m"[^>]*>Your email</label>.*?Send</a>', '<div data-sender-form></div>', body, flags=re.S); assert n == 1
+    return body
+
+def split_top(css):
+    out=[]; i=0; n=len(css)
+    while i<n:
+        j=css.find('{',i)
+        if j<0: break
+        head=css[i:j].strip(); d=1; k=j+1
+        while k<n and d:
+            c=css[k]; d+= (c=='{')-(c=='}'); k+=1
+        out.append((head, css[j+1:k-1])); i=k
+    return out
+def split_sel(s):
+    parts=[]; d=0; cur=''
+    for c in s:
+        if c in '([': d+=1
+        if c in ')]': d-=1
+        if c==',' and d==0: parts.append(cur); cur=''
+        else: cur+=c
+    parts.append(cur); return [p.strip() for p in parts if p.strip()]
+def scope(css, cls, kf):
+    res=[]
+    for head, body in split_top(css):
+        head=re.sub(r'/\*.*?\*/','',head,flags=re.S).strip()
+        if head.startswith('@keyframes'):
+            kf.setdefault(head.split()[1], set()).add(re.sub(r'\s+','',body)); res.append(f'{head}{{{body}}}')
+        elif head.startswith('@supports') and 'animation-timeline' in head: continue   # reveals are driven by script
+        elif head.startswith('@media') and 'prefers-reduced-motion' in head: continue  # handled once in globals.css
+        elif head.startswith('@'): res.append(f'{head}{{{scope(body,cls,kf)}}}')
+        else:
+            sels=[]
+            for s in split_sel(head):
+                sels.append(f'.{cls}' if s in ('body','html') else f'.{cls} {s}')
+                if ':hover' in s and re.search(r'\.(ft|pct|cl)\b', s):   # touch: script sets .is-on on the first tap
+                    sels.append(f'.{cls} ' + s.replace(':hover', '.is-on'))
+            res.append(f'{",".join(sels)}{{{body.strip()}}}')
+    return '\n'.join(res)
+kf={}; report=[]
+for name,key in BOARDS.items():
+    s=(SRC/f'{name}.dc.html').read_text()
+    css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', s, flags=re.S))
+    body=s[s.index('</helmet>')+9:s.rindex('</x-dc>')].strip()
+    for keys,old,new in COPY:
+        if key in keys:
+            assert old in body, (key, old); body=body.replace(old,new)
+    css=css.split('/* bgx')[0]   # canvas backgrounds matched inline style text; the site uses src/styles/backdrop.css and data-bg
+    body=body.replace('<div style="container-type: inline-size; background: #06111C','<div class="pg" style="container-type: inline-size; background: #06111C',1)
+    body=re.sub(r'<(section|footer|a)\b([^>]*style="[^"]*background: #06111C)', r'<\1 data-bg="navy"\2', body)
+    body=re.sub(r'<(section)\b([^>]*style="[^"]*background: #0B2B28)', r'<\1 data-bg="green"\2', body)
+    body=re.sub(r'(<footer[^>]*>\s*<div) (style="background: #0B2B28)', r'\1 data-bg="panel" \2', body)
+    body=re.sub(r'/_blob/([0-9a-f]{32})', lambda m:'img:'+BLOB[m.group(1)], body)
+    body=re.sub(r'href="([A-Za-z0-9]+\.dc\.html)(#[a-z-]+)?"', lambda m:'href="%s%s"'%(ROUTES[m.group(1)], m.group(2) or ''), body)
+    assert '.dc.html' not in body and '_blob' not in body
+    body=patch(key, body)
+    FS=r'font-size:\s*([\d.]+)cqw(?=\s*[;"}])'
+    body=re.sub(FS, r'font-size: max(\1cqw, calc(\1 * var(--kmin, 0px)))', body); css=re.sub(FS, r'font-size:max(\1cqw,calc(\1 * var(--kmin,0px)))', css)
+    if key=='project':
+        (ROOT/'content/boards/_nav.html').write_text(body[body.index('>')+1:body.index('</nav>')+6]+'</div>\n')
+        (ROOT/'content/boards/_footer.html').write_text(re.search(r'<footer.*?</footer>', body, flags=re.S).group(0)+'\n')
+    (ROOT/'content/boards'/f'{key}.html').write_text(body+'\n')
+    (ROOT/'src/styles/boards').mkdir(parents=True, exist_ok=True)
+    (ROOT/'src/styles/boards'/f'{key}.css').write_text(f'/* generated by scripts/import_boards.py from {name}.dc.html */\n'+scope(css,'b-'+key,kf)+'\n')
+    nav=re.search(r'<nav.*?</nav>', body, flags=re.S); foot=re.search(r'<footer.*?</footer>', body, flags=re.S)
+    report.append((key,len(body),hashlib.md5(nav.group(0).encode()).hexdigest()[:6] if nav else '-',hashlib.md5(foot.group(0).encode()).hexdigest()[:6] if foot else '-'))
+for r in report: print(*r)
+print('keyframes that differ between boards:', [k for k,v in kf.items() if len(v)>1])
