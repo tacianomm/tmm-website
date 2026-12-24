@@ -14,3 +14,18 @@ npm run dev        # local preview
 npm run build      # static site in out/
 python3 scripts/guard.py   # before every commit
 ```
+
+## Checks
+
+Run these on a fresh build (`npm run build`) before every push. They need Python with Playwright and Chrome; Lighthouse and `serve` come from npm.
+
+| Script | What it checks |
+|---|---|
+| `scripts/guard.py` | Nothing private is about to be committed |
+| `scripts/audit.py` | Sideways overflow, console errors, broken links and images, hidden content under reduced motion, at 390, 768, 1024 and 1440 px |
+| `scripts/interact.py` | Wheel scroll, reveals, counters, the 54 hero tiles, menus, links, the timeline line, keyboard focus, on desktop and phone |
+| `scripts/parity.py` | Every element sits in the same place with motion on as with reduced motion |
+| `scripts/seo_check.py` | Title, description, canonical, share card, one h1, structured data, sitemap, robots and llms.txt on every page |
+| `scripts/lh.sh <tag>` | Lighthouse, phone and desktop |
+
+Other scripts: `import_boards.py <boards folder>` rebuilds `content/boards/` from the design boards, `images.mjs` builds the image sizes, `og.py` draws the share card.

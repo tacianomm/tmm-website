@@ -12,12 +12,12 @@ picture>source{display:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .skip{position:absolute;left:-999px;top:0;z-index:99;background:var(--mint);color:var(--navy);padding:.6rem 1rem;font-weight:600}
 .skip:focus{left:0}
-/* Reveals: hidden only while the motion script is in charge (html.js is set before first paint and removed if the script never starts). */
-html.js .rv:not(.in){opacity:0}
+/* Reveals: nothing is hidden by CSS. The first screen paints at once from the HTML; the motion script hides and reveals only what starts below the screen. */
 /* Loops rest while their section is off screen. */
 .offscreen,.offscreen *{animation-play-state:paused!important}
 /* Page change */
-.pt{animation:ptin .8s var(--ease-out) both}
+/* only on moves between pages (html.nav), never on the first load: a page that starts transparent paints late */
+html.nav .pt:not([data-first]){animation:ptin .8s var(--ease-out) both}
 @keyframes ptin{from{opacity:0;transform:translateY(14px)}}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}

@@ -9,7 +9,7 @@ const manifest = {};
 for (const slug of [...slugs].sort()) {
   const src = find(slug); if (!src) throw new Error('no source for ' + slug);
   const img = sharp(src).rotate(); const { width, height } = await img.metadata();
-  const widths = [...new Set([360, 720, 1280, 2400].map((w) => Math.min(w, width)))];
+  const widths = [...new Set([180, 360, 720, 1280, 2400].map((w) => Math.min(w, width)))];
   for (const w of widths) for (const fmt of ['avif', 'webp']) {
     const f = path.join(out, `${slug}-${w}.${fmt}`); if (fs.existsSync(f)) continue;
     await sharp(src).rotate().resize({ width: w }).toColorspace('srgb')[fmt](fmt === 'avif' ? { quality: 52, effort: 3 } : { quality: 80 }).toFile(f);

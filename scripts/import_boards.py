@@ -44,6 +44,9 @@ def patch(key, body):
     if key == 'work':
         # the page title is the page's one h1 (the board drew it as an h2)
         body, n = re.subn(r'<h2( class="k rv"[^>]*max-width: 60cqw">.*?)</h2>', r'<h1\1</h1>', body, count=1, flags=re.S); assert n == 1
+        body = body.replace('<h3', '<h2').replace('</h3>', '</h2>')   # chapters sit right under the page title
+    if key == 'about':
+        body = body.replace('<h3', '<h2').replace('</h3>', '</h2>')   # the hobby cards sit right under the page title
     if key == 'phone':
         # the phone hero repeats the home headline: keep one h1 in the document, give this copy the same role for screen readers
         body, n = re.subn(r'<h1 class="k"([^>]*)>(.*?)</h1>', r'<div role="heading" aria-level="1" class="k h1"\1>\2</div>', body, count=1, flags=re.S); assert n == 1
@@ -57,7 +60,14 @@ def patch(key, body):
             body, n = re.subn(r'(<a class="pjc[^>]*href=")/work("[^>]*><span[^>]*>%s ↗)' % re.escape(t), r'\1/work/%s\2' % slug, body); assert n == 1, t
         body, n = re.subn(r'<a (class="pjc[^>]*?) href="/work"([^>]*>)(<span[^>]*>)A memory layer for Claude agents ↗(.*?)</a>', r'<div \1\2\3A memory layer for Claude agents\4</div>', body, flags=re.S); assert n == 1
     if key == 'contact':
-        body, n = re.subn(r'<label class="m"[^>]*>Your email</label>.*?Send</a>', '<div data-sender-form></div>', body, flags=re.S); assert n == 1
+        # the drawn field and Send button become a real form (ContactForm.tsx adds the sending; without scripts it opens an email)
+        m = re.search(r'(<label class="m")([^>]*>Your email</label>)\s*<span class="fi">([^<]*)</span>\s*<a class="pill on" href="mailto:tacianomm@gmail.com"( style="[^"]*")>(<svg.*?</svg>)Send</a>', body, flags=re.S); assert m
+        form = ('<form class="cf" action="mailto:tacianomm@gmail.com" method="post" enctype="text/plain">' + m.group(1) + ' for="cf-email"' + m.group(2)
+                + '<input id="cf-email" class="fi" type="email" name="email" required autocomplete="email" inputmode="email" maxlength="320" placeholder="' + m.group(3) + '">'
+                + '<input class="cf-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">'
+                + '<button class="pill on" type="submit"' + m.group(4) + '>' + m.group(5) + '<span class="cf-l">Send</span></button>'
+                + '<p class="m cf-msg" role="status" aria-live="polite"></p></form>')
+        body = body[:m.start()] + form + body[m.end():]
     return body
 
 def split_top(css):

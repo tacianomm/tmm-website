@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Board from '@/components/Board';
+import JsonLd from '@/components/JsonLd';
+import { pageMeta } from '@/lib/seo';
 import '@/styles/boards/education.css';
 
-export const metadata: Metadata = { title: 'Education and skills' };
+export const metadata: Metadata = pageMeta('/education');
 
 export default function Page() {
-  return <Board name="education" />;
+  return (<><JsonLd path="/education" /><Board name="education" /></>);
 }

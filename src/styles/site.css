@@ -14,7 +14,7 @@
 .b-contact input.fi:focus-visible{border-color:var(--mint);box-shadow:0 0 0 3px rgba(159,229,204,.2)}
 .b-contact button.pill{font-family:inherit;line-height:inherit;cursor:pointer}
 .b-contact button.pill:disabled{cursor:default;opacity:.75}
-.b-contact .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.b-contact .cf-hp{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;clip-path:inset(50%)}
 .b-contact .cf-msg{min-height:1.5em;margin:1cqw 0 0;color:var(--mint)}
 .b-contact .cf-msg a{text-decoration:underline;text-underline-offset:3px}
 .b-phone{display:none}

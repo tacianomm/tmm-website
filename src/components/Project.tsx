@@ -13,10 +13,10 @@ const Ico = ({ name }: { name: string }) => {
   return <C aria-hidden />;
 };
 
-export function Device({ kind, img, alt = '', label, w, ratio }: Media) {
+export function Device({ kind, img, alt = '', label, w, ratio, lead = false }: Media & { lead?: boolean }) {
   const style = { width: `${w ?? (kind === 'phone' ? 8 : 36)}cqw`, flex: 'none' } as const;
   if (kind === 'slot') return <div className="dg" style={style}><div data-picture-slot className="m" style={{ width: '100%', aspectRatio: ratio ?? '16 / 9', display: 'grid', placeItems: 'center', background: 'rgba(159,229,204,.1)', color: '#9FE5CC' }}>{label}</div></div>;
-  const pic = <Pic slug={img!} alt={alt} style={kind === 'frame' ? { aspectRatio: ratio ?? '4 / 3', objectPosition: 'center' } : { objectPosition: 'top left' }} />;
+  const pic = <Pic slug={img!} alt={alt} eager={lead} fetchPriority={lead ? 'high' : undefined} style={kind === 'frame' ? { aspectRatio: ratio ?? '4 / 3', objectPosition: 'center' } : { objectPosition: 'top left' }} />;
   if (kind === 'laptop') return <div className="lap dv" style={style}><div className="scr">{pic}</div><div className="base" /></div>;
   if (kind === 'monitor') return <div className="mon dv" style={style}><div className="scr">{pic}</div><div className="neck" /><div className="foot" /></div>;
   if (kind === 'phone') return <div className="ph dv" style={style}>{pic}</div>;
@@ -44,7 +44,7 @@ export default function ProjectPage({ meta, index, total, next, children }: { me
         <section style={{ padding: '5cqw 2.2cqw 3cqw' }}>
           <p className="m" style={{ color: '#9FE5CC' }}>Project {n(index)} of {n(total)} · {meta.context} · {meta.role}</p>
           <h1 className="k" style={{ fontSize: 'max(9cqw, calc(9 * var(--kmin, 0px)))', marginTop: '1.4cqw' }}>{meta.title} <span className="s" style={{ fontSize: '1.04em' }}>{meta.accent}</span></h1>
-          {meta.media?.length ? <div className="pmedia" style={{ display: 'flex', alignItems: 'flex-end', gap: '2cqw', marginTop: '4.4cqw' }}>{meta.media.map((m, i) => <Device key={i} {...m} />)}</div> : null}
+          {meta.media?.length ? <div className="pmedia" style={{ display: 'flex', alignItems: 'flex-end', gap: '2cqw', marginTop: '4.4cqw' }}>{meta.media.map((m, i) => <Device key={i} {...m} lead={i === 0} />)}</div> : null}
           {meta.caption ? <p className="m" style={{ marginTop: '1.4cqw', color: '#8FA9A8' }}>{meta.caption}</p> : null}
           <div className="pstats" style={{ display: 'flex', flexWrap: 'wrap', gap: '2cqw 4.4cqw', marginTop: '3.6cqw' }}>
             {meta.stats.map((s) => (
