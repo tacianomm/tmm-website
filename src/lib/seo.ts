@@ -4,7 +4,6 @@ import type { ProjectMeta } from '@/components/Project';
 /** Where the site will live after cutover. Canonical links, the sitemap and the structured data all point here. */
 export const SITE = 'https://www.tacianomm.com.br';   // www is the address Vercel serves; the bare domain redirects to it (Taciano's domain setup, 26 Dec 2026)
 export const NAME = 'Taciano Moraes';
-export const CONTACT = 'tacianomm@gmail.com';
 export const OG_IMAGE = '/img/og.jpg';
 export const SAME_AS = [
   'https://www.linkedin.com/in/tacianomm',
@@ -17,13 +16,13 @@ export const SAME_AS = [
 /** One line per page, each taken from the page's own copy. Used for meta descriptions, the sitemap and llms.txt. */
 export const PAGES: { path: string; title: string; description: string }[] = [
   { path: '/', title: 'Taciano Moraes, AI product leader', description: 'I led AI products at scale. Now I build the agents myself. Portfolio of Taciano Moraes, AI product leader in Toronto.' },
-  { path: '/how-i-work', title: 'How I work', description: 'From risky idea to live pilot: interview customers, size the market, build the first version myself, test before any pilot. 87 customer interviews.' },
-  { path: '/testimonials', title: 'Testimonials', description: 'What people who worked with Taciano Moraes say: eight LinkedIn recommendations from colleagues, engineers he led, a client and classmates, 2016 to 2026.' },
+  { path: '/how', title: 'How I work', description: 'Less guessing, more learning: how I lead a product, from framing and customer discovery to roadmap, usability, delivery and metrics, plus Google Design Sprints.' },
+  { path: '/testimonials', title: 'Testimonials', description: 'What people who worked with Taciano Moraes say: eight LinkedIn recommendations from colleagues, engineers he led and classmates, 2016 to 2026.' },
   { path: '/work', title: 'Work', description: 'What I built, and who I built it with: from AI agents for global banks and AI features for 1.2M users to three voice agents in live pilots.' },
   { path: '/timeline', title: 'Timeline', description: 'Eighteen years, one career: from developer in 2008 to AI product leader, through Carnegie Mellon, Edoo, Staircase, Arteria.AI and FutureSight Ventures.' },
-  { path: '/education', title: 'Education and skills', description: 'Learned in classrooms, sharpened in production: four degrees, a handful of short courses, and every skill mapped to the projects and roles that used it.' },
-  { path: '/awards', title: 'Awards and teaching', description: 'Awards earned, knowledge shared: a TED scholarship, a Fulbright scholarship, guest professor at George Brown College and eight TEDx events organized.' },
-  { path: '/about', title: 'About', description: 'The person behind the products: a product manager and educator in Toronto, and what I do outside work, from volunteering to sports.' },
+  { path: '/knowledge', title: 'Education and skills', description: 'Learned in classrooms, sharpened in production: four degrees, a handful of short courses, and every skill mapped to the projects and roles that used it.' },
+  { path: '/highlights', title: 'Awards and teaching', description: 'Awards earned, knowledge shared: a TED scholarship, a Fulbright scholarship, guest professor at George Brown College and eight TEDx events organized.' },
+  { path: '/me', title: 'About', description: 'The person behind the professional: a product manager and educator in Toronto, and what I do outside work, from volunteering to sports.' },
   { path: '/contact', title: 'Contact', description: "Let's connect. I'm always open to discussing product strategy, AI innovation, or educational opportunities. Based in Toronto." },
 ];
 
@@ -65,7 +64,6 @@ export const personGraph = {
       '@type': 'Person', '@id': PERSON_ID, name: NAME, url: SITE, image: `${SITE}${OG_IMAGE}`,
       jobTitle: 'AI product leader',
       description: 'Eleven years in product, most of them leading engineering and design teams. Before that, seven years writing the code.',
-      email: CONTACT,
       address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressRegion: 'ON', addressCountry: 'CA' },
       worksFor: { '@type': 'Organization', name: 'FutureSight Ventures' },
       hasOccupation: { '@type': 'Occupation', name: 'Product Lead' },
@@ -84,7 +82,7 @@ export const personGraph = {
 
 /** Breadcrumb trail and, for a project page, the piece of work itself. */
 export function pageGraph(path: string, title: string, description: string, project?: ProjectMeta) {
-  const profile = path === '/' || path === '/about';
+  const profile = path === '/' || path === '/me';
   const crumbs = [{ name: 'Home', path: '/' }, ...(path.startsWith('/work/') ? [{ name: 'Work', path: '/work' }] : []), ...(path === '/' ? [] : [{ name: title, path }])];
   const graph: Record<string, unknown>[] = [
     { '@type': profile ? 'ProfilePage' : 'WebPage', '@id': `${SITE}${path}#page`, url: `${SITE}${path === '/' ? '' : path}`, name: title, description, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': PERSON_ID }, ...(profile ? { mainEntity: { '@id': PERSON_ID } } : {}) },

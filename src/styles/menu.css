@@ -50,7 +50,7 @@
 
 /* The full page menu. Width set through font-variation-settings: the build tool folds font-stretch into the font shorthand as a percentage, which browsers reject, and the whole font line was dropped */
 .mm.cut .mm-panel{transition:none}
-.mm-panel a{position:relative;align-self:flex-start;display:flex;align-items:baseline;gap:14px;font:800 clamp(34px,10.5vw,64px)/1.02 'Tektur','Archivo',sans-serif;font-variation-settings:"wdth" 75;text-transform:uppercase;color:var(--bone);text-decoration:none;opacity:0;transform:translateY(22px);transition:opacity .4s var(--ease-out),transform .6s var(--ease-out)}
+.mm-panel a{position:relative;align-self:flex-start;display:flex;align-items:baseline;gap:14px;font:800 clamp(34px,min(10.5vw,8vh),64px)/1.02 'Tektur','Archivo',sans-serif;font-variation-settings:"wdth" 75;text-transform:uppercase;color:var(--bone);text-decoration:none;opacity:0;transform:translateY(22px);transition:opacity .4s var(--ease-out),transform .6s var(--ease-out)}
 .mm.on .mm-panel a{opacity:1;transform:none;transition-delay:calc(60ms + var(--i)*45ms)}
 .mm-panel .mi{font:500 11px/1 'JetBrains Mono',monospace;color:var(--mint);font-variation-settings:normal}
 .mm-panel .rw{transition:transform .5s var(--ease-out),opacity .3s}
@@ -79,7 +79,7 @@
   .mo{position:absolute;right:7vw;top:50%;display:flex;height:1em;margin-top:-.5em;overflow:hidden;font:800 min(62vh,36vw)/1 'Tektur',sans-serif;font-variation-settings:"wdth" 75;color:transparent;-webkit-text-stroke:1.5px rgba(159,229,204,.42);pointer-events:none;opacity:0;transform:translateX(6vw);transition:opacity .5s var(--ease-out),transform .9s var(--ease-out)}
   .mm.on .mo{opacity:1;transform:none;transition-delay:.2s}
   .mo::before{content:"0"}
-  .mo i{font-style:normal;height:8em;transform:translateY(calc(var(--n,0)*-12.5%));transition:transform .7s var(--ease-io)}
-  .mo i::before{content:"1\A 2\A 3\A 4\A 5\A 6\A 7\A 8";white-space:pre}
+  .mo i{font-style:normal;height:9em;transform:translateY(calc(var(--n,0)*-100%/9));transition:transform .7s var(--ease-io)}
+  .mo i::before{content:"1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";white-space:pre}
   .mm-panel:has(.is-going) .mo{opacity:0;transform:scale(1.12);transition:opacity .4s,transform .6s var(--ease-out);transition-delay:0s}
 }

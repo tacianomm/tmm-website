@@ -4,8 +4,8 @@ import JsonLd from '@/components/JsonLd';
 import { pageMeta } from '@/lib/seo';
 import '@/styles/boards/education.css';
 
-export const metadata: Metadata = pageMeta('/education');
+export const metadata: Metadata = pageMeta('/knowledge');
 
 export default function Page() {
-  return (<><JsonLd path="/education" /><Board name="education" /></>);
+  return (<><JsonLd path="/knowledge" /><Board name="education" /></>);
 }

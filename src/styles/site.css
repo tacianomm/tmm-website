@@ -57,7 +57,6 @@
 .mm-panel{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:84px 24px 40px;background:radial-gradient(120vmax 80vmax at 100% 0,rgba(27,116,108,.5),transparent 60%),#06111C;clip-path:circle(0 at calc(100% - 48px) 34px);transition:clip-path .7s var(--ease-io),visibility 0s .7s;visibility:hidden}
 .mm.on .mm-panel{clip-path:circle(150vmax at calc(100% - 48px) 34px);visibility:visible;transition:clip-path .7s var(--ease-io),visibility 0s}
 /* the links and their animations: menu.css */
-.mm-panel p{margin:26px 0 0;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#8FA9A8}
 html.menu-open{overflow:hidden}
 
 @media (max-width:860px){
@@ -168,8 +167,20 @@ html.menu-open{overflow:hidden}
   .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]{margin-top:14px}
 }
 
-/* Home: three short recommendations before the footer, linking to /testimonials (26 Dec 2026) */
-.b-home2 .tmh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+/* Home: a short piece of each recommendation in a strip that slides (lib/said.ts, components/Carousel.tsx), linking to /testimonials */
+.b-home2 .tmh{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4cqw) / 3);gap:2cqw;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.b-home2 .tmh::-webkit-scrollbar{display:none}
+.b-home2 .tmh:focus-visible{outline:2px solid #9FE5CC;outline-offset:6px;border-radius:1.2cqw}
+.b-home2 .tmh.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.b-home2 .tmh-c{scroll-snap-align:start}
+.b-home2 .tmh-p{pointer-events:none}
+.b-home2 .tmh-n{display:flex;align-items:center;gap:12px;margin-top:2.6cqw}
+.b-home2 .tmh-n button{flex:none;display:grid;place-items:center;width:max(3.4cqw,46px);aspect-ratio:1;padding:0;border:1px solid rgba(159,229,204,.6);border-radius:50%;background:rgba(6,17,28,.4);color:#9FE5CC;cursor:pointer;transition:background .32s cubic-bezier(.4,0,.2,1),color .32s cubic-bezier(.4,0,.2,1),opacity .32s cubic-bezier(.4,0,.2,1)}
+.b-home2 .tmh-n button:hover:not(:disabled){background:#9FE5CC;color:#06111C}
+.b-home2 .tmh-n button:disabled{opacity:.35;cursor:default}
+.b-home2 .tmh-n svg{width:20px;height:20px}
+.b-home2 .tmh-b{flex:1;height:2px;margin:0 1.6cqw;background:rgba(236,232,220,.16);overflow:hidden}
+.b-home2 .tmh-b i{display:block;height:100%;width:37.5%;background:#9FE5CC}
 .b-home2 .tmh-c{margin:0;padding:2.2cqw 2.2cqw 1.9cqw;border:1px solid rgba(159,229,204,.3);border-radius:1.2cqw;background:rgba(6,17,28,.4);display:flex;flex-direction:column;transition:border-color .32s cubic-bezier(.4,0,.2,1)}
 .b-home2 .tmh-c:hover{border-color:rgba(159,229,204,.8)}
 .b-home2 .tmh-q{display:block;font-size:max(5cqw,48px);line-height:.6;height:.42em;color:#9FE5CC;margin-bottom:.7cqw}
@@ -183,7 +194,11 @@ html.menu-open{overflow:hidden}
 .b-home2 .tmh-w .m{color:#B9C9C6;font-size:clamp(11px,.8cqw,12px);line-height:1.4}
 .b-home2 .tmh-w .tmh-r{color:#8FA9A8}
 @media (max-width:860px){
-  .b-home2 .tmh{grid-template-columns:1fr;gap:14px}
+  .b-home2 .tmh{grid-auto-columns:86%;gap:14px}
+  .b-home2 .tmh-n{flex-wrap:wrap;margin-top:18px}
+  .b-home2 .tmh-b{margin:0 0 0 8px}
+  .b-home2 .tmh-n .go{margin:10px 0 0 auto}
+  .b-home2 .tmh-b{flex-basis:calc(100% - 130px)}
   .b-home2 .tmh-c{padding:20px 20px 16px;border-radius:14px}
   .b-home2 .tmh-c blockquote{padding-bottom:16px}
   .b-home2 .tmh-c figcaption{gap:12px;padding-top:14px}

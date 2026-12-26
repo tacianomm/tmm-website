@@ -7,7 +7,7 @@ import { usePathname, useRouter } from 'next/navigation';
  *  under it, and it leaves upward. Back and Forward, reduced motion and same-page links skip the sheet. */
 const SHEET_IN = 560, SHEET_OUT = 720;
 /** The sheet has two colours, picked by the page it brings: navy for a page that opens on green, green for all the others, so it never melts into the page under it. */
-const OPENS_GREEN = ['/education'];
+const OPENS_GREEN = ['/knowledge'];
 const clean = (p: string) => p.replace(/\/$/, '') || '/';
 let sheetBusy = false, sheetTimer = 0;
 const sheetEl = () => {

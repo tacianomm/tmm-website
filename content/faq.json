@@ -1,9 +1,9 @@
 [
   {"q": "What do you do?", "a": "I am an AI product leader in Toronto. Eleven years in product, most of them leading engineering and design teams. Before that, seven years writing the code. Now I also build the agents myself."},
-  {"q": "What kind of role are you open to?", "a": "Product leadership roles, in Toronto (hybrid) or remote. I am also open to conversations about product strategy, AI innovation and educational opportunities."},
+  {"q": "What kind of role are you open to?", "a": "Product leadership roles. I am also open to conversations about product strategy, AI innovation and educational opportunities."},
   {"q": "What have you built with AI?", "a": "Three voice agents taken to live pilots at FutureSight Ventures, AI agents for global banks at Arteria.AI, and AI features that reached 1.2M users at Edoo. The Work page has each one in detail.", "href": "/work", "link": "See the work"},
-  {"q": "How do you work?", "a": "I start with customers: 87 interviews at FutureSight Ventures before building. Then I size the market, build the first version myself and test it before any pilot.", "href": "/how-i-work", "link": "How I work"},
-  {"q": "Do you teach or speak?", "a": "Yes. I am a guest professor in the Product Management program at George Brown College in Toronto, and I have spoken on 14 stages.", "href": "/awards", "link": "Awards and teaching"},
+  {"q": "How do you work?", "a": "I start with customers: 87 interviews at FutureSight Ventures before building. Then I size the market, build the first version myself and test it before any pilot.", "href": "/how", "link": "How I work"},
+  {"q": "Do you teach or speak?", "a": "Yes. I am a guest professor in the Product Management program at George Brown College in Toronto, and I have spoken on 14 stages.", "href": "/highlights", "link": "Awards and teaching"},
   {"q": "Where are you based?", "a": "Toronto, Canada. I moved to Canada in 2022."},
   {"q": "What is the best way to reach you?", "a": "Email tacianomm@gmail.com or send a message on LinkedIn. The form on this page also reaches me."}
 ]

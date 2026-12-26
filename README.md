@@ -2,7 +2,7 @@
 
 Portfolio of Taciano Moraes. Next.js (App Router, static export), MDX for the project pages, GSAP and Lenis for motion.
 
-- `content/boards/*.html`: the pages, imported from the approved design canvas by `scripts/import_boards.py`. Copy changes live in that script, each as an exact replacement.
+- `content/boards/*.html`: the pages. Edit them here. They first came from the design canvas through `scripts/import_boards.py`, which is retired: it would undo later edits. The testimonials on Home are built from `content/testimonials.json` (`src/lib/said.ts`).
 - `content/projects/*.mdx`: the ten project pages. Order in `content/projects/index.ts`.
 - `src/styles/boards/*.css`: generated, scoped per page. `src/styles/backdrop.css`, `site.css`: backgrounds, phone and tablet layout, menu.
 - `src/components/Motion.tsx`: smooth scroll, reveals, counters, touch behaviour. Everything stops for visitors who ask for reduced motion.
@@ -28,4 +28,4 @@ Run these on a fresh build (`npm run build`) before every push. They need Python
 | `scripts/seo_check.py` | Title, description, canonical, share card, one h1, structured data, sitemap, robots and llms.txt on every page |
 | `scripts/lh.sh <tag>` | Lighthouse, phone and desktop |
 
-Other scripts: `import_boards.py <boards folder>` rebuilds `content/boards/` from the design boards, `images.mjs` builds the image sizes, `og.py` draws the share card.
+Other scripts: `images.mjs` builds the image sizes, `og.py` draws the share card.

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import parse, { attributesToProps, domToReact, Element, type DOMNode, type HTMLReactParserOptions } from 'html-react-parser';
 import manifest from '../../content/img-manifest.json';
 import { heroHtml } from '@/lib/hero';
+import { saidHtml } from '@/lib/said';
 
 type Img = { w: number; h: number; widths: number[] };
 const images = manifest as Record<string, Img>;
@@ -94,5 +95,5 @@ export function readBoard(name: string) {
 
 /** One canvas board, served as static HTML from content/boards/<name>.html. */
 export default function Board({ name, className = '' }: { name: string; className?: string }) {
-  return <div className={`board b-${name} ${className}`} dangerouslySetInnerHTML={{ __html: boardHtml(heroHtml(name, readBoard(name)), name !== 'home2') }} />;
+  return <div className={`board b-${name} ${className}`} dangerouslySetInnerHTML={{ __html: boardHtml(heroHtml(name, readBoard(name)).replace('<!-- said: src/lib/said.ts -->', saidHtml), name !== 'home2') }} />;
 }

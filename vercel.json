@@ -1,1 +1,25 @@
-{ "framework": "nextjs" }
+{
+  "framework": "nextjs",
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/me",
+      "permanent": true
+    },
+    {
+      "source": "/how-i-work",
+      "destination": "/how",
+      "permanent": true
+    },
+    {
+      "source": "/education",
+      "destination": "/knowledge",
+      "permanent": true
+    },
+    {
+      "source": "/awards",
+      "destination": "/highlights",
+      "permanent": true
+    }
+  ]
+}

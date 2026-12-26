@@ -4,6 +4,7 @@ Copy changes approved by Taciano on 24 Dec 2026 are applied here, each as an exa
 Usage: python3 scripts/import_boards.py <dir with *.dc.html>"""
 import sys, re, json, pathlib, hashlib
 import html as _html
+if '--force' not in sys.argv: sys.exit('content/boards/ has been edited by hand since 26 Dec 2026: running this would undo those edits. Use --force only to start over from the canvas.')
 SRC = pathlib.Path(sys.argv[1]); ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOB = json.load(open(ROOT/'content/blob-map.json'))
 BOARDS = {'Main':'main','Home2':'home2','Work':'work','Timeline':'timeline','Learn':'education','Give':'awards','About':'about','Contact':'contact','Project':'project','Phone':'phone'}

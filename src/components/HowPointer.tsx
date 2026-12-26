@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 
-/** The evidence gate on the How I work page leans a little toward the pointer. Fine pointers only, and not under reduced motion. */
+/** The team tile on the How page leans a little toward the pointer. Fine pointers only, and not under reduced motion. */
 export default function HowPointer() {
   useEffect(() => {
     const box = document.querySelector<HTMLElement>('[data-how]');

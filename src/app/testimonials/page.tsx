@@ -24,7 +24,7 @@ export default function Page() {
           <section className="hw-top">
             <p className="m" style={{ color: '#9FE5CC' }}>( Testimonials ) · From LinkedIn · 2016/26</p>
             <h1 className="k">What people remember <span className="s" style={{ fontSize: '1.04em' }}>after the project ends.</span></h1>
-            <p className="b hw-lede">Eight recommendations written on LinkedIn by people I led, worked beside, studied with or built for. Word for word, one translated from Portuguese.</p>
+            <p className="b hw-lede">Eight recommendations written on LinkedIn by people I led, worked beside or studied with. Word for word, one translated from Portuguese.</p>
           </section>
 
           <section className="hw-sec" aria-label="Recommendations">

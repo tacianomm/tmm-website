@@ -1,4 +1,4 @@
-import { CONTACT, NAME, PAGES, SAME_AS, SITE, projectDescription } from '@/lib/seo';
+import { NAME, PAGES, SAME_AS, SITE, projectDescription } from '@/lib/seo';
 import { projects } from '../../../content/projects';
 
 export const dynamic = 'force-static';
@@ -17,7 +17,7 @@ export function GET() {
 - Before: Product Manager at Arteria.AI (Nov 2024 to Oct 2025), Group Product Manager at Edoo (Jan 2023 to Nov 2024), Senior Product Manager at Staircase (Nov 2021 to Dec 2022), Product Manager and first product hire at Edoo (Oct 2017 to Nov 2021), co-founder and CTO of Serenidade (Dec 2019 to Nov 2021).
 - Education: Master's in Software Management, Carnegie Mellon University, Silicon Valley (2015, on a Fulbright scholarship). MBA in Technology Management (2014) and Bachelor's in Computer Science (2012), Goiás Federal University, Brazil. Google Design Sprint Nanodegree, Udacity (2018).
 - Languages: Portuguese (native), English (bilingual), Spanish (limited working), German (elementary).
-- Open to: conversations about product strategy, AI innovation, or educational opportunities. Toronto, hybrid or remote.
+- Open to: conversations about product strategy, AI innovation, or educational opportunities. Based in Toronto.
 
 ## Pages
 
@@ -34,7 +34,7 @@ ${projects.map((p) => `- [${p.meta.summary}](${url(`/work/${p.meta.slug}`)}): ${
 
 ## Contact
 
-- Email: ${CONTACT}
+- Contact page: ${url('/contact')}
 - LinkedIn: ${SAME_AS[0]}
 - Also on: ${SAME_AS.slice(1).join(', ')}
 `;

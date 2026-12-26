@@ -3,7 +3,7 @@
   "name": "Anu Joshi, SPHRi™",
   "ini": "AJ",
   "role": "Head of Talent",
-  "rel": "Worked with Taciano, on different teams",
+  "rel": "Worked with Taciano at FutureSight",
   "date": "September 30, 2026",
   "lang": "en",
   "text": [
@@ -37,13 +37,14 @@
   "text": [
    "Taciano was an outstanding Senior Product Manager at Staircase, where we worked extensively in the fields of blockchain, artificial intelligence, and RPA. Their strategic vision, meticulous approach to product management, and excellent communication skills were invaluable. I highly recommend Taciano for any product-related role"
   ],
-  "img": "efrain-coello"
+  "img": "efrain-coello",
+  "short": "Their strategic vision, meticulous approach to product management, and excellent communication skills were invaluable."
  },
  {
   "name": "Nikhil Kumar",
   "ini": "NK",
   "role": "Senior Software Engineering Lead at Optum",
-  "rel": "Was Taciano's client",
+  "rel": "Part of Edoo's outsourced team in India",
   "date": "March 3, 2020",
   "lang": "en",
   "text": [
@@ -66,7 +67,8 @@
   "original": [
    "Taciano é um Gestor de Produto e líder altamente qualificado. Preza não somente pelo desenvolvimento de tecnologias e estratégias de negócio, mas especialmente pelas pessoas, usando o Design Thinking como ferramenta de pesquisa, ideação e co-criação para geração de valor e impacto positivo no mundo. Trabalhamos juntos no Media Lab/BR por cerca de um ano, em projetos distintos, mas sempre pude perceber suas qualidades e habilidades. Sem dúvidas, um profissinal completo!"
   ],
-  "translated": "Translated from Portuguese"
+  "translated": "Translated from Portuguese",
+  "short": "He cares not only about developing technology and business strategy, but especially about people…"
  },
  {
   "name": "Roberto Rodrigues-Filho",
@@ -78,7 +80,8 @@
   "text": [
    "Taciano is a unique person to work with, he's always searching for personal and professional development and is always seeking the balance between technology and people. He's passionate about leadership, management, and disruptive technologies that have the potential to change people's lives. This rare characteristic has made him a key asset to numerous projects he has worked on. Taciano is extremely proactive and he is always foreseeing problems and anticipating important courses of action. I worked with Taciano in many different projects as classmates in college and in the first couple of years after college in the industry. I cannot recommend his work highly enough and I would be extremely happy to work with him again in the future."
   ],
-  "img": "roberto-rodrigues-filho"
+  "img": "roberto-rodrigues-filho",
+  "short": "Taciano is extremely proactive and he is always foreseeing problems and anticipating important courses of action."
  },
  {
   "name": "Daniel Noguchi",
@@ -90,7 +93,8 @@
   "text": [
    "I've worked with Taciano both at Carnegie Mellon University (during our master's degree) and at Coupa in the Product Management team. Taciano is a great team player and working with him was a pleasure from day one. His profound attention to details and focus on quality makes quite a difference in the end result of our projects. He also brings new and innovative ideas and methodologies to the table, mixing different skills like video production to improve our presentations and design thinking to help with the ideation process."
   ],
-  "img": "daniel-noguchi"
+  "img": "daniel-noguchi",
+  "short": "His profound attention to details and focus on quality makes quite a difference in the end result of our projects."
  },
  {
   "name": "Carlos Assis",
@@ -102,6 +106,7 @@
   "text": [
    "I had the opportunity to work and study with Taciano at several fronts. We were fellow students at the same college, where we developed some interesting works alongside; and we also worked together for over two years at LabTime. Taciano is dedicated, resilient, curious, capable and always available to help and to contribute for his surrounding workplace and community. I strongly recommend his skill set."
   ],
-  "img": "carlos-assis"
+  "img": "carlos-assis",
+  "short": "Taciano is dedicated, resilient, curious, capable and always available to help and to contribute for his surrounding workplace and community."
  }
 ]
