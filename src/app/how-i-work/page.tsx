@@ -23,7 +23,7 @@ const STEPS = [
     text: 'Eleven venture ideas, and time to build only a few. Which ones deserved it? 87 customer interviews answered that.',
     value: '87', label: 'Customer interviews', href: '/work/voice-agents', link: 'Three voice agents, to live pilots' },
   { key: 's2', verb: 'size the market', title: 'Size the market', icon: 'ChartPie',
-    text: 'A venture studio decides which companies get built. At FutureSight that decision ran on 87 customer interviews and 6 validation reports across 11 ventures. Five were dropped.',
+    text: 'Before any build, I size the market: the total, the reachable and the winnable part (TAM, SAM, SOM). At FutureSight that sizing went into each validation report: 6 reports across 11 ventures. I did the same kind of work at Edoo.',
     value: '11', label: 'Ventures tested', href: '/work/venture-studio-toolkit', link: 'Venture studio toolkit' },
   { key: 's3', verb: 'build the first version myself', title: 'Build the first version myself', icon: 'Hammer',
     text: 'I built the first version of each agent, then worked with engineering on the voice stack. The collections app went from a one-day mock to pilot-ready in nine days.',

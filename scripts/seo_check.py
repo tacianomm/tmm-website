@@ -2,7 +2,7 @@
 """SEO and answer-engine checks on the built site (out/): one title, description, canonical, share card and h1 per page,
 valid structured data, a sitemap that matches the pages, alt text, link text, and text that is readable without scripts.   seo_check.py [-v]"""
 import re, json, html, pathlib, sys, collections
-OUT = pathlib.Path(__file__).resolve().parent.parent / 'out'; SITE = 'https://tacianomm.com.br'; fails = []; rows = []
+OUT = pathlib.Path(__file__).resolve().parent.parent / 'out'; SITE = 'https://www.tacianomm.com.br'; fails = []; rows = []
 pages = sorted(p for p in OUT.rglob('*.html') if p.name not in ('404.html', '_not-found.html'))
 titles = collections.Counter(); descs = collections.Counter()
 def meta(s, key, attr='name'):

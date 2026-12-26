@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ProjectMeta } from '@/components/Project';
 
 /** Where the site will live after cutover. Canonical links, the sitemap and the structured data all point here. */
-export const SITE = 'https://tacianomm.com.br';
+export const SITE = 'https://www.tacianomm.com.br';   // www is the address Vercel serves; the bare domain redirects to it (Taciano's domain setup, 26 Dec 2026)
 export const NAME = 'Taciano Moraes';
 export const CONTACT = 'tacianomm@gmail.com';
 export const OG_IMAGE = '/img/og.jpg';
