@@ -1,0 +1,10 @@
+/* 404: a tiny video (320 x 146) under a grid of round holes, which turns its pixels into dots; the line is real text on top.
+   The grid has 180 dots across at any width, and never dots smaller than 3px. */
+.nf{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,1.8cqw,28px);padding:1.4cqw 2.2cqw 5cqw}
+.nf-pic{position:relative;width:min(100%,1080px);overflow:hidden;background:var(--navy);isolation:isolate;container-type:inline-size;outline:1px solid rgba(159,229,204,.36)}
+.nf-pic video{display:block;width:100%;height:auto;image-rendering:pixelated}
+.nf-pic::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle,transparent 39%,var(--navy) 49%);background-size:max(3px,calc(100cqw / 180)) max(3px,calc(100cqw / 180))}
+.nf-pic h1.k{position:absolute;z-index:2;left:0;right:0;bottom:4%;text-align:center;font-size:clamp(22px,6cqw,64px);line-height:1;color:var(--bone);text-shadow:0 2px 3px #06111C,0 0 14px #06111C}
+.nf-pic h1 .s{display:block;font-size:1.15em;line-height:1}
+.nf-go{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,.8cqw,14px)}
+@media (max-width:860px){.nf-pic{width:calc(100% + 40px);margin:0 -20px}}
