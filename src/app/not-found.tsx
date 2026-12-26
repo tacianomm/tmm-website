@@ -17,7 +17,7 @@ export default function NotFound() {
           <p className="m" style={{ color: '#9FE5CC' }}>( 404 ) Page not found</p>
           <div className="nf-pic">
             <LoopVideo />
-            <h1 className="k">There&apos;s nothing to see here. <span className="s">Keep browsing.</span></h1>
+            <h1 className="k">This is not the page you&apos;re looking for. <span className="s">Keep browsing.</span></h1>
           </div>
           <div className="nf-go">
             <Link className="pill on" href="/work">See the work</Link>
