@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Interaction tests on the built site (out/), motion on. Prints one line per check: PASS/FAIL, what, detail.
   interact.py            everything        interact.py desktop | phone"""
-import sys, re, json, pathlib
+import math, sys, re, json, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from shot import serve, ROOT
 OUTD = ROOT / 'out'
@@ -64,12 +64,19 @@ def desktop(b, base):
         if w2 < box[2] * 1.15: bad.append((i, round(box[2]), round(w2)))
         pg.mouse.move(5, 5); pg.wait_for_timeout(120)
     ok(n == 54, 'home: 54 hero tiles', n); ok(not bad, f'home: each reachable hero tile grows on hover ({n - len(covered)} tested)', bad[:6])
-    ok(len(covered) <= 6, 'home: hero tiles reachable by the pointer at their centre', covered)
+    ok(len(covered) <= 12, 'home: hero tiles reachable by the pointer at their centre (the rest are behind the title)', covered)
     ok(not pg.errs, 'home: no console errors while hovering tiles', pg.errs[:2])
     # pointer drift
     pg.evaluate('scrollTo(0,0)'); pg.wait_for_timeout(400); pg.mouse.move(200, 200); pg.wait_for_timeout(300); pg.mouse.move(1300, 700); pg.wait_for_timeout(1500)
-    px = pg.evaluate("getComputedStyle(document.querySelector('.b-main #top')).getPropertyValue('--px')")
-    ok(px and abs(float(px)) > 0.05, 'home: hero follows the pointer', px)
+    px = pg.evaluate("document.querySelector('.b-main #top .cl').style.translate")
+    ok(px and abs(float(px.split('px')[0])) > 1, 'home: hero follows the pointer', px)
+    # the cloud turns counterclockwise as one body and its photos stay upright; no photo's colour version is fetched before the pointer comes near
+    TURN = "(()=>{const r=document.querySelector('.b-main #top').getBoundingClientRect();return [...document.querySelectorAll('.b-main #top .ft')].map(e=>{const b=e.getBoundingClientRect();return [(b.left+b.width/2-r.left)/r.width-.645,(b.top+b.height/2-r.top)/r.height-.46,b.width/e.offsetWidth,b.height/e.offsetHeight]})})()"
+    pg.mouse.move(60, 860); a0 = pg.evaluate(TURN); pg.wait_for_timeout(6000); a1 = pg.evaluate(TURN)
+    turn = [(math.atan2(-b1[1] * .865, b1[0]) - math.atan2(-b0[1] * .865, b0[0]) + math.pi) % (2 * math.pi) - math.pi for b0, b1 in zip(a0, a1) if math.hypot(b0[0], b0[1]) > .15]
+    ok(len(turn) > 30 and sum(turn) / len(turn) > .1 and max(abs(q[2] / q[3] - 1) for q in a1) < .03, 'home: the cloud turns counterclockwise, photos upright', round(sum(turn) / len(turn), 3))
+    q = new(b, 1440, 900); got = []; q.on('request', lambda r: got.append(r.url)); q.goto(base + '/', wait_until='load'); q.wait_for_timeout(4000)
+    early = [u for u in got if '/img/hero/' in u]; ok(len(early) <= 1, 'home: hero loads one sheet of photos, nothing else', [u.split('/')[-1] for u in early][:5]); ok(q.evaluate("!!document.querySelector('.b-main .hf canvas.on')") and len(q.workers) == 1, 'home: the fractal is drawn by code, in a worker'); q.context.close()
     # nav: client-side navigation to every page, then reveals work there
     for label_re, path in [('About', '/about'), ('Work', '/work'), ('Education', '/education'), ('Teaching', '/awards'), ('Timeline', '/timeline')]:
         pg.evaluate('scrollTo(0,0)'); pg.wait_for_timeout(300)

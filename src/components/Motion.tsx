@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { fillTile } from '@/lib/heroFx';
 
 /**
  * Site motion: smooth scroll, staggered reveals, counters, the timeline line, resting loops off screen, tap to expand on touch.
@@ -23,39 +24,28 @@ export default function Motion() {
     let dead = false;
 
     // Loops rest off screen
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('offscreen', !e.isIntersecting)), { rootMargin: '200px 0px' });
-    document.querySelectorAll('.board section, .board footer, .board > div > div').forEach((s) => io.observe(s));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('offscreen', !e.isIntersecting)), { rootMargin: '-1px 0px' });   // a section that only touches the edge of the screen still rests
+    document.querySelectorAll('.board section, .board footer, .board #line, .board > div > div').forEach((s) => io.observe(s));
     undo.push(() => io.disconnect());
 
-    // Hero tiles: the colour layer is fetched when a tile is first pointed at, focused or tapped, and the rest once the page is idle
-    const fill = (tile: Element | null) => tile?.querySelectorAll<HTMLElement>('[data-srcset], img[data-src]').forEach((el) => {
-      if (el.dataset.srcset) { el.setAttribute('srcset', el.dataset.srcset); el.removeAttribute('data-srcset'); }
-      if (el.dataset.src) { el.setAttribute('src', el.dataset.src); el.removeAttribute('data-src'); }
-    });
-    const onPoint = (ev: Event) => fill((ev.target as HTMLElement).closest?.('.ft') ?? null);
+    // Hero tiles: the colour photo is fetched when the pointer comes near (lib/heroFx.ts), or when a tile is pointed at, focused or tapped
+    const onPoint = (ev: Event) => fillTile((ev.target as HTMLElement).closest?.('.ft') ?? null);
     document.addEventListener('pointerover', onPoint, { passive: true });
     document.addEventListener('focusin', onPoint);
     undo.push(() => { document.removeEventListener('pointerover', onPoint); document.removeEventListener('focusin', onPoint); });
-    const warmTiles = () => {
-      const tiles = [...document.querySelectorAll('.ft')].filter((t) => (t as HTMLElement).offsetParent !== null);
-      let i = 0;
-      const step = () => { if (dead || i >= tiles.length) return; fill(tiles[i++]); fill(tiles[i++]); setTimeout(step, 120); };
-      step();
-    };
 
     // Touch: first tap opens a tile, second tap follows its link
     const onTap = (ev: Event) => {
       if (fine) return;
       const t = (ev.target as HTMLElement).closest<HTMLElement>('.ft, .pct');
       document.querySelectorAll('.is-on').forEach((o) => { if (o !== t && !o.contains(t)) o.classList.remove('is-on'); });
-      if (t && !t.classList.contains('is-on')) { ev.preventDefault(); ev.stopPropagation(); fill(t); t.classList.add('is-on'); t.closest('.cl')?.classList.add('is-on'); }
+      if (t && !t.classList.contains('is-on')) { ev.preventDefault(); ev.stopPropagation(); fillTile(t); t.classList.add('is-on'); t.closest('.cl')?.classList.add('is-on'); }
     };
     document.addEventListener('click', onTap, true);
     undo.push(() => document.removeEventListener('click', onTap, true));
 
     const start = async () => {
       if (dead) return;
-      warmTiles();
       if (reduce) return;
       const [{ default: gsap }, { default: Lenis }] = await Promise.all([import('gsap'), import('lenis')]);
       if (dead) return;
@@ -159,16 +149,6 @@ export default function Motion() {
         }));
         requestAnimationFrame(() => ScrollTrigger.refresh());
         document.fonts?.ready.then(() => { if (!dead) ScrollTrigger.refresh(); });
-      }
-      // Hero: layers drift a little with the pointer
-      const hero = document.querySelector<HTMLElement>('.b-main #top');
-      if (hero && fine) {
-        const drift = { x: 0, y: 0 };
-        const toX = gsap.quickTo(drift, 'x', { duration: 1.2, ease: 'power3.out', onUpdate: () => hero.style.setProperty('--px', drift.x.toFixed(4)) });
-        const toY = gsap.quickTo(drift, 'y', { duration: 1.2, ease: 'power3.out', onUpdate: () => hero.style.setProperty('--py', drift.y.toFixed(4)) });
-        const onMove = (e: PointerEvent) => { const r = hero.getBoundingClientRect(); if (r.bottom < 0) return; toX((e.clientX - r.left) / r.width - 0.5); toY((e.clientY - r.top) / r.height - 0.5); };
-        window.addEventListener('pointermove', onMove, { passive: true });
-        undo.push(() => window.removeEventListener('pointermove', onMove));
       }
       root.classList.add('motion-ready');
     };

@@ -3,45 +3,7 @@
    Under reduced motion globals.css switches every animation off and Ambient.tsx does not start, so everything below sits still. */
 
 /* ---------- Home hero ---------- */
-
-/* The fractal turns and breathes all the time, and leans toward the pointer.
-   Motion.tsx keeps --px / --py on #top (pointer position across the hero, -0.5 to 0.5).
-   The scale is what keeps the turned picture covering the hero's corners: at 5deg a 16:10 box needs 1.14, plus room for the lean. */
-@keyframes amb-breathe{from{transform:rotate(-4deg) scale(1.13)}to{transform:rotate(5deg) scale(1.2)}}
-.b-main #top .fxw{animation:amb-breathe 29.44s ease-in-out infinite alternate;translate:calc(var(--px,0) * -44px) calc(var(--py,0) * -30px);rotate:calc(var(--px,0) * 1.5deg)}
-@keyframes amb-breathe-phone{from{transform:rotate(-2deg) scale(1.06)}to{transform:rotate(3deg) scale(1.14)}}
-.board.b-phone .fxw{animation:amb-breathe-phone 29.44s ease-in-out infinite alternate}
-
-/* The particle field sways as a whole, on top of each dot's own drift, and slides against the pointer */
-@keyframes amb-sway{from{transform:translate(-16px,10px)}to{transform:translate(20px,-14px)}}
-.b-main #top .pt{animation:amb-sway 22.08s ease-in-out infinite alternate;translate:calc(var(--px,0) * 56px) calc(var(--py,0) * 38px)}
-.board.b-phone .pt{animation:amb-sway 22.08s ease-in-out infinite alternate}
-
-/* Wide screens (idea 02, 26 Dec 2026): the fractal and all the tiles move as one body, very slowly. Ambient.tsx writes the shared
-   motion: one transform on .fxw (drift, a turn of under one degree about the cloud's centre, and the scale that keeps the turned
-   picture covering the hero) and one per tile. Until it starts, the fractal already stands in that pose, so nothing jumps.
-   The origin is the middle of the tile cloud; Ambient.tsx uses the same two numbers. Never move the tiles' wrapper (.cl):
-   it would become the box the tiles are placed in. */
-@media (min-width:861px) and (prefers-reduced-motion:no-preference){
-  .b-main #top .fxw{animation:none;transform:scale(1.09);transform-origin:69% 47%;will-change:transform}
-}
-/* The live fractal: a canvas over the poster image, painted by a worker (public/w/herofield.js). It fades in once its first
-   full picture is there; after that the two extra still images stop crossfading under it. */
-.b-main #top .fxc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2.6s cubic-bezier(.4,0,.2,1);pointer-events:none}
-.b-main #top.live .fxc{opacity:1}
-.b-main #top.live2 .f1,.b-main #top.live2 .f2{animation:none}
-/* Near the pointer a tile shows some of its real colours and its frame lights (--g, 0 to 1, how near the pointer is);
-   the hovered tile keeps the board's own hover rule. */
-.b-main #top .ft{will-change:transform}
-.b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible) .rc{opacity:calc(var(--g,0) * .85)}
-.b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible){border-color:rgba(159,229,204,calc(.36 + var(--g,0) * .64))}
-
-/* Phone hero: no pointer, so the tiles simply float further, each at its own pace (CSS only, nothing to run) */
-@keyframes amb-float-a{from{translate:-.9cqw .6cqw}to{translate:.8cqw -1.6cqw}}
-@keyframes amb-float-b{from{translate:.8cqw .9cqw}to{translate:-1cqw -1.2cqw}}
-.board.b-phone .ft{animation-name:pop,amb-float-a;animation-duration:.6s,8.4s}
-.board.b-phone .ft:nth-child(3n){animation-name:pop,amb-float-b;animation-duration:.6s,10.6s}
-.board.b-phone .ft:nth-child(3n+1){animation-duration:.6s,6.8s}
+/* moved to src/styles/hero.css (26 Dec 2026) */
 
 /* ---------- Home: timeline teaser (#line, nineteen year marks) ---------- */
 

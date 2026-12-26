@@ -23,7 +23,7 @@ export default function Page() {
           {renderHtml(readBoard('_nav'))}
           <section className="hw-top">
             <p className="m" style={{ color: '#9FE5CC' }}>( Testimonials ) · From LinkedIn · 2016/26</p>
-            <h1 className="k">Working with me, <span className="s" style={{ fontSize: '1.04em' }}>in their words.</span></h1>
+            <h1 className="k">What people remember <span className="s" style={{ fontSize: '1.04em' }}>after the project ends.</span></h1>
             <p className="b hw-lede">Eight recommendations written on LinkedIn by people I led, worked beside, studied with or built for. Word for word, one translated from Portuguese.</p>
           </section>
 

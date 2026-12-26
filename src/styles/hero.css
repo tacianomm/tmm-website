@@ -1,0 +1,61 @@
+/* Home hero: the fractal and the photos turn as one round body, counterclockwise, once every --spin.
+   No script runs for this. The browser's compositor turns two layers (the fractal .fx and the photos' wrapper .cl) and turns each photo back
+   the other way, so it stays upright while it travels round. --k is the cloud's width over its height: the circle is flattened by it, so the
+   round motion fits a wide screen. The three turning animations must keep the same length, start and easing, or they drift apart. */
+/* --ax, --ay: from a photo's top left corner to the point it is hung from, normally its middle. Lengths, never percentages: a transform that
+   depends on the size of the box is animated by the main thread instead of the graphics card. --q is the photo's height over its width. */
+@property --ax{syntax:'<length>';inherits:false;initial-value:0px}
+@property --ay{syntax:'<length>';inherits:false;initial-value:0px}
+.b-main #top,.b-phone>div{--spin:200s;--k:1.38}
+.b-phone>div{--k:.88}
+@media (min-width:861px) and (min-aspect-ratio:164/100){.b-main #top{--k:1.46}}
+@media (min-width:861px) and (min-aspect-ratio:173/100){.b-main #top{--k:1.54}}
+@media (min-width:861px) and (min-aspect-ratio:183/100){.b-main #top{--k:1.63}}
+@media (min-width:861px) and (min-aspect-ratio:194/100){.b-main #top{--k:1.73}}
+@media (min-width:861px) and (min-aspect-ratio:207/100){.b-main #top{--k:1.85}}
+@media (min-width:861px) and (min-aspect-ratio:220/100){.b-main #top{--k:1.98}}
+@media (min-width:861px) and (min-aspect-ratio:237/100){.b-main #top{--k:2.13}}
+@media (min-width:861px) and (min-aspect-ratio:256/100){.b-main #top{--k:2.32}}
+@media (min-width:861px) and (min-aspect-ratio:280/100){.b-main #top{--k:2.5}}
+
+@keyframes h-fractal{from{transform:scaleY(calc(1/var(--k))) rotate(0deg)}to{transform:scaleY(calc(1/var(--k))) rotate(-360deg)}}
+@keyframes h-cloud{from{transform:scaleY(calc(1/var(--k))) rotate(0deg) scaleY(var(--k))}to{transform:scaleY(calc(1/var(--k))) rotate(-360deg) scaleY(var(--k))}}
+@keyframes h-upright{from{transform:scaleY(calc(1/var(--k))) rotate(0deg) scaleY(var(--k)) translate(calc(var(--ax)*-1),calc(var(--ay)*-1))}to{transform:scaleY(calc(1/var(--k))) rotate(360deg) scaleY(var(--k)) translate(calc(var(--ax)*-1),calc(var(--ay)*-1))}}
+/* each photo's own small float: its direction, pace and start are in its style (src/lib/hero.ts) */
+@keyframes h-float{0%{translate:calc(var(--fx)*-1) calc(var(--fy)*-1)}50%{translate:var(--fy) calc(var(--fx)*-1)}100%{translate:var(--fx) var(--fy)}}
+
+/* centre and size of the cloud: the same numbers as KINDS in scripts/hero.mjs */
+.hf{position:absolute;left:64.5%;top:46%;width:72%;aspect-ratio:1;margin:-36% 0 0 -36%}
+.b-phone .hf{left:50%;top:28%;width:144%;margin:-72% 0 0 -72%}
+.hf .fx{display:block;position:static;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease-out;transform:scaleY(calc(1/var(--k)));animation:h-fractal var(--spin) linear infinite;will-change:transform}
+.b-main #top .cl,.b-phone .cl{position:absolute;inset:0;z-index:1;pointer-events:none;transform-origin:64.5% 46%;animation:h-cloud var(--spin) linear infinite;will-change:transform}
+.b-phone .cl{transform-origin:50% 28%}
+.b-main #top .ft,.board.b-phone .ft{--ax:calc(var(--w)*.5);--ay:calc(var(--w)*.5*var(--q));pointer-events:auto;transform-origin:0 0;transform:translate(calc(var(--ax)*-1),calc(var(--ay)*-1));will-change:transform;
+  animation:pop .6s cubic-bezier(.86,0,.07,1) var(--pd) both,h-float var(--ft) ease-in-out var(--fd) infinite alternate,h-upright var(--spin) linear infinite;
+  transition:width .6s cubic-bezier(.86,0,.07,1),--ax .6s cubic-bezier(.86,0,.07,1),--ay .6s cubic-bezier(.86,0,.07,1),border-color .32s,opacity .32s}
+.b-main #top .ft:is(:hover,.is-on,:focus-visible),.board.b-phone .ft:is(:hover,.is-on,:focus-visible){--ax:calc(var(--hw,17cqw)*.5);--ay:calc(var(--hw,17cqw)*.5*var(--q))}
+.hf .fx.on{opacity:1}
+/* the small photos: one sheet, already tinted and cropped */
+.b-main #top .im{background:#0A3440 url(/img/hero/sheet-main-112.avif)}
+@media (min-resolution:1.5dppx){.b-main #top .im{background-image:url(/img/hero/sheet-main-200.avif)}}
+.b-phone .im{background:#0A3440 url(/img/hero/sheet-phone-168.avif)}
+.b-main #top .im::after,.b-phone .im::after{content:none}
+/* everything stops while a photo is open, so it cannot slide away from the pointer */
+.b-main #top:has(.ft:is(:hover,.is-on,:focus-visible)) :is(.fx,.cl,.ft),.b-phone>div:has(.ft:is(:hover,.is-on,:focus-visible)) :is(.fx,.cl,.ft){animation-play-state:paused}
+/* a photo opened behind the words comes in front of them, and the others all but vanish meanwhile (.up, from lib/heroFx.ts) */
+.board .cl.up{z-index:3!important}
+.board .cl.up .ft:not(:hover):not(.is-on):not(:focus-visible){opacity:.06!important}
+/* near the pointer a photo shows some of its colours and its frame lights (--g, 0 to 1, from lib/heroFx.ts) */
+.b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible) .rc{opacity:calc(var(--g,0)*.85)}
+.b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible){border-color:rgba(159,229,204,calc(.36 + var(--g,0)*.64))}
+
+/* the words stay readable while photos pass behind them */
+.hv{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(62% 58% at 14% 92%,#06111C 34%,rgba(6,17,28,.82) 58%,rgba(6,17,28,0) 100%)}
+.b-phone .hv{background:linear-gradient(0deg,#06111C 46%,rgba(6,17,28,0) 60%)}
+.hv~div{z-index:2}
+/* the title's letters block the photos behind them, the empty space beside a line does not */
+.b-main #top h1 .ln>span{pointer-events:auto;width:fit-content}
+/* the particles */
+.hp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* the whole body leans a little with the pointer (lib/heroFx.ts sets translate, the browser eases it) */
+.b-main #top :is(.hf,.cl,.hp){transition:translate 1.6s cubic-bezier(.16,.8,.3,1)}

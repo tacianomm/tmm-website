@@ -14,7 +14,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offse
 .skip:focus{left:0}
 /* Reveals: nothing is hidden by CSS. The first screen paints at once from the HTML; the motion script hides and reveals only what starts below the screen. */
 /* Loops rest while their section is off screen. */
-.offscreen,.offscreen *{animation-play-state:paused!important}
+.offscreen,.offscreen *,.offscreen::before,.offscreen::after,.offscreen ::before,.offscreen ::after{animation-play-state:paused!important}
 /* Page change */
 /* only on moves between pages (html.nav), never on the first load: a page that starts transparent paints late */
 html.nav .pt:not([data-first]){animation:ptin .8s var(--ease-out) both}

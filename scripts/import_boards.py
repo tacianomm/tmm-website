@@ -72,7 +72,7 @@ def said_html():
         f'<figcaption><img class="tmh-p" src="/img/tm-{t["img"]}-176.webp" alt="" width="176" height="176" loading="lazy" decoding="async">'
         f'<span class="tmh-w"><strong>{_html.escape(t["name"])}</strong><span class="m">{_html.escape(t["role"])}</span><span class="m tmh-r">{_html.escape(t["rel"])}</span></span></figcaption></figure>' for t in T)
     return ('<section data-bg="green" id="said" style="background: #0B2B28; padding: 9cqw 2.2cqw 8cqw"><p class="m rv" style="color: #9FE5CC">( In their words )</p>'
-            '<h2 class="k rv" style="font-size: max(6.6cqw, calc(6.6 * var(--kmin, 0px))); max-width: 70cqw; margin: 1cqw 0 4.4cqw">Working with me, <span class="s" style="font-size: 1.04em">in their words.</span></h2>'
+            '<h2 class="k rv" style="font-size: max(6.6cqw, calc(6.6 * var(--kmin, 0px))); max-width: 70cqw; margin: 1cqw 0 4.4cqw">What people remember <span class="s" style="font-size: 1.04em">after the project ends.</span></h2>'
             f'<div class="tmh">{cards}</div>'
             '<p class="rv" style="padding: 3cqw 0 0; text-align: right"><a class="go m" href="/testimonials">All eight recommendations ↗</a></p></section>\n\n')
 TEASER_PHOTOS = [(2012, 'tedxsummit-doha-stage'), (2014, 'ufg-institute'), (2015, 'cmu-classroom'), (2017, 'edoo-call-india'), (2018, 'design-sprint-aguas-cuiaba-group'),

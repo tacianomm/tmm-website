@@ -44,11 +44,6 @@
 .b-contact .cf-msg{min-height:1.5em;margin:1cqw 0 0;color:var(--mint)}
 .b-contact .cf-msg a{text-decoration:underline;text-underline-offset:3px}
 .b-phone{display:none}
-/* Hero layers drift with the pointer (Motion.tsx sets --px and --py, each from -0.5 to 0.5) */
-.b-main #top .fxw{translate:calc(var(--px,0) * -26px) calc(var(--py,0) * -18px)}
-/* on each tile, not on their wrapper: a moved wrapper would become the box the tiles are placed in and collapse the cloud */
-.b-main #top .ft{transform:translate(calc(var(--px,0) * 14px),calc(var(--py,0) * 10px))}
-.b-main #top .pt{translate:calc(var(--px,0) * 30px) calc(var(--py,0) * 22px)}
 .board .pg>*{min-width:0}
 /* Menu for phones and tablets */
 .mm{display:block}
