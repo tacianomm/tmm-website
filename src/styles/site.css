@@ -165,12 +165,6 @@ html.menu-open{overflow:hidden}
   .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]{margin-top:14px}
 }
 
-/* Timeline: logos under a stop (scripts/logos.py) */
-.b-timeline .wsl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 1.8cqw;margin-top:1cqw}
-.b-timeline .wsl img{display:block;width:auto;height:clamp(18px,1.6cqw,26px)}
-.b-timeline .wsl .ws-e-proinfo{height:clamp(28px,2.5cqw,40px)}
-@media (max-width:860px){.b-timeline .wsl{gap:10px 22px;margin-top:12px}}
-
 /* Home: a short piece of each recommendation in a strip that slides (lib/said.ts, components/Carousel.tsx), linking to /testimonials */
 .b-home2 .tmh{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4cqw) / 3);gap:2cqw;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
 .b-home2 .tmh::-webkit-scrollbar{display:none}
@@ -273,7 +267,6 @@ html.menu-open{overflow:hidden}
   .b-awards .tkg{--th:52px;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;padding-bottom:28px}
   .b-awards .tkg>.grw{grid-column:1 / -1;grid-row:auto;margin-bottom:10px}
   .b-awards .tkl{margin-bottom:10px}
-  .b-awards .tkl:empty{display:none}
   .b-awards .tkc .m{margin-bottom:5px}
   .b-awards .tkt+.tkt{margin-top:7px}
   .b-awards .tka{padding:24px 0 14px}

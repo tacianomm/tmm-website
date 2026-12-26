@@ -14,8 +14,8 @@ NAMED = {'FutureSight Ventures': 'work/futuresight.svg', 'Arteria.AI': 'work/art
          'George Brown College': 'work/george-brown.svg', 'Goiás Federal University': 'education/ufg.png'}
 # Short courses in the 'Also' line on Home: a small logo before the text
 COURSE = {'Project Leadership, PMI': 'pmi.png', 'Design Thinking Crash Course, Stanford': 'stanford.png'}
-# Timeline: logos under a stop, after the paragraph that ends with the text
-STOPS = {'Seven years as a developer followed.</p>': [('LabTIME, UFG', 'work/labtime.svg'), ('E-ProInfo', 'work/e-proinfo.png')]}
+# Timeline, 2008: LabTIME and e-ProInfo in one picture, framed and placed like the photos of the other stops
+PHOTO_2008 = ('Seven years as a developer followed.</p></div>', '<div class="rv" style="position: absolute; left: 16.97%; bottom: 93.45%"><span class="dg" style="width: 15.5cqw; flex: none"><img src="img:labtime-eproinfo" alt="The logos of LabTIME, at UFG, and of e-ProInfo" style="aspect-ratio: 16 / 10; object-position: center"></span></div>')
 # Talks on Teaching, newest first: name (the logo's text alternative), logo, place and year, talk titles.
 # No logo file for E-Proje, so it keeps its written name.
 TALKS = [
@@ -34,10 +34,10 @@ TALKS = [
     ('UFG Entrepreneurship Day', 'education/ufg.png', 'Entrepreneurship Day · 2017', ['Career and networking through LinkedIn']),
     ('IBM HackaTruck', 'talks/hackatruck.png', 'Sponsored by IBM · 2016', ['Is Silicon Valley really enchanted?']),
 ]
-# Talks given somewhere else than the 14 stages. The last one has no confirmed place, so no logo
+# Talks given somewhere else than the 14 stages
 ELSEWHERE = [('State University of Goiás', 'talks/ueg.png', 'Trindade · 2017', ['In search of the enchanted Silicon Valley']),
              ('Goiânia City Hall', 'talks/goiania-city-hall.png', '2018', ['Agile project management with Scrum', 'User experience']),
-             (None, None, '2016', ['Design thinking in digital product development'])]
+             ('Federal University of Goiás', 'education/ufg.png', 'Digital entrepreneurship class · 2016', ['Design thinking in digital product development'])]
 def img(path, cls):
     assert (LOGOS/path).is_file(), f'missing {path}'
     return f'<img class="{cls}" src="/img/logos/{path}" alt="" loading="lazy" decoding="async">'
@@ -65,7 +65,7 @@ def taught(m):    # Teaching: the logo at the left of the text, in place of the 
     return f'<div class="tsc">{head(name, tag)}<div class="tsh">{date}{role}</div>' if name in NAMED else m.group(0)
 def keep(t): return t.replace(' · ', ' ·&nbsp;')   # the dot stays with the year when the line wraps
 def cell(name, path, place, titles):
-    mark = head_of(name, path) if path else f'<h3 class="tkn">{name}</h3>' if name else ''
+    mark = head_of(name, path) if path else f'<h3 class="tkn">{name}</h3>'
     return f'<div class="tkc"><div class="tkl">{mark}</div><p class="m">{keep(place)}</p>' + ''.join(f'<p class="tkt">{t}</p>' for t in titles) + '</div>\n'
 def talks(m):     # Teaching: the stages and the titles in one grid, each logo with the talk given there
     photo = re.search(r'<div class="grw">.*?</div>', m.group(0), re.S).group(0)
@@ -84,10 +84,7 @@ for f in sorted((ROOT/'content/boards').glob('*.html')):
     if f.stem in ('main', 'work'): s, d = re.subn(HEADING, company, s)
     if f.stem == 'home2':
         for text, file in COURSE.items(): s = s.replace(f'<span>{text}', f'<span class="crs">{img("education/" + file, "crl")}{text}')
-    if f.stem == 'timeline':
-        s = re.sub(r'<div class="wsl">.*?</div>', '', s)
-        for text, marks in STOPS.items():
-            assert s.count(text) == 1, text
-            s = s.replace(text, text + '<div class="wsl">' + ''.join(img(p, 'ws-' + pathlib.Path(p).stem).replace('alt=""', f'alt="{n}"') for n, p in marks) + '</div>')
+    if f.stem == 'timeline' and 'img:labtime-eproinfo' not in s:
+        after, photo = PHOTO_2008; assert s.count(after) == 1; s = s.replace(after, after + photo)
     if f.stem == 'awards': s, d = re.subn(r'<div>' + HEADING + r'(<p style="[^"]*">[^<]*</p>)', taught, s); s = re.sub(STAGES, talks, s, flags=re.S)
     if s != old: f.write_text(s); print(f'{f.name}: {a} skills, {b} schools, {c} outside links and {d} headings looked at')
