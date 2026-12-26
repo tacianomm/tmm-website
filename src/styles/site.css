@@ -259,12 +259,15 @@ html.menu-open{overflow:hidden}
 .b-awards .tkl:has(.tk-sbta){--s:.9}
 .b-awards .tkl:has(.tk-google-devfest){--s:.76}
 .b-awards .tkl:has(.tk-its-rio,.tk-sebrae){--s:.86}
+.b-awards .tkl:has(.tk-goiania-city-hall){--s:.74}
+.b-awards .tkl:has(.tk-ueg){--s:.6}
 .b-awards .tka{border-top:1px solid rgba(236,232,220,.2);padding:2.2cqw 0 1.4cqw}
 .b-awards .tkp{color:#8FA9A8;margin:0 0 2.6cqw}
 @media (max-width:860px){
   .b-awards .tkg{--th:52px;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;padding-bottom:28px}
   .b-awards .tkg>.grw{grid-column:1 / -1;grid-row:auto;margin-bottom:10px}
   .b-awards .tkl{margin-bottom:10px}
+  .b-awards .tkl:empty{display:none}
   .b-awards .tkc .m{margin-bottom:5px}
   .b-awards .tkt+.tkt{margin-top:7px}
   .b-awards .tka{padding:24px 0 14px}
