@@ -197,7 +197,8 @@ export default function FooterFx() {
           for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
             const x = (i + 0.5) * g, y = (j + 0.5) * g;
             const c = (al(x, y) * 2 + al(x - q, y - q) + al(x + q, y - q) + al(x - q, y + q) + al(x + q, y + q)) / 6;
-            if (c > 0.3) { X.push(x + offX); Y.push(y + ext); F.push(0.5 + 0.5 * c); }   // edge cells get a smaller dot, so the letters keep their outline
+            // about four cells in ten are left empty, so the word is a little harder to read (Taciano, 26 Dec 02:30: 'a little more sparse')
+            if (c > 0.3 && rnd(j * cols + i, 21) < 0.6) { X.push(x + offX); Y.push(y + ext); F.push(0.5 + 0.5 * c); }   // edge cells get a smaller dot, so the letters keep their outline
           }
           n = X.length;
           hx = Float32Array.from(X); hy = Float32Array.from(Y); rf = Float32Array.from(F);

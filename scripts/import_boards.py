@@ -127,15 +127,14 @@ def patch(key, body):
         # --- TEDx filmstrip (idea 10, Taciano 26 Dec 2026) -------------------------------------------------
         # One box (.fsp, sticky when Filmstrip.tsx turns the pin on) holds the section's heading, text, strip and a counter;
         # .fst around it is the tall track the pin travels in. The strip's seven repeats only fed the old marquee, so they go:
-        # every photo is still there once (but see the poster, below). The images get class "fl" for their sizes (Board.tsx sizesFor).
+        # every photo is still there once. The images get class "fl" for their sizes (Board.tsx sizesFor).
         i = body.index('<span class="k">TEDx</span>'); a0 = body.index('>', body.rindex('<section', 0, i)) + 1; b0 = body.index('</section>', i)
         sec = body[a0:b0]; assert sec.count('<div class="fsw rv"') == 1
         sec, n = re.subn(r'<span class="dg"[^>]*><img src="img:[^"]*" alt=""[^>]*></span>', '', sec); assert n == 7, n
-        # the TEDxGoiânia speaker poster stays out of the large strip: at this size it is a big photo of his face (his rule: no big photo focused on my face)
-        sec, n = re.subn(r'<span class="dg"[^>]*><img src="img:tedxgoiania-2026-poster"[^>]*></span>', '', sec); assert n == 1, n
-        sec, n = re.subn(r'(<span class="dg"[^>]*><img) (src="img:)', r'\1 class="fl" \2', sec); assert n == 6, n
+        # the TEDxGoiânia speaker poster is in the strip: Taciano, 26 Dec 02:30, on leaving it out as a big photo of his face: 'No, it's not. Get it back.'
+        sec, n = re.subn(r'(<span class="dg"[^>]*><img) (src="img:)', r'\1 class="fl" \2', sec); assert n == 7, n
         sec = sec.replace('<div class="fsw rv"', '<div class="fsw fsx rv"')
-        counter = '<div class="fsc m" aria-hidden="true"><span class="fsn">01</span><span class="fsb"><i></i></span><span>06</span></div>'
+        counter = '<div class="fsc m" aria-hidden="true"><span class="fsn">01</span><span class="fsb"><i></i></span><span>07</span></div>'
         body = body[:a0] + '\n<div class="fst"><div class="fsp">' + sec.strip() + counter + '</div></div>\n' + body[b0:]
         # --- end TEDx filmstrip ----------------------------------------------------------------------------
     if key == 'education':
