@@ -35,6 +35,8 @@ function sizesFor(cls: string) {
   if (/\brc\b/.test(cls)) return '(max-width: 860px) 50vw, 18vw';           // hero tiles, opened
   if (/\bpc\b/.test(cls)) return '(max-width: 860px) 34vw, 12vw';          // photo clouds on About: small frames
   if (/\bab\b/.test(cls)) return '(max-width: 860px) 40vw, 17vw';          // the six photos at the top of About
+  if (/\bfl\b/.test(cls)) return '(max-width: 860px) 78vw, 56vw';          // TEDx filmstrip on Awards: one large photo at a time
+  if (/\btpi\b/.test(cls)) return '(max-width: 860px) 12vw, 6vw';          // tiny photos on the home timeline teaser
   return DEFAULT_SIZES;
 }
 
@@ -58,7 +60,9 @@ export function boardHtml(html: string) {
       return `<picture><source type="image/avif" data-srcset="${srcSet(slug, 'avif')}" sizes="${sizes}"><source type="image/webp" data-srcset="${srcSet(slug, 'webp')}" sizes="${sizes}"><img ${rest} src="${BLANK}" data-src="${fallback(slug)}" decoding="async"></picture>`;
     }
     const load = lead-- > 0 ? (lead === 1 ? 'fetchpriority="high"' : 'loading="eager"') : 'loading="lazy"';
-    return `<picture><source type="image/avif" srcset="${srcSet(slug, 'avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcSet(slug, 'webp')}" sizes="${sizes}"><img ${rest} src="${fallback(slug)}" ${load} decoding="async"></picture>`;
+    // The hero's second and third fractal only crossfade where the fractal is not drawn live (phones, touch screens): with a mouse on a wide screen they are never fetched
+    const skip = /\bf[12]\b/.test(cls) ? `<source media="(min-width: 861px) and (hover: hover) and (pointer: fine)" srcset="${BLANK}">` : '';
+    return `<picture>${skip}<source type="image/avif" srcset="${srcSet(slug, 'avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcSet(slug, 'webp')}" sizes="${sizes}"><img ${rest} src="${fallback(slug)}" ${load} decoding="async"></picture>`;
   });
   return html.replace(/<a\b([^>]*\bhref="https?:[^"]*"[^>]*)>/g, (tag, attrs: string) => (/\btarget=/.test(attrs) ? tag : `<a${attrs} target="_blank" rel="noopener noreferrer">`));
 }

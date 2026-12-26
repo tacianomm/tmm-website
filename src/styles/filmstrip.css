@@ -1,0 +1,37 @@
+/* TEDx filmstrip on Awards (idea 10, Taciano 26 Dec 2026). Markup: scripts/import_boards.py; script: src/components/Filmstrip.tsx.
+   .fst  the track (tall only while pinned)   .fsp  the box that pins: heading, text, strip, counter
+   .fsx  the strip's window (was the marquee's .fsw)   .fs  the row of photos   .fsc  the counter
+   Two states. Default: a sideways row that swipes and snaps, one large photo with its neighbours peeking
+   (phones, touch, reduced motion, short windows, and when the script has not run).
+   .fs-on (set by the script): the box pins and the row travels sideways with the page scroll. */
+
+/* ---------- the row, both states ---------- */
+.b-awards .fst{--fw:min(56cqw,78vw)}
+.b-awards .fsx{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.b-awards .fsx::-webkit-scrollbar{display:none}
+.b-awards .fsx:focus-visible{outline:2px solid #9FE5CC;outline-offset:-2px}
+/* the first and last photo can reach the middle; the room above and below is for the corner marks and the glow */
+.b-awards .fsx .fs{animation:none;padding:1.4cqw calc((100cqw - var(--fw)) / 2)}
+.b-awards .fsx .fs>.dg{box-sizing:border-box;width:var(--fw)!important;scroll-snap-align:center}
+
+/* ---------- counter: which photo of seven, and a line that fills ---------- */
+.b-awards .fsc{display:flex;align-items:center;gap:1.2cqw;margin-top:.6cqw;padding:0 2.2cqw;color:#9FE5CC;font-size:clamp(11px,.86cqw,13px);font-variant-numeric:tabular-nums}
+.b-awards .fsc .fsb{position:relative;flex:none;width:max(16cqw,120px);height:1px;background:rgba(236,232,220,.22)}
+.b-awards .fsc .fsb i{position:absolute;left:0;right:0;top:-.5px;height:2px;background:#9FE5CC;transform-origin:0 50%;transform:scaleX(var(--fp,0))}
+.b-awards .fsc>span:last-child{color:#8FA9A8}
+
+/* ---------- pinned: wide screens with a mouse, motion allowed ---------- */
+.b-awards .fst.fs-on{height:calc(100svh + var(--ft,0px))}
+.b-awards .fst.fs-on .fsp{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center}
+.b-awards .fst.fs-on .fsx{overflow:hidden;scroll-snap-type:none;margin-top:1.6cqw!important}
+.b-awards .fst.fs-on .fs{will-change:transform}
+/* the photo in the middle is full size and bright, its neighbours stand back (--f: 1 in the middle, 0 one place away) */
+.b-awards .fst.fs-on .fs>.dg,.b-awards .fst.fs-on .fs>.dg:hover{scale:calc(.84 + .16 * var(--f,0));opacity:calc(.5 + .5 * var(--f,0));transition:box-shadow .32s cubic-bezier(.4,0,.2,1)}
+
+/* ---------- phones: the section has side padding there, the strip still runs edge to edge ---------- */
+@media (max-width:860px){
+  .b-awards .fst{--fw:78vw}
+  .b-awards .fsx{margin:22px -20px 0!important}
+  .b-awards .fsx .fs{gap:12px;padding:10px calc((100vw - var(--fw)) / 2)}
+  .b-awards .fsc{gap:12px;margin-top:6px;padding:0}
+}

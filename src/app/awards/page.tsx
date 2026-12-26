@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Board from '@/components/Board';
 import JsonLd from '@/components/JsonLd';
+import Filmstrip from '@/components/Filmstrip';
 import { pageMeta } from '@/lib/seo';
 import '@/styles/boards/awards.css';
+import '@/styles/filmstrip.css';
 
 export const metadata: Metadata = pageMeta('/awards');
 
 export default function Page() {
-  return (<><JsonLd path="/awards" /><Board name="awards" /></>);
+  return (<><JsonLd path="/awards" /><Board name="awards" /><Filmstrip /></>);
 }

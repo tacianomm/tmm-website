@@ -7,7 +7,7 @@
 .b-tm blockquote p{margin:0 0 1em;font-size:clamp(15px,1.28cqw,19px);line-height:1.55;color:#ECE8DC}
 .b-tm blockquote p:last-child{margin-bottom:0}
 .b-tm figcaption{display:flex;align-items:center;gap:1.1cqw;margin-top:1.8cqw;padding-top:1.5cqw;border-top:1px solid rgba(236,232,220,.16)}
-.b-tm .tm-i{flex:none;width:max(3.4cqw,44px);height:max(3.4cqw,44px);border-radius:50%;border:1px solid #9FE5CC;display:grid;place-items:center;font-size:max(1.3cqw,16px);color:#9FE5CC;background:rgba(159,229,204,.08);letter-spacing:.02em}
+.b-tm .tm-i{flex:none;width:max(3.8cqw,48px);height:max(3.8cqw,48px);border-radius:50%;border:1px solid rgba(159,229,204,.7);object-fit:cover;background:rgba(159,229,204,.08)}
 .b-tm .tm-w{display:flex;flex-direction:column;gap:.3em;min-width:0}
 .b-tm .tm-w strong{font-weight:600;font-size:clamp(15px,1.22cqw,18px)}
 .b-tm .tm-w .m{color:#B9C9C6;font-size:clamp(11px,.82cqw,12px);line-height:1.4}

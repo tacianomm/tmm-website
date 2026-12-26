@@ -6,7 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from shot import serve, ROOT
 OUTD = ROOT / 'out'
 routes = [a for a in sys.argv[1:]] or ['/'] + sorted('/' + str(p.relative_to(OUTD))[:-5] for p in OUTD.rglob('*.html') if p.name not in ('index.html', '404.html', '_not-found.html'))
-JS = r"""() => { const o = []; const all = document.querySelectorAll('.board *'); let i = 0;
+JS = r"""() => { const o = []; const all = document.querySelectorAll('.board *:not(canvas.fdc)'); let i = 0;
   const anim = new Set(document.getAnimations().filter(x => x.playState === 'running').map(x => x.effect && x.effect.target).filter(Boolean));
   for (const e of all) { i++; if (e.closest('svg') && e.tagName !== 'svg') continue; let q = e, moving = false; while (q && q !== document.body) { if (anim.has(q)) { moving = true; break } q = q.parentElement } if (moving) continue; const r = e.getBoundingClientRect(); if (!r.width && !r.height) continue;
     o.push([i, e.tagName + '.' + String(e.className.baseVal ?? e.className).slice(0, 22), Math.round(r.left), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height)]) }

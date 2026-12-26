@@ -23,3 +23,15 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Page change as a sheet (Ideas board, no. 8): a green panel with a rounded top slides up over the page being left;
+   the new page loads under it and the panel leaves upward while the page rises. Links.tsx sets the classes. */
+#sheet{position:fixed;left:0;right:0;top:0;height:100lvh;z-index:2147483000;pointer-events:none;visibility:hidden;transform:translate3d(0,103%,0);
+  background:#0B2B28 radial-gradient(120% 70% at 50% 0%,rgba(159,229,204,.16) 0%,rgba(159,229,204,0) 70%);border-radius:3.4vw 3.4vw 0 0;will-change:transform}
+#sheet.up{visibility:visible;pointer-events:auto;transform:translate3d(0,0,0);transition:transform .56s var(--ease-io)}
+#sheet.out{visibility:visible;transform:translate3d(0,-103%,0);border-radius:0 0 3.4vw 3.4vw;transition:transform .72s var(--ease-io),border-radius .3s linear}
+html.via-sheet .pt:not([data-first]){animation:ptrise .9s var(--ease-out) both}
+@keyframes ptrise{from{transform:translateY(9vh)}}
+/* Titles that settle letter by letter (Ideas board, no. 5): Motion.tsx splits a title while it is animating and puts the plain text back after */
+.lw{display:inline-block;white-space:nowrap}
+.lc{display:inline-block;will-change:transform,opacity}

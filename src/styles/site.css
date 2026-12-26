@@ -177,3 +177,40 @@ html.menu-open{overflow:hidden}
   /* About: the three framed photos keep their overlap, sized to the column */
   .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]{margin-top:14px}
 }
+
+/* Home: three short recommendations before the footer, linking to /testimonials (26 Dec 2026) */
+.b-home2 .tmh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.b-home2 .tmh-c{margin:0;padding:2.2cqw 2.2cqw 1.9cqw;border:1px solid rgba(159,229,204,.3);border-radius:1.2cqw;background:rgba(6,17,28,.4);display:flex;flex-direction:column;transition:border-color .32s cubic-bezier(.4,0,.2,1)}
+.b-home2 .tmh-c:hover{border-color:rgba(159,229,204,.8)}
+.b-home2 .tmh-q{display:block;font-size:max(5cqw,48px);line-height:.6;height:.42em;color:#9FE5CC;margin-bottom:.7cqw}
+.b-home2 .tmh-c blockquote{margin:0}
+.b-home2 .tmh-c blockquote p{font-size:clamp(15px,1.36cqw,20px);line-height:1.5;color:#ECE8DC}
+.b-home2 .tmh-c figcaption{display:flex;align-items:center;gap:1cqw;margin-top:auto;padding-top:1.8cqw}
+.b-home2 .tmh-c blockquote{padding-bottom:1.8cqw;border-bottom:1px solid rgba(236,232,220,.16)}
+.b-home2 .tmh-p{flex:none;width:max(3.6cqw,46px);height:max(3.6cqw,46px);border-radius:50%;object-fit:cover;border:1px solid rgba(159,229,204,.7)}
+.b-home2 .tmh-w{display:flex;flex-direction:column;gap:.3em;min-width:0}
+.b-home2 .tmh-w strong{font-weight:600;font-size:clamp(15px,1.18cqw,18px)}
+.b-home2 .tmh-w .m{color:#B9C9C6;font-size:clamp(11px,.8cqw,12px);line-height:1.4}
+.b-home2 .tmh-w .tmh-r{color:#8FA9A8}
+@media (max-width:860px){
+  .b-home2 .tmh{grid-template-columns:1fr;gap:14px}
+  .b-home2 .tmh-c{padding:20px 20px 16px;border-radius:14px}
+  .b-home2 .tmh-c blockquote{padding-bottom:16px}
+  .b-home2 .tmh-c figcaption{gap:12px;padding-top:14px}
+}
+
+/* Home timeline teaser: tiny photos stand above their year marks; the one for the year under the pointer grows and shows its colours */
+.b-main #line{padding-top:7cqw!important}
+.b-main #line .lt{position:relative;display:block;min-width:0}
+.b-main #line .tp{position:absolute;bottom:calc(100% + 1cqw);width:3cqw;translate:-50% 0;transform-origin:50% 100%;border:1px solid rgba(159,229,204,.5);border-radius:.25cqw;background:#06111C;transition:scale .32s cubic-bezier(.4,0,.2,1),border-color .32s cubic-bezier(.4,0,.2,1);animation:tpf 6.4s ease-in-out infinite alternate;animation-delay:calc(var(--n,0) * -1.37s)}
+.b-main #line .tp::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:1cqw;background:rgba(159,229,204,.45)}
+.b-main #line .tp img{display:block;width:100%;height:auto;object-fit:cover;border-radius:.2cqw;filter:grayscale(1) brightness(.78) contrast(1.08);transition:filter .32s cubic-bezier(.4,0,.2,1)}
+.b-main #line .tp picture{display:block}
+@keyframes tpf{from{translate:-50% 0}to{translate:-50% -.4cqw}}
+.b-main #line:hover[data-year="2012"] .tp[data-y="2012"],.b-main #line:hover[data-year="2014"] .tp[data-y="2014"],.b-main #line:hover[data-year="2015"] .tp[data-y="2015"],.b-main #line:hover[data-year="2017"] .tp[data-y="2017"],.b-main #line:hover[data-year="2018"] .tp[data-y="2018"],.b-main #line:hover[data-year="2019"] .tp[data-y="2019"],.b-main #line:hover[data-year="2021"] .tp[data-y="2021"],.b-main #line:hover[data-year="2023"] .tp[data-y="2023"],.b-main #line:hover[data-year="2024"] .tp[data-y="2024"],.b-main #line:hover[data-year="2025"] .tp[data-y="2025"],.b-main #line:hover[data-year="2026"] .tp[data-y="2026"]{scale:1.9;z-index:2;border-color:#ECE8DC}
+.b-main #line:hover[data-year="2012"] .tp[data-y="2012"] img,.b-main #line:hover[data-year="2014"] .tp[data-y="2014"] img,.b-main #line:hover[data-year="2015"] .tp[data-y="2015"] img,.b-main #line:hover[data-year="2017"] .tp[data-y="2017"] img,.b-main #line:hover[data-year="2018"] .tp[data-y="2018"] img,.b-main #line:hover[data-year="2019"] .tp[data-y="2019"] img,.b-main #line:hover[data-year="2021"] .tp[data-y="2021"] img,.b-main #line:hover[data-year="2023"] .tp[data-y="2023"] img,.b-main #line:hover[data-year="2024"] .tp[data-y="2024"] img,.b-main #line:hover[data-year="2025"] .tp[data-y="2025"] img,.b-main #line:hover[data-year="2026"] .tp[data-y="2026"] img{filter:none}
+@media (max-width:860px){
+  .b-main #line .tp{width:6.4cqw;bottom:calc(100% + 6px)}
+  .b-main #line .tp::after{height:6px}
+  .b-main #line .tp:nth-child(even){display:none}
+}

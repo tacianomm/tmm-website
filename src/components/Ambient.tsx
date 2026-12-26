@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation';
 
 /**
  * Ambient motion and pointer play (styles in src/styles/ambient.css):
- *  - home hero: every tile has its own depth, floats, and is nudged away from the pointer; near tiles light up
+ *  - home hero: the fractal and all the tiles move as one body, very slowly, and lean with the pointer; near tiles light up;
+ *    on wide screens with a mouse the fractal is drawn live by a worker (public/w/herofield.js)
  *  - home timeline teaser: the year marks rise and whiten under the pointer, the year shows above them
  *  - footer wordmark: a spotlight of brighter dots follows the pointer
  * The constant part of each is CSS and needs none of this. Nothing here runs before the page has loaded,
@@ -27,20 +28,22 @@ export default function Ambient() {
     };
 
     /* ---------- Home hero ---------- */
+    /* Idea 02, with Taciano's change (26 Dec 2026): "very slowly, moving all photos together".
+       The tiles no longer float each on its own path. The fractal and the 54 tiles move as one body: one slow drift and one very
+       small rotation about the cloud's centre. The body leans a little with the pointer and tiles near the pointer light up.
+       On wide screens with a mouse the fractal itself is drawn live in a worker (public/w/herofield.js) and fades in over the poster image. */
     function hero() {
       const top = document.querySelector<HTMLElement>('.b-main #top');
       if (!top) return;
       const els = [...top.querySelectorAll<HTMLElement>('.ft')];
       if (!els.length) return;
-      // a steady pseudo-random number per tile, so every visit moves the same way
-      const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
-      const tiles = els.map((el, i) => ({
-        el, cx: 0, cy: 0,
-        depth: -0.35 + rnd(i, 1) * 1.35,                      // below 0: far, drifts with the pointer; up to 1: near, moves against it
-        amp: 5 + rnd(i, 2) * 8, w1: 0.38 + rnd(i, 3) * 0.5, w2: 0.3 + rnd(i, 4) * 0.45, p1: rnd(i, 5) * 6.283, p2: rnd(i, 6) * 6.283,
-        x: 0, y: 0, g: 0, sx: NaN, sy: NaN, sg: 0,
-      }));
+      const fxw = top.querySelector<HTMLElement>('.fxw');
+      const tiles = els.map((el) => ({ el, cx: 0, cy: 0, x: 0, y: 0, g: 0, sx: NaN, sy: NaN, sg: 0 }));
+      // the body's own motion is for wide screens; on phones the CSS in ambient.css keeps the hero moving
+      const ORIGIN = [0.69, 0.47];                              // the cloud's centre as a share of .fxw: the same numbers as transform-origin in ambient.css
+      const body = matchMedia('(min-width: 861px)').matches && !!fxw;
       let hx = 0, hy = 0, hw = 1, hh = 1, hz = 1;               // hero box in page coordinates; hz is its CSS zoom (wide, short screens shrink the hero)
+      let ox = 0, oy = 0;                                        // the cloud's centre, in the hero's own pixels: the point everything turns about
       const measure = () => {
         const r = top.getBoundingClientRect();
         // offset* below are in the hero's own (unzoomed) pixels, the pointer is in screen pixels: hz converts one to the other
@@ -48,6 +51,8 @@ export default function Ambient() {
         hx = r.left + window.scrollX; hy = r.top + window.scrollY; hw = (r.width || 1) / hz; hh = (r.height || 1) / hz;
         // offset* ignore transforms, so the resting place is read without stopping the motion
         for (const t of tiles) { t.cx = t.el.offsetLeft + t.el.offsetWidth / 2; t.cy = t.el.offsetTop + t.el.offsetHeight / 2; }
+        // the fractal turns about the point CSS names (transform-origin of .fxw); the tiles use the same point, so the two stay in step
+        if (fxw) { ox = fxw.offsetLeft + fxw.offsetWidth * ORIGIN[0]; oy = fxw.offsetTop + fxw.offsetHeight * ORIGIN[1]; }
       };
       let hovered: Element | null = null;
       let px = 0, py = 0, has = false;                           // pointer in client coordinates
@@ -64,48 +69,90 @@ export default function Ambient() {
         top.addEventListener('focusout', onFocus);
         undo.push(() => { window.removeEventListener('pointermove', onMove); document.documentElement.removeEventListener('pointerleave', onLeave); top.removeEventListener('pointerover', onOver); top.removeEventListener('focusin', onFocus); top.removeEventListener('focusout', onFocus); });
       }
-      const R = 250, PUSH = 26, PAR = 44;                        // reach of the pointer, strongest push, strongest parallax (px)
-      let raf = 0, last = 0, visible = false, shown = top.offsetParent !== null;
+
+      /* The live fractal. The canvas sits over the poster inside .fxw and is painted by the worker; nothing of it runs on this thread. */
+      let worker: Worker | null = null, sentX = 0, sentY = 0, live = false, running = false;
+      const post = (m: unknown, t?: Transferable[]) => { try { worker?.postMessage(m, t ?? []); } catch { /* the worker is gone */ } };
+      const canLive = body && fine && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined' && 'transferControlToOffscreen' in HTMLCanvasElement.prototype;
+      if (canLive && fxw) {
+        const cv = document.createElement('canvas');
+        cv.className = 'fxc'; cv.width = 1152; cv.height = 720; cv.setAttribute('aria-hidden', 'true');
+        let t1 = 0;
+        // a moment after the page's own start-up work, so the two do not compete for the processor
+        const t0 = window.setTimeout(() => {
+          if (dead) return;
+          fxw.appendChild(cv);
+          try {
+            worker = new Worker('/w/herofield.js');
+            const off = cv.transferControlToOffscreen();
+            worker.onmessage = (e) => {
+              if (e.data?.ready && !dead) {
+                top.classList.add('live'); live = true;
+                t1 = window.setTimeout(() => top.classList.add('live2'), 2800);   // once the canvas covers them, the still images stop crossfading
+              }
+              if (e.data?.stats) (window as unknown as { __hero?: unknown }).__hero = e.data.stats;
+            };
+            worker.onerror = () => { worker?.terminate(); worker = null; cv.remove(); };
+            post({ init: true, canvas: off, w: cv.width, h: cv.height, debug: /[?&]herostats/.test(location.search) }, [off]);
+            if (running) post({ run: true });
+          } catch { worker = null; cv.remove(); }
+        }, 700);
+        undo.push(() => { clearTimeout(t0); clearTimeout(t1); worker?.terminate(); worker = null; cv.remove(); top.classList.remove('live', 'live2'); });
+      }
+
+      const R = 250, LEAN = 18;                                  // reach of the pointer's light, and how far the body leans with the pointer (px)
+      const TAU = Math.PI * 2;
+      let raf = 0, last = 0, clock = 0, visible = false, shown = top.offsetParent !== null;
+      const setRun = (v: boolean) => { if (v !== running) { running = v; post({ run: v }); } };
       const frame = (now: number) => {
         raf = 0;
-        if (dead || !visible || !shown) return;
-        const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
-        const t = now / 1000, k = 1 - Math.exp(-dt * 5.5), kp = 1 - Math.exp(-dt * 3);
+        if (dead || !visible || !shown || document.hidden) { setRun(false); return; }
+        setRun(true);
+        const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now; clock += dt;
+        const k = 1 - Math.exp(-dt * 5.5), kp = 1 - Math.exp(-dt * 3);
         const mx = (px + window.scrollX - hx) / hz, my = (py + window.scrollY - hy) / hz;   // pointer inside the hero box, in the hero's own pixels
         const inside = has && my > -R && my < hh + R;
         nx += ((inside ? Math.max(-0.5, Math.min(0.5, mx / hw - 0.5)) : 0) - nx) * kp;
         ny += ((inside ? Math.max(-0.5, Math.min(0.5, my / hh - 0.5)) : 0) - ny) * kp;
+        // the one motion everything shares: under one degree of turn and a few pixels of drift, each over more than a minute, eased in from rest
+        const ramp = 1 - Math.exp(-clock / 3);
+        const th = body ? 0.014 * Math.sin((TAU * clock) / 97) * ramp : 0;
+        const dx = body ? 10 * Math.sin((TAU * clock) / 71) * ramp : 0, dy = body ? 7 * Math.sin((TAU * clock) / 83 + 1.3) * ramp : 0;
+        const cs = Math.cos(th) - 1, sn = Math.sin(th);
+        const bx = dx - nx * LEAN, by = dy - ny * LEAN * 0.7;
+        if (body && fxw) fxw.style.transform = `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) rotate(${th.toFixed(5)}rad) scale(1.09)`;
         for (const o of tiles) {
-          let tx = Math.sin(t * o.w1 + o.p1) * o.amp - nx * o.depth * PAR;
-          let ty = Math.cos(t * o.w2 + o.p2) * o.amp * 1.25 - ny * o.depth * PAR * 0.7;
-          let g = 0;
+          const rx = o.cx - ox, ry = o.cy - oy;
+          let tx = rx * cs - ry * sn + bx, ty = rx * sn + ry * cs + by, g = 0;
           if (o.el === hovered) { tx = o.x; ty = o.y; }           // the tile under the pointer holds still, so it cannot slide out from under it
           else if (inside) {
-            const dx = o.cx - mx, dy = o.cy - my, d = Math.hypot(dx, dy);
-            if (d < R && d > 0.5) {
-              const u = d / R, f = PUSH * 6.75 * u * (1 - u) * (1 - u);       // nothing at the pointer itself, most a third of the way out, nothing at the edge
-              tx += (dx / d) * f; ty += (dy / d) * f; g = (1 - u) * (1 - u);
-            }
+            const d = Math.hypot(o.cx + o.x - mx, o.cy + o.y - my);
+            if (d < R) { const u = d / R; g = (1 - u) * (1 - u); }
           }
           o.x += (tx - o.x) * k; o.y += (ty - o.y) * k; o.g += (g - o.g) * k;
-          if (Math.abs(o.x - o.sx) > 0.08 || Math.abs(o.y - o.sy) > 0.08 || !(o.sx === o.sx)) {
+          if (Math.abs(o.x - o.sx) > 0.04 || Math.abs(o.y - o.sy) > 0.04 || !(o.sx === o.sx)) {
             o.sx = o.x; o.sy = o.y;
             o.el.style.transform = `translate3d(${o.x.toFixed(2)}px,${o.y.toFixed(2)}px,0)`;
           }
           if (Math.abs(o.g - o.sg) > 0.025) { o.sg = o.g; o.el.style.setProperty('--g', o.g < 0.03 ? '0' : o.g.toFixed(2)); }
         }
+        // the pointer bends the figure itself too, a little and slowly
+        if (live && (Math.abs(nx - sentX) > 0.01 || Math.abs(ny - sentY) > 0.01)) { sentX = nx; sentY = ny; post({ ptr: [nx, ny] }); }
         raf = requestAnimationFrame(frame);
       };
-      const run = () => { if (!raf && visible && shown && !dead) { last = 0; raf = requestAnimationFrame(frame); } };
-      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { rootMargin: '80px 0px' });
+      const run = () => { if (!raf && visible && shown && !dead && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) run(); else setRun(false); }, { rootMargin: '80px 0px' });
       io.observe(top);
       const onResize = () => { shown = top.offsetParent !== null; if (shown) { measure(); run(); } };
+      const onVis = () => { if (document.hidden) setRun(false); else run(); };
       measure();
       window.addEventListener('resize', onResize, { passive: true });
+      document.addEventListener('visibilitychange', onVis);
       document.fonts?.ready.then(() => { if (!dead) measure(); });
       undo.push(() => {
-        io.disconnect(); cancelAnimationFrame(raf); window.removeEventListener('resize', onResize);
+        io.disconnect(); cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis);
         tiles.forEach((o) => { o.el.style.removeProperty('transform'); o.el.style.removeProperty('--g'); });
+        fxw?.style.removeProperty('transform');
       });
     }
 
@@ -154,30 +201,7 @@ export default function Ambient() {
 
     /* ---------- Footer wordmark ---------- */
     function wordmark() {
-      if (!fine) return;
-      document.querySelectorAll<HTMLElement>('footer .mxp').forEach((mark) => {
-        if (mark.offsetParent === null) return;
-        const zone = mark.closest<HTMLElement>('footer') ?? mark;
-        let box: DOMRect | null = null, queued = false, x = 0, y = 0;
-        const paint = () => {
-          queued = false;
-          if (!box) return;
-          mark.style.setProperty('--mx', `${(x - box.left).toFixed(1)}px`);
-          mark.style.setProperty('--my', `${(y - box.top).toFixed(1)}px`);
-          // full size over the word, fading out as the pointer moves up and away from it
-          const above = Math.max(0, box.top - y), near = Math.max(0, 1 - above / (box.height * 1.4));
-          mark.style.setProperty('--mr', (near * Math.max(110, box.width * 0.13)).toFixed(0));
-        };
-        const onMove = (e: PointerEvent) => {
-          if (e.pointerType === 'touch') return;
-          box = mark.getBoundingClientRect(); x = e.clientX; y = e.clientY;
-          if (!queued) { queued = true; requestAnimationFrame(paint); }
-        };
-        const onLeave = () => { box = null; mark.style.setProperty('--mr', '0'); };
-        zone.addEventListener('pointermove', onMove, { passive: true });
-        zone.addEventListener('pointerleave', onLeave);
-        undo.push(() => { zone.removeEventListener('pointermove', onMove); zone.removeEventListener('pointerleave', onLeave); mark.style.removeProperty('--mr'); mark.style.removeProperty('--mx'); mark.style.removeProperty('--my'); });
-      });
+      // moved: the wordmark, the background dots and the underline now live in FooterFx.tsx (26 Dec 2026)
     }
 
     // after the load event, when the browser has a quiet moment: none of this may hold up the first paint

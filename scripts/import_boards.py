@@ -3,6 +3,7 @@
 Copy changes approved by Taciano on 24 Dec 2026 are applied here, each as an exact replacement that must match.
 Usage: python3 scripts/import_boards.py <dir with *.dc.html>"""
 import sys, re, json, pathlib, hashlib
+import html as _html
 SRC = pathlib.Path(sys.argv[1]); ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOB = json.load(open(ROOT/'content/blob-map.json'))
 BOARDS = {'Main':'main','Home2':'home2','Work':'work','Timeline':'timeline','Learn':'education','Give':'awards','About':'about','Contact':'contact','Project':'project','Phone':'phone'}
@@ -62,6 +63,20 @@ def faq_html():
     return ('<section data-bg="navy" class="faq" style="background: #06111C; padding: 2cqw 2.2cqw 8cqw"><p class="m rv" style="color: #9FE5CC">( Questions )</p>'
             '<h2 class="k rv" style="font-size: 5.4cqw; margin: 1cqw 0 3.2cqw">Before you write, <span class="s" style="font-size: 1.04em">the short answers.</span></h2>'
             f'<div class="fq">{items}</div></section>')
+def said_html():
+    """Home: three short lines from the LinkedIn recommendations, linking to /testimonials (Taciano, 26 Dec 2026: 'a short summarized version at home, linking to its page')."""
+    T = [t for t in json.load(open(ROOT / 'content' / 'testimonials.json', encoding='utf8')) if t.get('short')]
+    assert len(T) == 3
+    cards = ''.join(
+        f'<figure class="tmh-c rv"><span class="tmh-q s" aria-hidden="true">\u201c</span><blockquote><p class="b">{_html.escape(t["short"], quote=False)}</p></blockquote>'
+        f'<figcaption><img class="tmh-p" src="/img/tm-{t["img"]}-176.webp" alt="" width="176" height="176" loading="lazy" decoding="async">'
+        f'<span class="tmh-w"><strong>{_html.escape(t["name"])}</strong><span class="m">{_html.escape(t["role"])}</span><span class="m tmh-r">{_html.escape(t["rel"])}</span></span></figcaption></figure>' for t in T)
+    return ('<section data-bg="green" id="said" style="background: #0B2B28; padding: 9cqw 2.2cqw 8cqw"><p class="m rv" style="color: #9FE5CC">( In their words )</p>'
+            '<h2 class="k rv" style="font-size: max(6.6cqw, calc(6.6 * var(--kmin, 0px))); max-width: 70cqw; margin: 1cqw 0 4.4cqw">Working with me, <span class="s" style="font-size: 1.04em">in their words.</span></h2>'
+            f'<div class="tmh">{cards}</div>'
+            '<p class="rv" style="padding: 3cqw 0 0; text-align: right"><a class="go m" href="/testimonials">All eight recommendations ↗</a></p></section>\n\n')
+TEASER_PHOTOS = [(2012, 'tedxsummit-doha-stage'), (2014, 'ufg-institute'), (2015, 'cmu-classroom'), (2017, 'edoo-call-india'), (2018, 'design-sprint-aguas-cuiaba-group'),
+                 (2019, 'pm-meetup-first-centre-west'), (2021, 'staircase-team-dinner'), (2023, 'edoo-team'), (2024, 'arteria-team-event'), (2025, 'futuresight-team-dinner'), (2026, 'tedxgoiania-2026-poster')]
 def patch(key, body):
     body = body.replace('<a href="/">[ How I work ]</a>', '<a href="/how-i-work">[ How I work ]</a>')
     body = body.replace('<a href="#how">[ How I work ]</a>', '<a href="/how-i-work">[ How I work ]</a>')   # home too: one target on every page (25 Dec)
@@ -79,6 +94,16 @@ def patch(key, body):
         body, n = re.subn(r'(<span class="pct"[^>]*><img)', r'\1 class="pc"', body); assert n > 10
     if key == 'contact':
         i = body.index('<footer'); body = body[:i] + faq_html() + body[i:]
+    if key == 'home2':
+        i = body.index('<footer'); body = body[:i] + said_html() + body[i:]
+    if key == 'main':
+        # timeline teaser: a tiny photo above its year mark (Taciano, 26 Dec: 'On the timeline teaser at home, show tiny photos as well'); years as on the Timeline page
+        m = re.search(r'(<a data-bg="navy" id="line"[^>]*>\s*<span class="k"[^>]*>2008</span>\s*)(<svg viewBox="0 0 1366 44".*?</svg>)', body, flags=re.S); assert m
+        tp = ''.join(f'<span class="tp" data-y="{y}" style="left: {(35 + 72 * (y - 2008)) / 1366 * 100:.2f}%; --n: {n}"><img class="tpi" src="img:{slug}" alt="" style="aspect-ratio: 4 / 3"></span>' for n, (y, slug) in enumerate(TEASER_PHOTOS))
+        body = body[:m.start(2)] + '<span class="lt">' + tp + m.group(2) + '</span>' + body[m.end(2):]
+        # the six crafts section links to the full page, like the other home sections do (26 Dec)
+        old = '</section>\n\n<section data-bg="navy" id="work"'; assert body.count(old) == 1
+        body = body.replace(old, '<p class="rv" style="padding: 1cqw 0 0; text-align: right"><a class="go m" href="/how-i-work">How I work, step by step ↗</a></p>\n' + old)
     body, n = re.subn(r'<a class="pill" href="#top">(<svg.*?</svg>)Resume</a>', r'<span class="pill is-off" title="Resume PDF coming soon">\1Resume</span>', body, flags=re.S)
     if key == 'work':
         # the page title is the page's one h1 (the board drew it as an h2)
@@ -98,6 +123,21 @@ def patch(key, body):
         cnt = [0]
         def alt(m): cnt[0] += 1; return '<div class="ch rv%s"' % (' alt' if cnt[0] % 2 == 0 else '')
         body = re.sub(r'<div class="ch rv"', alt, body); assert cnt[0] == 7, cnt
+    if key == 'awards':
+        # --- TEDx filmstrip (idea 10, Taciano 26 Dec 2026) -------------------------------------------------
+        # One box (.fsp, sticky when Filmstrip.tsx turns the pin on) holds the section's heading, text, strip and a counter;
+        # .fst around it is the tall track the pin travels in. The strip's seven repeats only fed the old marquee, so they go:
+        # every photo is still there once (but see the poster, below). The images get class "fl" for their sizes (Board.tsx sizesFor).
+        i = body.index('<span class="k">TEDx</span>'); a0 = body.index('>', body.rindex('<section', 0, i)) + 1; b0 = body.index('</section>', i)
+        sec = body[a0:b0]; assert sec.count('<div class="fsw rv"') == 1
+        sec, n = re.subn(r'<span class="dg"[^>]*><img src="img:[^"]*" alt=""[^>]*></span>', '', sec); assert n == 7, n
+        # the TEDxGoiânia speaker poster stays out of the large strip: at this size it is a big photo of his face (his rule: no big photo focused on my face)
+        sec, n = re.subn(r'<span class="dg"[^>]*><img src="img:tedxgoiania-2026-poster"[^>]*></span>', '', sec); assert n == 1, n
+        sec, n = re.subn(r'(<span class="dg"[^>]*><img) (src="img:)', r'\1 class="fl" \2', sec); assert n == 6, n
+        sec = sec.replace('<div class="fsw rv"', '<div class="fsw fsx rv"')
+        counter = '<div class="fsc m" aria-hidden="true"><span class="fsn">01</span><span class="fsb"><i></i></span><span>06</span></div>'
+        body = body[:a0] + '\n<div class="fst"><div class="fsp">' + sec.strip() + counter + '</div></div>\n' + body[b0:]
+        # --- end TEDx filmstrip ----------------------------------------------------------------------------
     if key == 'education':
         for t, slug in {'Venture studio toolkit':'venture-studio-toolkit','AI agents for global banks':'global-banks','AI features for 1.2M users':'ai-for-1-2m-users','One mortgage API':'mortgage-api','Marketplace to 300K users':'marketplace-300k'}.items():
             body, n = re.subn(r'(<a class="pjc[^>]*href=")/work("[^>]*><span[^>]*>%s ↗)' % re.escape(t), r'\1/work/%s\2' % slug, body); assert n == 1, t

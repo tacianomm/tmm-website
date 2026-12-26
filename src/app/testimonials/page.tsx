@@ -10,8 +10,8 @@ import '@/styles/testimonials.css';
 
 export const metadata: Metadata = pageMeta('/testimonials');
 
-/** Recommendations as they stand on Taciano's LinkedIn profile (read 26 Dec 2026), word for word.
- *  No photos of the authors: initials only, until each person agrees to a photo. */
+/** Recommendations as they stand on Taciano's LinkedIn profile (read 26 Dec 2026), word for word; the one written in Portuguese is shown in English and marked.
+ *  Photos are the authors' LinkedIn photos, added on Taciano's word (26 Dec 01:21). */
 const LINKEDIN = 'https://www.linkedin.com/in/tacianomm/details/recommendations/';
 
 export default function Page() {
@@ -24,7 +24,7 @@ export default function Page() {
           <section className="hw-top">
             <p className="m" style={{ color: '#9FE5CC' }}>( Testimonials ) · From LinkedIn · 2016/26</p>
             <h1 className="k">Working with me, <span className="s" style={{ fontSize: '1.04em' }}>in their words.</span></h1>
-            <p className="b hw-lede">Eight recommendations written on LinkedIn by people I led, worked beside, studied with or built for. Word for word.</p>
+            <p className="b hw-lede">Eight recommendations written on LinkedIn by people I led, worked beside, studied with or built for. Word for word, one translated from Portuguese.</p>
           </section>
 
           <section className="hw-sec" aria-label="Recommendations">
@@ -36,11 +36,12 @@ export default function Page() {
                     {t.text.map((p, i) => <p className="b" key={i}>{p}</p>)}
                   </blockquote>
                   <figcaption>
-                    <span className="tm-i k" aria-hidden>{t.ini}</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="tm-i" src={`/img/tm-${t.img}-176.webp`} alt="" width={176} height={176} loading="lazy" decoding="async" />
                     <span className="tm-w">
                       <strong>{t.name}</strong>
                       <span className="m">{t.role}</span>
-                      <span className="m tm-r">{t.rel} · {t.date}</span>
+                      <span className="m tm-r">{t.rel} · {t.date}{'translated' in t && t.translated ? ` · ${t.translated}` : ''}</span>
                     </span>
                   </figcaption>
                 </figure>

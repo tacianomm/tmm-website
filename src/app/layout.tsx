@@ -3,8 +3,10 @@ import './globals.css';
 import '@/styles/backdrop.css';
 import '@/styles/site.css';
 import '@/styles/ambient.css';
+import '@/styles/footerfx.css';
 import Motion from '@/components/Motion';
 import Ambient from '@/components/Ambient';
+import FooterFx from '@/components/FooterFx';
 import MobileMenu from '@/components/MobileMenu';
 import Links from '@/components/Links';
 import { jsonLd, NAME, PAGES, pageMeta, personGraph, SITE } from '@/lib/seo';
@@ -36,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Links />
         <Motion />
         <Ambient />
+        <FooterFx />
       </body>
     </html>
   );

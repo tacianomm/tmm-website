@@ -78,15 +78,55 @@ export default function Motion() {
         if (r.top < vh * 0.96) { el.classList.add('in'); return false; }
         return true;
       });
-      ctx.add(() => gsap.set(below, { opacity: 0, y: 34 }));
+      // Three kinds of entrance (Taciano's picks from the Ideas board, 26 Dec 2026):
+      //  titles (big section headings) settle letter by letter; work cards and Work chapters tilt in from depth; everything else rises.
+      const TILT = '.b-main a.cd, .b-work .ch';
+      const titles = new Map<HTMLElement, { keep: string; letters: HTMLElement[] }>();
+      const splitTitle = (h: HTMLElement) => {
+        const keep = h.innerHTML, letters: HTMLElement[] = [];
+        const walk = (node: Node) => [...node.childNodes].forEach((n) => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            (n.textContent ?? '').split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.append(part); return; }
+              const w = document.createElement('span'); w.className = 'lw'; w.setAttribute('aria-hidden', 'true');
+              for (const ch of part) { const c = document.createElement('span'); c.className = 'lc'; c.textContent = ch; w.append(c); letters.push(c); }
+              frag.append(w);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1 && !(n as Element).matches('svg, img, br')) walk(n);
+        });
+        walk(h);
+        if (!letters.length) { h.innerHTML = keep; return false; }
+        h.setAttribute('aria-label', (h.textContent ?? '').replace(/\s+/g, ' ').trim());   // screen readers get the title whole, not letter by letter
+        titles.set(h, { keep, letters });
+        return true;
+      };
+      const restoreTitle = (h: HTMLElement) => { const t = titles.get(h); if (!t) return; titles.delete(h); h.innerHTML = t.keep; h.removeAttribute('aria-label'); };
+      // big titles that start below the screen (a title already on screen stays as it is)
+      const belowTitles = [...document.querySelectorAll<HTMLElement>('.board h2.k, .board h1.k')].filter((h) => h.offsetParent !== null && h.getBoundingClientRect().top >= vh * 0.96 && !h.closest('footer') && !h.querySelector('a, button, .ln') && splitTitle(h));   // the footer title keeps its drawn underline (FooterFx)
+      const isTitle = (el: Element) => titles.has(el as HTMLElement);
+      const plain = below.filter((el) => !isTitle(el) && !el.matches(TILT));
+      const tilted = below.filter((el) => !isTitle(el) && el.matches(TILT));
+      ctx.add(() => {
+        gsap.set(plain, { opacity: 0, y: 34 });
+        gsap.set(tilted, { opacity: 0, y: 70, scale: 0.84, rotationX: 15, transformPerspective: 1100, transformOrigin: '50% 100%' });
+        titles.forEach((t) => gsap.set(t.letters, { opacity: 0, yPercent: 58, rotation: (i: number) => (i % 2 ? 1 : -1) * (3 + ((i * 37) % 6)), transformOrigin: '50% 100%' }));
+      });
       const reveal = new IntersectionObserver((entries) => {
         const els = entries.filter((e) => e.isIntersecting || e.boundingClientRect.top < 0).map((e) => e.target as HTMLElement);
         if (!els.length) return;
-        els.forEach((e) => reveal.unobserve(e));
-        ctx.add(() => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: true, onStart: () => els.forEach((e) => e.classList.add('in')), clearProps: 'transform' }));
+        els.forEach((e) => { reveal.unobserve(e); e.classList.add('in'); });
+        const rise = els.filter((e) => !isTitle(e) && !e.matches(TILT)), tilt = els.filter((e) => !isTitle(e) && e.matches(TILT)), heads = els.filter(isTitle);
+        ctx.add(() => {
+          if (rise.length) gsap.to(rise, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: true, clearProps: 'transform' });
+          if (tilt.length) gsap.to(tilt, { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12, overwrite: true, clearProps: 'transform' });
+          heads.forEach((h) => { const t = titles.get(h); if (t) gsap.to(t.letters, { opacity: 1, yPercent: 0, rotation: 0, duration: 0.95, ease: 'expo.out', stagger: { each: 0.024, from: 'start' }, overwrite: true, onComplete: () => restoreTitle(h) }); });
+        });
       }, { rootMargin: '0px 0px -10% 0px' });
-      below.forEach((el) => reveal.observe(el));
-      undo.push(() => reveal.disconnect());
+      [...plain, ...tilted, ...belowTitles].forEach((el) => reveal.observe(el));
+      undo.push(() => { reveal.disconnect(); [...titles.keys()].forEach(restoreTitle); });
       // Counters: plain figures count up once, when they come on screen
       const num = /^(\D{0,4})(\d[\d,]*)(\.\d+)?(\D{0,7})$/;
       const runs = new Map<Element, () => void>();

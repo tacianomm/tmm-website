@@ -1,0 +1,20 @@
+/* Footer effects (src/components/FooterFx.tsx): the wordmark as a fine dot canvas, background dots without edges, the drawn underline. */
+
+/* Without the canvas (no JavaScript, reduced motion, or before the footer has been reached) the board's own dots show.
+   Their larger background dots used to start on a straight line at the top of the word: fade them in from the top instead. */
+footer .mxp::after{-webkit-mask-image:linear-gradient(transparent 0,#000 52%);mask-image:linear-gradient(transparent 0,#000 52%)}
+
+/* With the canvas on, it draws both the word and the background dots; the CSS versions step aside (a mask on the word would also cut the canvas). */
+footer .mxp.fx-on{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important;animation:none!important}
+footer .mxp.fx-on::after,footer .mxp.fx-on::before{display:none!important}
+footer .mxp>canvas.fdc{position:absolute;display:block;max-width:none;pointer-events:none;opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+footer .mxp.fx-on>canvas.fdc{opacity:1}
+/* the dot field reaches a little above the word and fades out there: the line of text above it stays on top */
+footer [data-bg="panel"]>p,footer [data-bg="panel"]>div:not(.mxp){position:relative;z-index:1}
+
+/* The underline: one svg per line of the phrase, placed by FooterFx inside the heading, drawn from left to right once the heading is in view */
+footer h2{position:relative}
+footer h2 .ful{position:absolute;display:block;overflow:visible;pointer-events:none;max-width:none}
+footer h2 .ful path{fill:none;stroke:#9FE5CC;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.06;stroke-dashoffset:1.03;opacity:0}
+footer h2 .ful.on path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .95s cubic-bezier(.65,0,.35,1) var(--d,0s),opacity .01s linear var(--d,0s)}
+footer h2 .ful.on.now path{transition:none}

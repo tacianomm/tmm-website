@@ -17,9 +17,21 @@
 .b-main #top .pt{animation:amb-sway 22.08s ease-in-out infinite alternate;translate:calc(var(--px,0) * 56px) calc(var(--py,0) * 38px)}
 .board.b-phone .pt{animation:amb-sway 22.08s ease-in-out infinite alternate}
 
-/* Tiles. Ambient.tsx writes one transform per tile (its own depth against the pointer, a slow float, a push away from the pointer)
-   and --g, how near the pointer is (0 to 1). Never move their wrapper (.cl): it would become the box the tiles are placed in.
-   Near the pointer a tile shows some of its real colours and its frame lights; the hovered tile keeps the board's own hover rule. */
+/* Wide screens (idea 02, 26 Dec 2026): the fractal and all the tiles move as one body, very slowly. Ambient.tsx writes the shared
+   motion: one transform on .fxw (drift, a turn of under one degree about the cloud's centre, and the scale that keeps the turned
+   picture covering the hero) and one per tile. Until it starts, the fractal already stands in that pose, so nothing jumps.
+   The origin is the middle of the tile cloud; Ambient.tsx uses the same two numbers. Never move the tiles' wrapper (.cl):
+   it would become the box the tiles are placed in. */
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+  .b-main #top .fxw{animation:none;transform:scale(1.09);transform-origin:69% 47%;will-change:transform}
+}
+/* The live fractal: a canvas over the poster image, painted by a worker (public/w/herofield.js). It fades in once its first
+   full picture is there; after that the two extra still images stop crossfading under it. */
+.b-main #top .fxc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2.6s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.b-main #top.live .fxc{opacity:1}
+.b-main #top.live2 .f1,.b-main #top.live2 .f2{animation:none}
+/* Near the pointer a tile shows some of its real colours and its frame lights (--g, 0 to 1, how near the pointer is);
+   the hovered tile keeps the board's own hover rule. */
 .b-main #top .ft{will-change:transform}
 .b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible) .rc{opacity:calc(var(--g,0) * .85)}
 .b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible){border-color:rgba(159,229,204,calc(.36 + var(--g,0) * .64))}
@@ -41,20 +53,5 @@
 .b-main #line svg rect{transform-box:fill-box;transform-origin:50% 100%;animation:amb-tick 4.6s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * .15s - 4.6s);scale:1 calc(1 + var(--p,0) * .75);stroke:#ECE8DC;stroke-width:calc(var(--p,0) * 3.2px);stroke-opacity:var(--p,0);transition:scale .32s cubic-bezier(.4,0,.2,1),stroke-width .32s cubic-bezier(.4,0,.2,1),stroke-opacity .32s cubic-bezier(.4,0,.2,1)}
 .b-main #line::after{content:attr(data-year);position:absolute;left:var(--lxa,0px);top:.7cqw;translate:-50% 0;font:500 clamp(10px,.86cqw,13px)/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;color:#ECE8DC;opacity:var(--lo,0);transition:opacity .32s cubic-bezier(.4,0,.2,1);pointer-events:none}
 
-/* ---------- Footer wordmark (tacianomm, drawn in dots) ---------- */
-
-/* The board already lets soft patches of light wander over the word, one lap in 44 s (keyframes mxd), too slow to notice.
-   On top goes a second copy of the word in larger, whiter dots on the same grid (.78cqw, drifting in step with the board's first layer),
-   shown only through a mask: a band that sweeps across every few seconds, and a spotlight that follows the pointer
-   (--mx, --my in px from the word's corner, --mr its radius; Ambient.tsx sets them). The board uses ::after, so this is ::before. */
-@property --mr{syntax:'<number>';inherits:true;initial-value:0}
-@keyframes amb-sweep{0%{-webkit-mask-position:0 0,90% 0;mask-position:0 0,90% 0}58%,100%{-webkit-mask-position:0 0,10% 0;mask-position:0 0,10% 0}}
-@keyframes amb-dots{to{background-position:3.9cqw 0}}
-footer .mxp{--mr:0;transition:--mr .6s cubic-bezier(.19,1,.22,1)}
-footer .mxp::before{content:'tacianomm';position:absolute;inset:0;color:transparent;pointer-events:none;
-  background-image:radial-gradient(circle,#fff 44%,transparent 49%);background-size:.78cqw .78cqw;-webkit-background-clip:text;background-clip:text;
-  -webkit-mask-image:radial-gradient(circle calc(var(--mr) * 1px) at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.7) 50%,transparent 100%),linear-gradient(100deg,transparent 44%,#000 50%,transparent 56%);
-  mask-image:radial-gradient(circle calc(var(--mr) * 1px) at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.7) 50%,transparent 100%),linear-gradient(100deg,transparent 44%,#000 50%,transparent 56%);
-  -webkit-mask-size:100% 100%,320% 100%;mask-size:100% 100%,320% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-  -webkit-mask-position:0 0,90% 0;mask-position:0 0,90% 0;animation:amb-sweep 6.4s cubic-bezier(.4,0,.2,1) infinite,amb-dots 44.16s linear infinite}
-@media (prefers-reduced-motion: reduce){footer .mxp::before{display:none}}
+/* ---------- Footer wordmark ---------- */
+/* moved to src/styles/footerfx.css with src/components/FooterFx.tsx (26 Dec 2026): the word is now drawn on a canvas */
