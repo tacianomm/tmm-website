@@ -14,6 +14,8 @@ NAMED = {'FutureSight Ventures': 'work/futuresight.svg', 'Arteria.AI': 'work/art
          'George Brown College': 'work/george-brown.svg', 'Goiás Federal University': 'education/ufg.png'}
 # Short courses in the 'Also' line on Home: a small logo before the text
 COURSE = {'Project Leadership, PMI': 'pmi.png', 'Design Thinking Crash Course, Stanford': 'stanford.png'}
+# Timeline: logos under a stop, after the paragraph that ends with the text
+STOPS = {'Seven years as a developer followed.</p>': [('LabTIME, UFG', 'work/labtime.svg'), ('E-ProInfo', 'work/e-proinfo.png')]}
 # Talks on Teaching, newest first: name (the logo's text alternative), logo, place and year, talk titles.
 # No logo file for E-Proje, so it keeps its written name.
 TALKS = [
@@ -82,5 +84,10 @@ for f in sorted((ROOT/'content/boards').glob('*.html')):
     if f.stem in ('main', 'work'): s, d = re.subn(HEADING, company, s)
     if f.stem == 'home2':
         for text, file in COURSE.items(): s = s.replace(f'<span>{text}', f'<span class="crs">{img("education/" + file, "crl")}{text}')
+    if f.stem == 'timeline':
+        s = re.sub(r'<div class="wsl">.*?</div>', '', s)
+        for text, marks in STOPS.items():
+            assert s.count(text) == 1, text
+            s = s.replace(text, text + '<div class="wsl">' + ''.join(img(p, 'ws-' + pathlib.Path(p).stem).replace('alt=""', f'alt="{n}"') for n, p in marks) + '</div>')
     if f.stem == 'awards': s, d = re.subn(r'<div>' + HEADING + r'(<p style="[^"]*">[^<]*</p>)', taught, s); s = re.sub(STAGES, talks, s, flags=re.S)
     if s != old: f.write_text(s); print(f'{f.name}: {a} skills, {b} schools, {c} outside links and {d} headings looked at')
