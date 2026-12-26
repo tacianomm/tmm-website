@@ -14,6 +14,27 @@ NAMED = {'FutureSight Ventures': 'work/futuresight.svg', 'Arteria.AI': 'work/art
          'George Brown College': 'work/george-brown.svg', 'Goiás Federal University': 'education/ufg.png'}
 # Short courses in the 'Also' line on Home: a small logo before the text
 COURSE = {'Project Leadership, PMI': 'pmi.png', 'Design Thinking Crash Course, Stanford': 'stanford.png'}
+# Talks on Teaching, newest first: name (the logo's text alternative), logo, place and year, talk titles.
+# No logo file for E-Proje, so it keeps its written name.
+TALKS = [
+    ('TEDxGoiânia', 'talks/tedxgoiania.png', '2026', ['Theme: Is seeing still believing?']),
+    ('George Brown EvolvED', 'work/george-brown.svg', 'EvolvED · 2026', ['AI-powered experiential learning across the Product Management capstone']),
+    ('Product School', 'talks/product-school.svg', 'Webinar · 2019', ['From 0 to MVP with a dev team in India']),
+    ('ERI-GO', 'talks/eri-go.png', '2019', ['Startups and their role in the new economy']),
+    ('Fundação Estudar', 'talks/fundacao-estudar.png', 'Leadership course · 2019', ['My journey, with its mistakes and wins']),
+    ('Campus Party', 'talks/campus-party.png', '2019', ['Lessons on remote Scrum with a dev team in India', 'Product management']),
+    ('XIII SBTA', 'talks/sbta.png', 'Innovation challenge · 2019', ['Improving the solution']),
+    ('Sebrae Startup Day', 'talks/sebrae.svg', 'Startup Day · 2019', ['Taming creativity and innovation with Google Design Sprint']),
+    ('Connected Smart Cities', 'talks/connected-smart-cities.png', '2018', ['Big data dashboards for smart cities']),
+    ('ITS Rio', 'talks/its-rio.svg', '2018', ["Final presentation of the smart cities research group"]),
+    ('Google DevFest', 'talks/google-devfest.svg', 'DevFest · 2018 and 2016', ['Taming creativity and innovation with Google Design Sprint', 'Why do most startups fail?']),
+    ('E-Proje', None, '2017', ['Leadership development through experiential learning']),
+    ('UFG Entrepreneurship Day', 'education/ufg.png', 'Entrepreneurship Day · 2017', ['Career and networking through LinkedIn']),
+    ('IBM HackaTruck', 'talks/hackatruck.png', 'Sponsored by IBM', []),
+]
+# Talks given somewhere else than the 14 stages
+ELSEWHERE = [('UEG Trindade · 2017', 'In search of the enchanted Silicon Valley'), ('Goiânia City Hall · 2018', 'Agile project management with Scrum'),
+             ('Goiânia City Hall · 2018', 'User experience'), ('2016', 'Design thinking in digital product development')]
 def img(path, cls):
     assert (LOGOS/path).is_file(), f'missing {path}'
     return f'<img class="{cls}" src="/img/logos/{path}" alt="" loading="lazy" decoding="async">'
@@ -39,6 +60,17 @@ def company(m):   # Home and Work: the logo above the dates, in place of the nam
 def taught(m):    # Teaching: the logo at the left of the text, in place of the name
     date, tag, name, role = m.groups()
     return f'<div class="tsc">{head(name, tag)}<div class="tsh">{date}{role}</div>' if name in NAMED else m.group(0)
+def keep(t): return t.replace(' · ', ' ·&nbsp;')   # the dot stays with the year when the line wraps
+def talks(m):     # Teaching: the stages and the titles in one grid, each logo with the talk given there
+    cells = ''
+    for name, path, place, titles in TALKS:
+        mark = head_of(name, path) if path else f'<h3 class="tkn">{name}</h3>'
+        cells += f'<div class="tkc"><div class="tkl">{mark}</div><p class="m">{keep(place)}</p>' + ''.join(f'<p class="tkt">{t}</p>' for t in titles) + '</div>\n'
+    more = ''.join(f'<div class="tkc"><p class="m">{keep(place)}</p><p class="tkt">{t}</p></div>' for place, t in ELSEWHERE)
+    return f'<div class="tkg rv">{m.group(1)}\n{cells}</div>\n<div class="tkg tka rv">{more}</div>\n<p class="m tkp">The talks in Brazil were given in Portuguese. Titles translated.</p>\n'
+def head_of(name, path):
+    return '<h3 class="bmh">' + img(path, 'brandmark tk-' + pathlib.Path(path).stem).replace('alt=""', f'alt="{name}"') + '</h3>'
+STAGES = r'<div class="blk rv" style="border-top: 0; padding-top: 0"><p class="m" style="[^"]*">Stages</p>.*?(<div class="grw">.*?</div>)</div></div>\s*<div class="blk rv"><p class="m" style="[^"]*">Titles</p>.*?</p></div></div>\s*'
 HEADING = r'(<p class="m" style="[^"]*">[^<]*</p>)\s*<(h[23]) class="k"[^>]*>([^<]+)</h[23]>'
 for f in sorted((ROOT/'content/boards').glob('*.html')):
     old = s = f.read_text()
@@ -49,5 +81,5 @@ for f in sorted((ROOT/'content/boards').glob('*.html')):
     if f.stem in ('main', 'work'): s, d = re.subn(HEADING, company, s)
     if f.stem == 'home2':
         for text, file in COURSE.items(): s = s.replace(f'<span>{text}', f'<span class="crs">{img("education/" + file, "crl")}{text}')
-    if f.stem == 'awards': s, d = re.subn(r'<div>' + HEADING + r'(<p style="[^"]*">[^<]*</p>)', taught, s)
+    if f.stem == 'awards': s, d = re.subn(r'<div>' + HEADING + r'(<p style="[^"]*">[^<]*</p>)', taught, s); s = re.sub(STAGES, talks, s, flags=re.S)
     if s != old: f.write_text(s); print(f'{f.name}: {a} skills, {b} schools, {c} outside links and {d} headings looked at')

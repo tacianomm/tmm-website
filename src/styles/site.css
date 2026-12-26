@@ -131,10 +131,8 @@ html.menu-open{overflow:hidden}
   .b-awards .gcp{width:64px!important}
   .b-awards .gto:nth-child(2){margin-top:0!important}
   .b-awards .gto .b{max-width:100%!important}
-  .b-awards .gtc{padding:8px 14px!important;gap:8px!important}
   .b-awards .gbk{height:230px!important}
   .b-awards :not(.gpp)>.dg{width:44vw!important}
-  .b-awards .stg{white-space:normal!important}
   .b-awards .li{min-width:0}
   /* Education: the skills map becomes three lists; a tap still lights up the matching cards */
   .b-education .bp{aspect-ratio:auto!important;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
@@ -243,7 +241,34 @@ html.menu-open{overflow:hidden}
 .b-awards .tsc>:not(.bmh){grid-column:2}
 .b-awards .tsc .brandmark{width:100%;height:auto;aspect-ratio:500 / 322.5}
 .b-awards .tsc .bm-ufg{aspect-ratio:313 / 565}
+/* Teaching, talks: one grid, each stage's logo with the talk given there. Every logo sits in a box of the same height (--th); --s evens out how large each one looks */
+.b-awards .tkg{--th:clamp(44px,4.6cqw,84px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.2cqw 3cqw;padding-bottom:3cqw}
+.b-awards .tkg>.grw{grid-column:4;grid-row:1 / span 2;align-self:center}
+.b-awards .tkc{min-width:0}
+.b-awards .tkl{height:var(--th);display:flex;align-items:center;margin-bottom:1.1cqw}
+.b-awards .tkl .bmh{--bh:calc(var(--th)*var(--s,1));max-width:100%}
+.b-awards .tkc .m{color:#9FE5CC;margin:0 0 .5cqw}
+.b-awards .tkt{margin:0;font-size:max(1.12cqw,14px);line-height:1.4;font-weight:500;text-wrap:balance}
+.b-awards .tkt+.tkt{margin-top:.5cqw}
+.b-awards .tkn{margin:0;font-weight:800;font-size:max(2.3cqw,24px);line-height:1;letter-spacing:-.03em}
+.b-awards .tkl:has(.tk-tedxgoiania){--s:.42}
+.b-awards .tkl:has(.tk-product-school){--s:.44}
+.b-awards .tkl:has(.tk-campus-party){--s:.74}
+.b-awards .tkl:has(.tk-fundacao-estudar){--s:.72}
+.b-awards .tkl:has(.tk-hackatruck){--s:.72}
+.b-awards .tkl:has(.tk-sbta){--s:.9}
+.b-awards .tkl:has(.tk-google-devfest){--s:.76}
+.b-awards .tkl:has(.tk-its-rio,.tk-sebrae){--s:.86}
+.b-awards .tka{border-top:1px solid rgba(236,232,220,.2);padding:2.2cqw 0 1.4cqw}
+.b-awards .tkp{color:#8FA9A8;margin:0 0 2.6cqw}
 @media (max-width:860px){
+  .b-awards .tkg{--th:52px;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;padding-bottom:28px}
+  .b-awards .tkg>.grw{grid-column:1 / -1;grid-row:auto;margin-bottom:10px}
+  .b-awards .tkl{margin-bottom:10px}
+  .b-awards .tkc .m{margin-bottom:5px}
+  .b-awards .tkt+.tkt{margin-top:7px}
+  .b-awards .tka{padding:24px 0 14px}
+  .b-awards .tkp{margin-bottom:26px}
   .b-awards .tsc{--lw:76px;column-gap:16px;align-items:center}
   .b-awards .tsc:has(.bm-ufg){--lw:42px}
   .b-awards .tsc .bmh{grid-row:1}
