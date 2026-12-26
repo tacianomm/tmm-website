@@ -246,3 +246,13 @@ html.menu-open{overflow:hidden}
   /* List icons keep a 14 px floor on phones, so their column needs one too: it was 6 px wide and the icon sat on the first letter */
   .board .li{grid-template-columns:16px minmax(0,1fr)!important;gap:12px!important;padding:10px 0!important}
 }
+/* Small logos in the 'Also' line on Home */
+.b-home2 .m:has(>.crs){align-items:center}
+.b-home2 .crs{display:inline-flex;align-items:center;gap:max(9px,.75cqw)}
+.b-home2 .crl{flex:none;width:auto;height:clamp(24px,2cqw,36px);aspect-ratio:1;border-radius:3px}
+.b-home2 .crl[src*="pmi"]{aspect-ratio:400 / 144}
+@media (max-width:860px){
+  .b-home2 .m:has(>.crs){row-gap:10px!important;padding-top:14px!important}
+  .b-home2 .m:has(>.crs)>span:first-child{flex-basis:100%}
+  .b-home2 .crs{letter-spacing:.02em}
+}
