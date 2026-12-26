@@ -4,7 +4,7 @@
 .nf-pic{position:relative;width:min(100%,1080px);overflow:hidden;background:var(--navy);isolation:isolate;container-type:inline-size;outline:1px solid rgba(159,229,204,.36)}
 .nf-pic video{display:block;width:100%;height:auto;image-rendering:pixelated}
 .nf-pic::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle,transparent 39%,var(--navy) 49%);background-size:max(3px,calc(100cqw / 180)) max(3px,calc(100cqw / 180))}
-.nf-pic h1.k{position:absolute;z-index:2;left:0;right:0;bottom:4%;text-align:center;font-size:clamp(22px,6cqw,64px);line-height:1;color:var(--bone);text-shadow:0 2px 3px #06111C,0 0 14px #06111C}
+.nf-pic h1.k{position:absolute;z-index:2;left:0;right:0;bottom:4%;text-align:center;font-size:clamp(17px,3.6cqw,38px);line-height:1;color:var(--bone);text-shadow:0 2px 3px #06111C,0 0 14px #06111C}
 .nf-pic h1 .s{display:block;font-size:1.15em;line-height:1}
 .nf-go{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,.8cqw,14px)}
 @media (max-width:860px){.nf-pic{width:calc(100% + 40px);margin:0 -20px}}
