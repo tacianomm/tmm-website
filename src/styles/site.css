@@ -220,3 +220,9 @@ html.menu-open{overflow:hidden}
 .board .has-logo{position:relative}
 .board .has-logo .lg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .board .has-logo:not(.ski) .lg{object-position:left center}
+
+/* Company and school logos above the name on Home, Work and Teaching. FutureSight's is one long line: same box, less height, so the dates under the logos stay level */
+.board .brandmark{display:block;box-sizing:border-box;width:auto;height:clamp(20px,1.9cqw,34px);max-width:100%;object-fit:contain;object-position:left center;margin-bottom:max(8px,1.5cqw)}
+.board .bm-futuresight{padding-block:clamp(2.5px,.24cqw,4px)}
+.board .bm-george-brown,.board .bm-ufg{height:clamp(52px,5cqw,88px)}
+.b-main .brandmark{margin:max(14px,2cqw) 0 -.4cqw}

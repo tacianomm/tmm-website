@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fill the logo slots on Home and Education, and the social icons on every board, from public/img/logos/.
+"""Fill the logo slots on Home and Education, the social icons on every board, and the company and school logos above the
+names on Home, Work and Teaching, from public/img/logos/.
 Run after scripts/import_boards.py (which writes the empty slots). Safe to run twice.
 Usage: python3 scripts/logos.py"""
 import re, pathlib
@@ -8,6 +9,9 @@ LOGOS = ROOT/'public/img/logos'
 SCHOOL = {'Udacity logo': 'udacity.svg', 'Carnegie Mellon logo': 'carnegie-mellon.png', 'UFG logo': 'ufg.png'}
 SPECIAL = {'NodeJS': 'nodejs', '.NET': 'dotnet', 'CI/CD': 'ci-cd'}
 SOCIAL = {'linkedin.com/in/': 'linkedin', 'instagram.com/': 'instagram', 'youtube.com/': 'youtube', 'facebook.com/': 'facebook', 'goodreads.com/user/': 'goodreads'}
+# Company or school as written in the heading: its logo. No file for Serenidade or Sempreende yet, so they get none
+NAMED = {'FutureSight Ventures': 'work/futuresight.svg', 'Arteria.AI': 'work/arteria.png', 'Edoo': 'work/edoo.svg', 'Staircase': 'work/staircase.png', 'Joinerii': 'work/joinerii.svg',
+         'George Brown College': 'work/george-brown.svg', 'Goiás Federal University': 'education/ufg.png'}
 def img(path, cls):
     assert (LOGOS/path).is_file(), f'missing {path}'
     return f'<img class="{cls}" src="/img/logos/{path}" alt="" loading="lazy" decoding="async">'
@@ -23,9 +27,15 @@ def social(m):
     box = re.search(r'viewBox="[^"]*"', svg).group(0); body = re.search(r'<svg[^>]*>(.*)</svg>', svg, re.S).group(1).strip()
     style = re.search(r'style="[^"]*"', m.group(2)); 
     return f'{m.group(1)}<svg {box} aria-hidden="true" fill="currentColor"{" " + style.group(0) if style else ""}>{body}</svg>'
+def named(m):
+    path = NAMED.get(m.group(2))
+    return img(path, 'brandmark bm-' + pathlib.Path(path).stem) + m.group(0) if path else m.group(0)
 for f in sorted((ROOT/'content/boards').glob('*.html')):
     old = s = f.read_text()
     s, a = re.subn(r'<span data-picture-slot="contain" class="ski">[^<]*</span>([^<]+)</span>', skill, s)
     s, b = re.subn(r'<div data-picture-slot="contain" class="m"[^>]*>(Udacity logo|Carnegie Mellon logo|UFG logo)</div>', school, s)
     s, c = re.subn(r'(<a\b[^>]*href="https://[^"]*"[^>]*>)<svg\b([^>]*)>.*?</svg>', social, s, flags=re.S)
-    if s != old: f.write_text(s); print(f'{f.name}: {a} skills, {b} schools, {c} outside links looked at')
+    d = 0
+    if f.stem in ('main', 'work', 'awards') and 'class="brandmark ' not in s:
+        s, d = re.subn(r'(<p class="m" style="[^"]*">[^<]*</p>\s*<h[23] class="k"[^>]*>)([^<]+)(?=</h[23]>)', named, s)
+    if s != old: f.write_text(s); print(f'{f.name}: {a} skills, {b} schools, {c} outside links and {d} headings looked at')
