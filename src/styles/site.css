@@ -220,3 +220,29 @@ html.menu-open{overflow:hidden}
 .board .has-logo{position:relative}
 .board .has-logo .lg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .board .has-logo:not(.ski) .lg{object-position:left center}
+
+/* Company and school logos in place of the names (scripts/logos.py). Every logo gets the same box (--bh), so the dates under them stay level; the padding evens out how large each one looks */
+.board .bmh{--bh:clamp(36px,3.3cqw,60px);margin:0;line-height:0}
+.board .brandmark{display:block;box-sizing:border-box;width:auto;height:var(--bh);max-width:100%;object-fit:contain;object-position:left center}
+.board .bm-futuresight{padding-block:calc(var(--bh)*.23)}
+.board .bm-staircase{padding-block:calc(var(--bh)*.17)}
+.board .bm-edoo{padding-block:calc(var(--bh)*.1)}
+.b-work .bmh{margin-bottom:max(12px,1.3cqw)}
+.b-work .bmh+.m{margin-bottom:max(6px,.6cqw)}
+.b-main .bmh{--bh:clamp(34px,2.9cqw,54px);margin-top:max(16px,1.9cqw)}
+.b-main .bmh+.m{margin-top:max(8px,.9cqw)!important;margin-bottom:max(4px,.5cqw)!important}
+/* Teaching: logo at the left, dates, role and list at the right. The logo column is as wide as its logo, so the gap to the text is the same for every school */
+.b-awards .tsc{--lw:9.5cqw;display:grid;grid-template-columns:var(--lw) minmax(0,1fr);column-gap:2.6cqw}
+.b-awards .tsc:has(.bm-ufg){--lw:5.4cqw}
+.b-awards .tsc .bmh{grid-row:1 / span 2}
+.b-awards .tsc>:not(.bmh){grid-column:2}
+.b-awards .tsc .brandmark{width:100%;height:auto;aspect-ratio:500 / 322.5}
+.b-awards .tsc .bm-ufg{aspect-ratio:313 / 565}
+@media (max-width:860px){
+  .b-awards .tsc{--lw:76px;column-gap:16px;align-items:center}
+  .b-awards .tsc:has(.bm-ufg){--lw:42px}
+  .b-awards .tsc .bmh{grid-row:1}
+  .b-awards .tsc>:last-child{grid-column:1 / -1}
+  /* List icons keep a 14 px floor on phones, so their column needs one too: it was 6 px wide and the icon sat on the first letter */
+  .board .li{grid-template-columns:16px minmax(0,1fr)!important;gap:12px!important;padding:10px 0!important}
+}
