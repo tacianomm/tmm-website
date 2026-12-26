@@ -78,6 +78,7 @@ def said_html():
 TEASER_PHOTOS = [(2012, 'tedxsummit-doha-stage'), (2014, 'ufg-institute'), (2015, 'cmu-classroom'), (2017, 'edoo-call-india'), (2018, 'design-sprint-aguas-cuiaba-group'),
                  (2019, 'pm-meetup-first-centre-west'), (2021, 'staircase-team-dinner'), (2023, 'edoo-team'), (2024, 'arteria-team-event'), (2025, 'futuresight-team-dinner'), (2026, 'tedxgoiania-2026-poster')]
 def patch(key, body):
+    body = body.replace('>Agents in live pilots<', '>Voice agents live<')   # the hero's fourth number (Taciano, 26 Dec 2026)
     body = body.replace('<a href="/">[ How I work ]</a>', '<a href="/how-i-work">[ How I work ]</a>')
     body = body.replace('<a href="#how">[ How I work ]</a>', '<a href="/how-i-work">[ How I work ]</a>')   # home too: one target on every page (25 Dec)
     # Taciano's review, 25 Dec 2026: lines to remove

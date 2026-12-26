@@ -76,15 +76,26 @@ export function heroFx(top: HTMLElement, fine: boolean, fractal: Fractal | null)
   undo.push(() => { io.disconnect(); cancelAnimationFrame(raf); seen = false; window.removeEventListener('resize', size); document.removeEventListener('visibilitychange', awake); cv.remove(); });
 
   /* ---------- An opened photo grows from its middle, unless that would push it out of the hero ---------- */
+  // how dark the shade behind the words is at a point of the hero, 0 to 1: the same shape as .hv in styles/hero.css
+  const shade = (x: number, y: number) => {
+    if (!wide) return clamp((y - 0.4) / 0.14, 0, 1);
+    const d = Math.hypot((x - 0.14) / 0.62, (y - 0.92) / 0.58);
+    return d < 0.34 ? 1 : d < 0.58 ? 1 - ((d - 0.34) / 0.24) * 0.18 : d < 1 ? 0.82 * (1 - (d - 0.58) / 0.42) : 0;
+  };
   const open = (e: Event) => {
     const t = (e.target as Element).closest?.<HTMLElement>('.ft');
     if (!t || t.contains((e as PointerEvent).relatedTarget as Node | null)) return;
     const b = top.getBoundingClientRect(), r = t.getBoundingClientRect(), cap = t.querySelector('.cp') ? b.width * (wide ? 0.045 : 0.12) : 0;
     const x = r.left + r.width / 2 - b.left, y = r.top + r.height / 2 - b.top;
     const gw = (b.width * (parseFloat(t.style.getPropertyValue('--hw')) || 17)) / 100, gh = (gw * r.height) / r.width + cap, m = 10, z = b.width / top.offsetWidth;   // z: the hero's own zoom on wide, short screens
+    const nav = top.querySelector('nav'), over = nav ? nav.getBoundingClientRect().bottom - b.top + m : wide ? m : 72;   // stay below the menu
     t.style.setProperty('--ax', `${((clamp(0.5, 1 - (b.width - m - x) / gw, (x - m) / gw) * gw) / z).toFixed(1)}px`);
-    t.style.setProperty('--ay', `${((clamp(0.5, 1 - (b.height - m - y) / gh, (y - m) / gh) * gh) / z).toFixed(1)}px`);
-    cl.classList.toggle('up', wide ? x - gw / 2 < b.width * 0.6 && y + gh / 2 > b.height * 0.42 : y + gh / 2 > b.height * 0.52);
+    t.style.setProperty('--ay', `${((clamp(0.5, 1 - (b.height - m - y) / gh, (y - over) / gh) * gh) / z).toFixed(1)}px`);
+    // Behind the words, the cloud comes in front of them so that the open photo is not covered. Its other photos then lose the shade that lay
+    // over them, so each one is dimmed by as much instead: nothing else changes on screen.
+    const up = shade((x - gw / 2) / b.width, (y + gh / 2) / b.height) > 0.02;
+    if (up) for (const o of cl.querySelectorAll<HTMLElement>('.ft')) { const q = o.getBoundingClientRect(); o.style.setProperty('--dim', (0.42 * (1 - shade((q.left + q.width / 2 - b.left) / b.width, (q.top + q.height / 2 - b.top) / b.height))).toFixed(2)); }
+    cl.classList.toggle('up', up);
   };
   const shut = (e: Event) => {
     const t = (e.target as Element).closest?.<HTMLElement>('.ft');

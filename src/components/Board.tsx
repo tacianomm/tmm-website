@@ -32,7 +32,7 @@ function sizesFor(cls: string) {
   if (/\bpc\b/.test(cls)) return '(max-width: 860px) 34vw, 12vw';          // photo clouds on About: small frames
   if (/\bab\b/.test(cls)) return '(max-width: 860px) 40vw, 17vw';          // the six photos at the top of About
   if (/\bfl\b/.test(cls)) return '(max-width: 860px) 78vw, 56vw';          // TEDx filmstrip on Awards: one large photo at a time
-  if (/\btpi\b/.test(cls)) return '(max-width: 860px) 12vw, 6vw';          // tiny photos on the home timeline teaser
+  if (/\btpi\b/.test(cls)) return '(max-width: 860px) 5vw, 3.2vw';          // tiny photos on the home timeline teaser
   return DEFAULT_SIZES;
 }
 
@@ -42,9 +42,10 @@ function sizesFor(cls: string) {
  * few thousand elements out of the hydration work. Internal links are picked up by <Links />.
  * The home hero is rewritten first, by lib/hero.ts.
  */
-export function boardHtml(html: string) {
+export function boardHtml(html: string, first = true) {
   // A page without the hero starts with its own pictures: the first two load at once, the first with priority, so the largest thing on the first screen is not found late.
-  let lead = /class="hf"/.test(html) ? 0 : 2;
+  // Home's second half (home2) is far below the first screen: its pictures wait.
+  let lead = !first || /class="hf"/.test(html) ? 0 : 2;
   html = html.replace(/<img\b([^>]*)>/g, (tag, attrs: string) => {
     const m = /\bsrc="img:([^"]+)"/.exec(attrs);
     if (!m) return tag;
@@ -86,5 +87,5 @@ export function readBoard(name: string) {
 
 /** One canvas board, served as static HTML from content/boards/<name>.html. */
 export default function Board({ name, className = '' }: { name: string; className?: string }) {
-  return <div className={`board b-${name} ${className}`} dangerouslySetInnerHTML={{ __html: boardHtml(heroHtml(name, readBoard(name))) }} />;
+  return <div className={`board b-${name} ${className}`} dangerouslySetInnerHTML={{ __html: boardHtml(heroHtml(name, readBoard(name)), name !== 'home2') }} />;
 }

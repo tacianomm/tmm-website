@@ -33,7 +33,7 @@
 .b-main #top .ft,.board.b-phone .ft{--ax:calc(var(--w)*.5);--ay:calc(var(--w)*.5*var(--q));pointer-events:auto;transform-origin:0 0;transform:translate(calc(var(--ax)*-1),calc(var(--ay)*-1));will-change:transform;
   animation:pop .6s cubic-bezier(.86,0,.07,1) var(--pd) both,h-float var(--ft) ease-in-out var(--fd) infinite alternate,h-upright var(--spin) linear infinite;
   transition:width .6s cubic-bezier(.86,0,.07,1),--ax .6s cubic-bezier(.86,0,.07,1),--ay .6s cubic-bezier(.86,0,.07,1),border-color .32s,opacity .32s}
-.b-main #top .ft:is(:hover,.is-on,:focus-visible),.board.b-phone .ft:is(:hover,.is-on,:focus-visible){--ax:calc(var(--hw,17cqw)*.5);--ay:calc(var(--hw,17cqw)*.5*var(--q))}
+.b-main #top .ft:is(:hover,.is-on,:focus-visible),.board.b-phone .ft:is(:hover,.is-on,:focus-visible){--ax:calc(var(--hw,17cqw)*.5);--ay:calc(var(--hw,17cqw)*.5*var(--q));background:#06111C}
 .hf .fx.on{opacity:1}
 /* the small photos: one sheet, already tinted and cropped */
 .b-main #top .im{background:#0A3440 url(/img/hero/sheet-main-112.avif)}
@@ -42,9 +42,9 @@
 .b-main #top .im::after,.b-phone .im::after{content:none}
 /* everything stops while a photo is open, so it cannot slide away from the pointer */
 .b-main #top:has(.ft:is(:hover,.is-on,:focus-visible)) :is(.fx,.cl,.ft),.b-phone>div:has(.ft:is(:hover,.is-on,:focus-visible)) :is(.fx,.cl,.ft){animation-play-state:paused}
-/* a photo opened behind the words comes in front of them, and the others all but vanish meanwhile (.up, from lib/heroFx.ts) */
+/* a photo opened behind the words comes in front of them (.up); the others keep the brightness they had under the shade (--dim, both from lib/heroFx.ts) */
 .board .cl.up{z-index:3!important}
-.board .cl.up .ft:not(:hover):not(.is-on):not(:focus-visible){opacity:.06!important}
+.board .cl.up .ft:not(:hover):not(.is-on):not(:focus-visible){opacity:var(--dim,.42)!important}
 /* near the pointer a photo shows some of its colours and its frame lights (--g, 0 to 1, from lib/heroFx.ts) */
 .b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible) .rc{opacity:calc(var(--g,0)*.85)}
 .b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible){border-color:rgba(159,229,204,calc(.36 + var(--g,0)*.64))}

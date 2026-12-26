@@ -53,7 +53,7 @@ def desktop(b, base):
         pg.context.close()
     # Hero tiles
     pg = new(b, 1440, 900); pg.goto(base + '/', wait_until='load'); pg.wait_for_timeout(2500)
-    n = pg.evaluate("document.querySelectorAll('.b-main #top .ft').length"); bad = []; covered = []
+    n = pg.evaluate("document.querySelectorAll('.b-main #top .ft').length"); bad = []; covered = []; gone = []
     for i in range(n):
         box = pg.evaluate(f"(()=>{{const e=document.querySelectorAll('.b-main #top .ft')[{i}];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,r.width]}})()")
         if box[1] > 880 or box[1] < 0: pg.evaluate(f"document.querySelectorAll('.b-main #top .ft')[{i}].scrollIntoView({{block:'center'}})"); pg.wait_for_timeout(500); box = pg.evaluate(f"(()=>{{const e=document.querySelectorAll('.b-main #top .ft')[{i}];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,r.width]}})()")
@@ -62,9 +62,12 @@ def desktop(b, base):
         pg.mouse.move(box[0], box[1]); pg.wait_for_timeout(750)
         w2 = pg.evaluate(f"document.querySelectorAll('.b-main #top .ft')[{i}].getBoundingClientRect().width")
         if w2 < box[2] * 1.15: bad.append((i, round(box[2]), round(w2)))
+        hid = pg.evaluate(f"(()=>{{const T=[...document.querySelectorAll('.b-main #top .ft')],n=document.querySelector('.b-main #top nav').getBoundingClientRect().bottom;return [T.filter((e,j)=>j!=={i}&&parseFloat(getComputedStyle(e).opacity)>.2).length,T[{i}].getBoundingClientRect().top>n]}})()")
+        if hid[0] < 38 or not hid[1]: gone.append((i, hid))
         pg.mouse.move(5, 5); pg.wait_for_timeout(120)
     ok(n == 54, 'home: 54 hero tiles', n); ok(not bad, f'home: each reachable hero tile grows on hover ({n - len(covered)} tested)', bad[:6])
     ok(len(covered) <= 12, 'home: hero tiles reachable by the pointer at their centre (the rest are behind the title)', covered)
+    ok(not gone, 'home: an open photo hides neither the other photos nor the menu', gone[:4])
     ok(not pg.errs, 'home: no console errors while hovering tiles', pg.errs[:2])
     # pointer drift
     pg.evaluate('scrollTo(0,0)'); pg.wait_for_timeout(400); pg.mouse.move(200, 200); pg.wait_for_timeout(300); pg.mouse.move(1300, 700); pg.wait_for_timeout(1500)

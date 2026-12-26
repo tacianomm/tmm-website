@@ -5,7 +5,7 @@ Usage: python3 scripts/assets.py <portfolio-inputs-dir>"""
 import sys, re, json, shutil, pathlib
 IN = pathlib.Path(sys.argv[1]); ROOT = pathlib.Path(__file__).resolve().parent.parent
 RC = {'edoo-team':'edoo-team','edoo-1m':'edoo-1m-campaign','staircase':'staircase-team-dinner','arteria':'arteria-team-event','fs-team':'futuresight-team-dinner',
- 'teach':'teaching-crop','talk':'talk-design-thinking','tedx-stage':'tedx-stage','tedx-letters':'tedx-letters','poster':'tedxgoiania-2026-poster','cmu':'cmu-classroom',
+ 'teach':'teaching-gbc','talk':'talk-design-thinking','tedx-stage':'tedx-stage','tedx-letters':'tedx-letters','poster':'tedxgoiania-2026-poster','cmu':'cmu-classroom',
  'ufg':'ufg-institute','call':'edoo-call-india','stickies':'edoo-sticky-wall','workshop':'edoo-workshop','wires':'edoo-paper-wireframes','citizen':'citizen-monitoring-network',
  'tedxgyn':'tedxgoiania-sign','tedxufg':'tedxufg-stage','audience':'tedx-audience','summit':'tedxsummit-doha-stage','doha':'doha-night','onstage':'talk-on-stage'}
 blobs = dict(l.split() for l in open(IN/'design/round7/tooling/blobs.txt') if l.strip())
