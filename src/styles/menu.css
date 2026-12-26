@@ -1,0 +1,85 @@
+/* Menus: what moves when a link is pointed at and when it is clicked. Only transforms and opacity, no script.
+   .rw is a window, .rt the word in it, and its copy (data-t) waits just below: pointing at the link rolls one out and the other in.
+   .is-going is on the clicked link while the sheet comes up (Links.tsx). */
+.rw{display:inline-block;clip-path:inset(-.08em -1em)}
+.rt{display:inline-block;position:relative;transition:transform .5s var(--ease-out)}
+.rt::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:100%;white-space:nowrap;color:var(--mint)}
+
+/* Top menu */
+.board nav .nl{white-space:nowrap}
+.board nav .nl i{display:inline-block;font-style:normal;transition:transform .5s var(--ease-out),color .3s}
+.board nav .rw{line-height:1.5;margin:-.25em 0}
+.board nav .nl[aria-current] :is(i,.rt){color:var(--mint)}
+@media (hover:hover){
+  .board nav .nl:hover i{color:var(--mint);transform:translateX(-.5em)}
+  .board nav .nl:hover i:last-child{transform:translateX(.5em)}
+  .board nav .nl:hover .rt{transform:translateY(-100%)}
+  .board nav .nt .rt::after{right:100%;left:auto}
+  .board nav .nt:hover .rt{transform:translate(100%,-100%)}
+}
+.board nav :is(.nl,.nt):focus-visible{color:var(--mint)}
+.board nav a.k{transition:color .3s}
+.board nav a.k:hover{color:var(--mint)}
+/* click: the brackets snap shut on the word, then fly apart */
+.board nav .nl:active i{transform:translateX(.3em);transition-duration:.12s}
+.board nav .nl:active i:last-child{transform:translateX(-.3em)}
+.board nav .nl.is-going .rt{transform:translateY(-100%)}
+.board nav .nl.is-going i{color:var(--mint);animation:n-snap .56s var(--ease-out) both;--d:-1}
+.board nav .nl.is-going i:last-child{--d:1}
+@keyframes n-snap{0%{transform:translateX(calc(var(--d)*-.35em))}35%{transform:translateX(calc(var(--d)*-.35em)) scaleY(1.25)}100%{transform:translateX(calc(var(--d)*1.8em));opacity:0}}
+.board nav .nt.is-going .rt{animation:n-fly .5s var(--ease-out) both}
+@keyframes n-fly{from{transform:translate(0,0)}to{transform:translate(100%,-100%)}}
+
+/* The Menu button: its word rolls to Close, two bars cross */
+.mm-btn{display:flex;align-items:center;gap:9px;overflow:hidden;isolation:isolate}
+.mm-btn .rw{line-height:1.4;margin:-.2em 0;min-width:5ch;text-align:left;clip-path:inset(0 -2px)}
+.mm-btn .rt::after{color:inherit}
+.mm-btn i{position:relative;width:13px;height:9px}
+.mm-btn i::before,.mm-btn i::after{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:currentColor;transition:transform .5s var(--ease-out)}
+.mm-btn i::after{transform:translateY(7px) scaleX(.6);transform-origin:100% 50%}
+.mm-btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--bone);transform:translateY(102%);border-radius:50% 50% 0 0/70% 70% 0 0;transition:transform .5s var(--ease-out),border-radius .5s var(--ease-out)}
+@media (hover:hover){
+  .mm-btn:hover{color:var(--navy)}
+  .mm-btn:hover::before{transform:none;border-radius:0}
+  .mm-btn:hover i::after{transform:translateY(7px)}
+}
+.mm-btn:active{scale:.93}
+.mm.on .mm-btn .rt{transform:translateY(-100%)}
+.mm.on .mm-btn i::before{transform:translateY(3.5px) rotate(45deg)}
+.mm.on .mm-btn i::after,.mm.on .mm-btn:hover i::after{transform-origin:50% 50%;transform:translateY(3.5px) rotate(-45deg)}
+
+/* The full page menu. Width set through font-variation-settings: the build tool folds font-stretch into the font shorthand as a percentage, which browsers reject, and the whole font line was dropped */
+.mm.cut .mm-panel{transition:none}
+.mm-panel a{position:relative;align-self:flex-start;display:flex;align-items:baseline;gap:14px;font:800 clamp(34px,10.5vw,64px)/1.02 'Tektur','Archivo',sans-serif;font-variation-settings:"wdth" 75;text-transform:uppercase;color:var(--bone);text-decoration:none;opacity:0;transform:translateY(22px);transition:opacity .4s var(--ease-out),transform .6s var(--ease-out)}
+.mm.on .mm-panel a{opacity:1;transform:none;transition-delay:calc(60ms + var(--i)*45ms)}
+.mm-panel .mi{font:500 11px/1 'JetBrains Mono',monospace;color:var(--mint);font-variation-settings:normal}
+.mm-panel .rw{transition:transform .5s var(--ease-out),opacity .3s}
+/* the copy that rolls in is the site's other voice, the serif italic */
+.mm-panel .rt::after{top:118%;font:italic 400 1.02em/1 'Instrument Serif',serif;font-variation-settings:normal;text-transform:none;letter-spacing:-.01em}
+.mm-panel a[aria-current] .rw{color:var(--mint)}
+/* a line grows from the number and pushes the word aside */
+.mm-panel a::before{content:"";position:absolute;left:24px;top:54%;width:52px;height:2px;background:var(--mint);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease-out)}
+.mm-panel a:focus-visible .rt{transform:translateY(-118%)}
+@media (hover:hover){
+  .mm-panel:has(a:hover) a:not(:hover) .rw{opacity:.32}
+  .mm-panel a:hover .rw{transform:translateX(58px)}
+  .mm-panel a:hover .rt{transform:translateY(-118%)}
+  .mm-panel a:hover::before{transform:none}
+}
+/* click: the chosen line shoots across the screen, the other links drop away */
+.mm-panel a:active .rw{scale:.97}
+.mm-panel:has(.is-going) a:not(.is-going) .rw{opacity:0;transform:translateY(.4em)}
+.mm-panel a.is-going .rt{transform:translateY(-118%)}
+.mm-panel a.is-going .rw{transform:translateX(58px)}
+.mm-panel a.is-going::before{transform:none;animation:m-shoot .56s var(--ease-io) both}
+@keyframes m-shoot{from{transform:none}to{transform:scaleX(40);opacity:0}}
+/* the big number on the right, wide screens only: 0 stands still, the second figure rolls to the link pointed at (--n, MobileMenu.tsx) */
+.mo{display:none}
+@media (min-width:861px){
+  .mo{position:absolute;right:7vw;top:50%;display:flex;height:1em;margin-top:-.5em;overflow:hidden;font:800 min(62vh,36vw)/1 'Tektur',sans-serif;font-variation-settings:"wdth" 75;color:transparent;-webkit-text-stroke:1.5px rgba(159,229,204,.42);pointer-events:none;opacity:0;transform:translateX(6vw);transition:opacity .5s var(--ease-out),transform .9s var(--ease-out)}
+  .mm.on .mo{opacity:1;transform:none;transition-delay:.2s}
+  .mo::before{content:"0"}
+  .mo i{font-style:normal;height:8em;transform:translateY(calc(var(--n,0)*-12.5%));transition:transform .7s var(--ease-io)}
+  .mo i::before{content:"1\A 2\A 3\A 4\A 5\A 6\A 7\A 8";white-space:pre}
+  .mm-panel:has(.is-going) .mo{opacity:0;transform:scale(1.12);transition:opacity .4s,transform .6s var(--ease-out);transition-delay:0s}
+}

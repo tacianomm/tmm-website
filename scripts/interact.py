@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Interaction tests on the built site (out/), motion on. Prints one line per check: PASS/FAIL, what, detail.
-  interact.py            everything        interact.py desktop | phone"""
+  interact.py            everything        interact.py scroll | desktop | phone: one part (two parts can run at the same time)   --all-tiles: open all 54 hero photos, after a change to the hero"""
 import math, sys, re, json, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from shot import serve, ROOT
+from shot import serve, ROOT, CHROME
 OUTD = ROOT / 'out'
 ROUTES = ['/'] + sorted('/' + str(p.relative_to(OUTD))[:-5] for p in OUTD.rglob('*.html') if p.name not in ('index.html', '404.html', '_not-found.html'))
 res = []
@@ -11,6 +11,12 @@ def ok(cond, what, detail=''):
     res.append(bool(cond)); print(('PASS ' if cond else 'FAIL ') + what + ((' :: ' + str(detail)[:230]) if detail != '' and (not cond or '-v' in sys.argv) else ''))
 HIDDEN = "[...document.querySelectorAll('.rv')].filter(e=>parseFloat(getComputedStyle(e).opacity)<0.99).length"
 KTEXT = "[...document.querySelectorAll('.k')].filter(e=>!e.children.length).map(e=>e.textContent.trim())"
+# photos that lost their shape (drawn proportions differ from the ones the page asks for), and text with a photo lying on it
+SHAPE = """(()=>{const out=[];document.querySelectorAll('.board img').forEach(i=>{const m=/([\\d.]+)\\s*\\/\\s*([\\d.]+)/.exec(i.style.aspectRatio||'');const w=i.offsetWidth,h=i.offsetHeight;if(!m||!w||!h)return;const want=m[1]/m[2];if(Math.abs(w/h/want-1)>.06)out.push([(i.currentSrc||i.src).split('/').pop(),w,h])});return out})()"""
+COVER = """(()=>{const out=[],P=[...document.querySelectorAll('.board img')].filter(i=>i.offsetWidth&&!i.closest('#top,.b-phone,.fl,footer')).map(i=>i.closest('.pct,.dg')||i).map(e=>{let {left,right,top,bottom}=e.getBoundingClientRect();for(let a=e.parentElement;a&&!a.matches('.board');a=a.parentElement)if(getComputedStyle(a).overflowX!=='visible'){const c=a.getBoundingClientRect();left=Math.max(left,c.left);right=Math.min(right,c.right);top=Math.max(top,c.top);bottom=Math.min(bottom,c.bottom)}return [e,{left,right,top,bottom}]});   // only the part that is not cut off by its frame
+document.querySelectorAll('.board :is(h1,h2,h3,p)').forEach(t=>{if(!t.textContent.trim()||!t.offsetWidth||t.closest('#top,.b-phone'))return;const g=document.createRange();g.selectNodeContents(t);const lines=[...g.getClientRects()].filter(r=>r.width>4&&r.height>4);if(!lines.length)return;let area=0,hit=0;
+for(const r of lines){area+=r.width*r.height;for(const [e,q] of P){if(e.contains(t)||t.contains(e))continue;const w=Math.min(r.right,q.right)-Math.max(r.left,q.left),h=Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top);if(w>2&&h>2)hit+=w*h}}
+if(hit/area>.12)out.push(t.textContent.trim().slice(0,40)+' '+Math.round(100*hit/area)+'%')});return out})()"""
 def new(b, w, h, phone=False, reduce=False):
     c = b.new_context(viewport={'width': w, 'height': h}, has_touch=phone, is_mobile=phone, reduced_motion='reduce' if reduce else 'no-preference',
                       user_agent=None if not phone else 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1')
@@ -28,7 +34,7 @@ def wheel_to_bottom(pg, step=700, pause=110, cap=140):
         if same >= 6: break
     pg.wait_for_timeout(1900)
     return ys
-def desktop(b, base):
+def scroll(b, base):
     statics = {}
     for r in ROUTES:
         pg = new(b, 1440, 900, reduce=True); pg.goto(base + r, wait_until='load'); pg.wait_for_timeout(300); statics[r] = pg.evaluate(KTEXT); pg.context.close()
@@ -44,6 +50,7 @@ def desktop(b, base):
         kt = pg.evaluate(KTEXT)
         ok(kt == statics[r], f'{r}: counters end on the written figures', [(a, c) for a, c in zip(kt, statics[r]) if a != c][:4])
         ok(not pg.errs, f'{r}: no console errors while scrolling', pg.errs[:2])
+        ok(not pg.evaluate(SHAPE), f'{r}: every photo keeps its shape', pg.evaluate(SHAPE)[:4]); ok(not pg.evaluate(COVER), f'{r}: no photo lies on a title or text', pg.evaluate(COVER)[:4])
         # scroll back up fast, content stays visible, top is reachable
         for _ in range(60):
             pg.mouse.wheel(0, -1600); pg.wait_for_timeout(50)
@@ -51,10 +58,12 @@ def desktop(b, base):
         pg.wait_for_timeout(900)
         ok(pg.evaluate('scrollY') < 2 and pg.evaluate(HIDDEN) == 0, f'{r}: scrolls back to the top, nothing hidden', pg.evaluate('scrollY'))
         pg.context.close()
+def desktop(b, base):
     # Hero tiles
     pg = new(b, 1440, 900); pg.goto(base + '/', wait_until='load'); pg.wait_for_timeout(2500)
     n = pg.evaluate("document.querySelectorAll('.b-main #top .ft').length"); bad = []; covered = []; gone = []
-    for i in range(n):
+    some = range(n) if '--all-tiles' in sys.argv else range(3, n, 7)   # eight tiles spread over the hero; all of them when the hero itself changed
+    for i in some:
         box = pg.evaluate(f"(()=>{{const e=document.querySelectorAll('.b-main #top .ft')[{i}];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,r.width]}})()")
         if box[1] > 880 or box[1] < 0: pg.evaluate(f"document.querySelectorAll('.b-main #top .ft')[{i}].scrollIntoView({{block:'center'}})"); pg.wait_for_timeout(500); box = pg.evaluate(f"(()=>{{const e=document.querySelectorAll('.b-main #top .ft')[{i}];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,r.width]}})()")
         top = pg.evaluate(f"(()=>{{const e=document.querySelectorAll('.b-main #top .ft')[{i}];const h=document.elementFromPoint({box[0]},{box[1]});return !!h&&(e===h||e.contains(h))}})()")
@@ -65,8 +74,8 @@ def desktop(b, base):
         hid = pg.evaluate(f"(()=>{{const T=[...document.querySelectorAll('.b-main #top .ft')],n=document.querySelector('.b-main #top nav').getBoundingClientRect().bottom;return [T.filter((e,j)=>j!=={i}&&parseFloat(getComputedStyle(e).opacity)>.2).length,T[{i}].getBoundingClientRect().top>n]}})()")
         if hid[0] < 38 or not hid[1]: gone.append((i, hid))
         pg.mouse.move(5, 5); pg.wait_for_timeout(120)
-    ok(n == 54, 'home: 54 hero tiles', n); ok(not bad, f'home: each reachable hero tile grows on hover ({n - len(covered)} tested)', bad[:6])
-    ok(len(covered) <= 12, 'home: hero tiles reachable by the pointer at their centre (the rest are behind the title)', covered)
+    ok(n == 54, 'home: 54 hero tiles', n); ok(not bad, f'home: each reachable hero tile grows on hover ({len(some) - len(covered)} tested)', bad[:6])
+    ok(len(covered) <= len(some) * .25, 'home: hero tiles reachable by the pointer at their centre (the rest are behind the title)', covered)
     ok(not gone, 'home: an open photo hides neither the other photos nor the menu', gone[:4])
     ok(not pg.errs, 'home: no console errors while hovering tiles', pg.errs[:2])
     # pointer drift
@@ -92,6 +101,27 @@ def desktop(b, base):
     pg.go_back(); pg.wait_for_timeout(1500); wheel_to_bottom(pg, cap=120)
     ok(pg.evaluate(HIDDEN) == 0, 'browser Back: page is fully visible', (pg.url, pg.evaluate(HIDDEN)))
     ok(not pg.errs, 'no console errors during client-side navigation', pg.errs[:3])
+    pg.context.close()
+    # page change: two sheet colours, navy for a page that opens on green; the menus
+    pg = new(b, 1440, 900); opens = {}
+    for r in ROUTES:
+        pg.goto(base + r, wait_until='load'); opens[r] = pg.evaluate("[...document.querySelectorAll('.board [data-bg]')].some(e=>e.dataset.bg==='green'&&e.offsetHeight&&e.getBoundingClientRect().top<innerHeight*.35)")
+    got = {}
+    for r in ('/about', '/how-i-work', '/work', '/education', '/awards', '/timeline', '/contact'):
+        pg.goto(base + '/', wait_until='load'); pg.wait_for_timeout(700); pg.locator(f'.board nav a[href="{r}"]').first.click(); pg.wait_for_timeout(120)
+        got[r] = pg.evaluate("document.getElementById('sheet').dataset.c"); pg.wait_for_url('**' + r, timeout=8000)
+    green = [r for r in ROUTES if opens[r]]
+    ok(green == ['/education'] and all(c == ('navy' if r in green else 'green') for r, c in got.items()), 'page change: navy sheet to the page that opens on green, green sheet to the others', (green, got))
+    pg.goto(base + '/work/voice-agents', wait_until='load'); pg.wait_for_timeout(900)
+    cur = "[...document.querySelectorAll('.board nav [aria-current]')].map(a=>a.textContent.trim()).join()"; at = [pg.evaluate(cur)]
+    for r in ('/work', '/about'): pg.goto(base + r, wait_until='load'); pg.wait_for_timeout(900); at.append(pg.evaluate(cur))
+    ok(at == ['[ Work ]', '[ Work ]', '[ About ]'], 'top menu: marks the page it is on', at)
+    pg.evaluate('scrollTo(0,1200)'); pg.wait_for_timeout(900); pg.locator('.mm-btn').click(); pg.wait_for_timeout(1200)
+    pg.locator('.mm-panel a[href="/education"]').hover(); pg.wait_for_timeout(900)
+    ok(pg.evaluate("document.querySelector('.mm-panel').style.getPropertyValue('--n')") == '4', 'full menu: the big number follows the link pointed at')
+    pg.locator('.mm-panel a[href="/education"]').click(); pg.wait_for_timeout(150); up = pg.evaluate("[document.getElementById('sheet').className, document.documentElement.classList.contains('menu-open')]")
+    pg.wait_for_url('**/education', timeout=8000); pg.wait_for_timeout(1800)
+    ok(up == ['up', True] and pg.evaluate("[document.documentElement.classList.contains('menu-open'), getComputedStyle(document.querySelector('.mm-panel')).visibility, document.querySelectorAll('.is-going').length].join()") == 'false,hidden,0' and not pg.errs, 'full menu: a link brings the sheet, and the menu is gone when it leaves', (up, pg.errs[:2]))
     pg.context.close()
     # anchors
     pg = new(b, 1440, 900); pg.goto(base + '/about', wait_until='load'); pg.wait_for_timeout(1000)
@@ -152,6 +182,7 @@ def phone(b, base):
         for y in range(0, H, 420): pg.evaluate(f'window.scrollTo(0,{y})'); pg.wait_for_timeout(90)
         pg.wait_for_timeout(1900)
         ok(pg.evaluate(HIDDEN) == 0 and not pg.errs, f'phone {r}: reveals run, no errors', (pg.evaluate(HIDDEN), pg.errs[:2]))
+        ok(not pg.evaluate(SHAPE) and not pg.evaluate(COVER), f'phone {r}: photos keep their shape and off the text', (pg.evaluate(SHAPE)[:3], pg.evaluate(COVER)[:3]))
         pg.context.close()
     pg = new(b, 390, 844, phone=True); pg.goto(base + '/', wait_until='load'); pg.wait_for_timeout(1200)
     btn = pg.locator('.mm-btn'); ok(btn.is_visible(), 'phone: Menu button is visible')
@@ -180,9 +211,10 @@ def phone(b, base):
     pg.context.close()
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright
-    port = serve(); base = f'http://127.0.0.1:{port}'; which = [a for a in sys.argv[1:] if not a.startswith('-')] or ['desktop', 'phone']
+    port = serve(); base = f'http://127.0.0.1:{port}'; which = [a for a in sys.argv[1:] if not a.startswith('-')] or ['scroll', 'desktop', 'phone']
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
+        if 'scroll' in which: scroll(b, base)
         if 'desktop' in which: desktop(b, base)
         if 'phone' in which: phone(b, base)
         b.close()

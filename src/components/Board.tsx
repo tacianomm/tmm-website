@@ -29,12 +29,17 @@ export function Pic({ slug, alt, sizes = DEFAULT_SIZES, eager = false, ...rest }
 
 /** How wide each kind of board image is shown, so the browser picks the smallest file that is sharp enough. */
 function sizesFor(cls: string) {
-  if (/\bpc\b/.test(cls)) return '(max-width: 860px) 34vw, 12vw';          // photo clouds on About: small frames
+  if (/\bpci\b/.test(cls)) return '(max-width: 860px) 34vw, 12vw';          // photo clouds on About: small frames
   if (/\bab\b/.test(cls)) return '(max-width: 860px) 40vw, 17vw';          // the six photos at the top of About
   if (/\bfl\b/.test(cls)) return '(max-width: 860px) 78vw, 56vw';          // TEDx filmstrip on Awards: one large photo at a time
   if (/\btpi\b/.test(cls)) return '(max-width: 860px) 5vw, 3.2vw';          // tiny photos on the home timeline teaser
   return DEFAULT_SIZES;
 }
+
+/** Top menu: "[ About ]" and "Let's talk ↗" in parts, so src/styles/menu.css can move the brackets, the word and the arrow. The words stay the same. */
+const navHtml = (html: string) => html
+  .replace(/>\[ ([^\]<]+) \]<\/a>/g, ' class="nl"><i>[</i> <span class="rw"><span class="rt" data-t="$1">$1</span></span> <i>]</i></a>')
+  .replace(/(<a href="\/contact" class="m)("[^>]*>)Let's talk ↗<\/a>/g, '$1 nt$2Let\'s talk <span class="rw"><span class="rt" data-t="↗">↗</span></span></a>');
 
 /**
  * Board markup to final HTML, as a string: images become pictures and outside links open in a new tab.
@@ -43,6 +48,7 @@ function sizesFor(cls: string) {
  * The home hero is rewritten first, by lib/hero.ts.
  */
 export function boardHtml(html: string, first = true) {
+  html = navHtml(html);
   // A page without the hero starts with its own pictures: the first two load at once, the first with priority, so the largest thing on the first screen is not found late.
   // Home's second half (home2) is far below the first screen: its pictures wait.
   let lead = !first || /class="hf"/.test(html) ? 0 : 2;
@@ -61,6 +67,7 @@ export function boardHtml(html: string, first = true) {
 
 /** Small partials (nav, footer) as React nodes, for pages that are React components themselves. */
 export function renderHtml(html: string) {
+  html = navHtml(html);
   const options: HTMLReactParserOptions = {
     replace(node: DOMNode) {
       if (!(node instanceof Element)) return;

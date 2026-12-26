@@ -2,7 +2,9 @@
 """Screenshots for review. site: the built site (out/). board: the canvas board file, for side by side.
   shot.py site <route> <name> [width] [motion]     shot.py board <Board> <name>     shot.py pair <a> <b> <name>"""
 import sys, re, json, threading, http.server, functools, pathlib, os
-ROOT = pathlib.Path(__file__).resolve().parent.parent; OUT = pathlib.Path(os.environ.get('SHOTS', '/home/claude/work/shots')); OUT.mkdir(exist_ok=True)
+ROOT = pathlib.Path(__file__).resolve().parent.parent; OUT = pathlib.Path(os.environ.get('SHOTS', '/tmp/shots')); OUT.mkdir(parents=True, exist_ok=True)
+# the computer's own Chrome: Linux or Mac
+CHROME = next((c for c in (os.environ.get('CHROME_PATH'), '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome') if c and os.path.exists(c)), None)
 class H(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         p = super().translate_path(path)
@@ -15,7 +17,7 @@ def serve():
 def shoot(url, out, width=1440, reduce=True, height=900, full=True, scroll_all=False):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         pg = b.new_page(viewport={'width': width, 'height': height}, reduced_motion='reduce' if reduce else 'no-preference')
         errs = []; pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200])); pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e)[:200]))
         pg.on('requestfailed', lambda r: errs.append('FAILED ' + r.url[-80:]))

@@ -92,7 +92,7 @@ def patch(key, body):
         body, n = re.subn(r'<p[^>]*>Five roles, ten projects\. Each project opens a shorter page of its own\.</p>', '', body); assert n == 1
     if key == 'about':
         body, n = re.subn(r'(<div class="rv" style="position: relative; aspect-ratio: 40 / 34">)(\s*<div style="position: absolute;[^>]*><span class="dg"[^>]*><img[^>]*></span></div>){3}', lambda m: m.group(1) + ABOUT_PHOTOS, body); assert n == 1
-        body, n = re.subn(r'(<span class="pct"[^>]*><img)', r'\1 class="pc"', body); assert n > 10
+        body, n = re.subn(r'(<span class="pct"[^>]*><img)', r'\1 class="pci"', body); assert n > 10   # not "pc": that is the pile's own box, and its height would stretch every photo
     if key == 'contact':
         i = body.index('<footer'); body = body[:i] + faq_html() + body[i:]
     if key == 'home2':

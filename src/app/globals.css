@@ -24,10 +24,12 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* Page change as a sheet (Ideas board, no. 8): a green panel with a rounded top slides up over the page being left;
+/* Page change as a sheet (Ideas board, no. 8): a green or navy panel with a rounded top slides up over the page being left;
    the new page loads under it and the panel leaves upward while the page rises. Links.tsx sets the classes. */
 #sheet{position:fixed;left:0;right:0;top:0;height:100lvh;z-index:2147483000;pointer-events:none;visibility:hidden;transform:translate3d(0,103%,0);
-  background:#0B2B28 radial-gradient(120% 70% at 50% 0%,rgba(159,229,204,.16) 0%,rgba(159,229,204,0) 70%);border-radius:3.4vw 3.4vw 0 0;will-change:transform}
+  background:#12524A radial-gradient(120% 70% at 50% 0%,rgba(159,229,204,.24) 0%,rgba(159,229,204,0) 70%);border-radius:3.4vw 3.4vw 0 0;box-shadow:0 -2px 0 rgba(159,229,204,.75),0 2px 0 rgba(159,229,204,.75);will-change:transform}
+/* its second colour, for a page that opens on green (Links.tsx picks) */
+#sheet[data-c=navy]{background:#06111C radial-gradient(120% 70% at 50% 0%,rgba(27,116,108,.42) 0%,rgba(27,116,108,0) 70%)}
 #sheet.up{visibility:visible;pointer-events:auto;transform:translate3d(0,0,0);transition:transform .56s var(--ease-io)}
 #sheet.out{visibility:visible;transform:translate3d(0,-103%,0);border-radius:0 0 3.4vw 3.4vw;transition:transform .72s var(--ease-io),border-radius .3s linear}
 html.via-sheet .pt:not([data-first]){animation:ptrise .9s var(--ease-out) both}
