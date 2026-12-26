@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Fill the logo slots on Home and Education, and the social icons on every board, from public/img/logos/.
+Run after scripts/import_boards.py (which writes the empty slots). Safe to run twice.
+Usage: python3 scripts/logos.py"""
+import re, pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+LOGOS = ROOT/'public/img/logos'
+SCHOOL = {'Udacity logo': 'udacity.svg', 'Carnegie Mellon logo': 'carnegie-mellon.png', 'UFG logo': 'ufg.png'}
+SPECIAL = {'NodeJS': 'nodejs', '.NET': 'dotnet', 'CI/CD': 'ci-cd'}
+SOCIAL = {'linkedin.com/in/': 'linkedin', 'instagram.com/': 'instagram', 'youtube.com/': 'youtube', 'facebook.com/': 'facebook', 'goodreads.com/user/': 'goodreads'}
+def img(path, cls):
+    assert (LOGOS/path).is_file(), f'missing {path}'
+    return f'<img class="{cls}" src="/img/logos/{path}" alt="" loading="lazy" decoding="async">'
+def skill(m):
+    name = m.group(1)
+    return f'<span class="ski has-logo">{img("skills/" + SPECIAL.get(name, name.lower().replace(" ", "-")) + ".svg", "lg")}</span>{name}</span>'
+def school(m):
+    return f'<div class="has-logo" style="width: 8cqw; min-width: 64px; aspect-ratio: 1 / 1; display: grid; place-items: center">{img("education/" + SCHOOL[m.group(1)], "lg")}</div>'
+def social(m):
+    name = next((v for k, v in SOCIAL.items() if k in m.group(1)), None)
+    if not name: return m.group(0)
+    svg = (LOGOS/f'social/{name}.svg').read_text()
+    box = re.search(r'viewBox="[^"]*"', svg).group(0); body = re.search(r'<svg[^>]*>(.*)</svg>', svg, re.S).group(1).strip()
+    style = re.search(r'style="[^"]*"', m.group(2)); 
+    return f'{m.group(1)}<svg {box} aria-hidden="true" fill="currentColor"{" " + style.group(0) if style else ""}>{body}</svg>'
+for f in sorted((ROOT/'content/boards').glob('*.html')):
+    old = s = f.read_text()
+    s, a = re.subn(r'<span data-picture-slot="contain" class="ski">[^<]*</span>([^<]+)</span>', skill, s)
+    s, b = re.subn(r'<div data-picture-slot="contain" class="m"[^>]*>(Udacity logo|Carnegie Mellon logo|UFG logo)</div>', school, s)
+    s, c = re.subn(r'(<a\b[^>]*href="https://[^"]*"[^>]*>)<svg\b([^>]*)>.*?</svg>', social, s, flags=re.S)
+    if s != old: f.write_text(s); print(f'{f.name}: {a} skills, {b} schools, {c} outside links looked at')
