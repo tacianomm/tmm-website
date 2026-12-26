@@ -42,3 +42,7 @@ next-env.d.ts
 
 # private sources and local tools output
 assets-src/
+
+# python cache
+__pycache__/
+*.pyc
