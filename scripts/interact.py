@@ -85,9 +85,13 @@ def desktop(b, base):
     pg.context.close()
     # anchors
     pg = new(b, 1440, 900); pg.goto(base + '/about', wait_until='load'); pg.wait_for_timeout(1000)
-    pg.locator('.board nav a[href="/#how"]').first.click(); pg.wait_for_timeout(3200)
-    t = pg.evaluate("(()=>{const e=document.querySelector('#how'); return e?Math.round(e.getBoundingClientRect().top):null})()")
-    ok(t is not None and -80 <= t <= 200, 'nav "How I work" from another page lands on the section', (pg.url, t))
+    pg.locator('.board nav a[href="/how-i-work"]').first.click(); pg.wait_for_timeout(2500)
+    t = pg.evaluate("(()=>{const e=document.querySelector('h1'); return e?e.textContent.trim().slice(0,40):null})()")
+    ok(pg.url.rstrip('/').endswith('/how-i-work') and t and 'risky idea' in t.lower() and not pg.errs, 'nav "How I work" from another page opens the How I work page', (pg.url, t, pg.errs[:2]))
+    pg.goto(base + '/how-i-work', wait_until='load'); pg.wait_for_timeout(1500)
+    pg.locator('.how-dia a, [class*="how"] a[href^="/work/"]').first.hover(); pg.wait_for_timeout(400)
+    pg.locator('a[href="/work/voice-agents"]').first.click(); pg.wait_for_timeout(2000)
+    ok(pg.url.rstrip('/').endswith('/work/voice-agents'), 'How I work: a shipped tile opens its project page', pg.url)
     pg.context.close()
     # timeline line
     pg = new(b, 1440, 900); pg.goto(base + '/timeline', wait_until='load'); pg.wait_for_timeout(1500)

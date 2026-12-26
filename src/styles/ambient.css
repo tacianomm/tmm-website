@@ -1,0 +1,60 @@
+/* Ambient motion: the three places that move all the time and answer the pointer (Taciano, 25 Dec).
+   CSS here runs the constant part; Ambient.tsx adds the pointer part by writing variables and one transform per hero tile.
+   Under reduced motion globals.css switches every animation off and Ambient.tsx does not start, so everything below sits still. */
+
+/* ---------- Home hero ---------- */
+
+/* The fractal turns and breathes all the time, and leans toward the pointer.
+   Motion.tsx keeps --px / --py on #top (pointer position across the hero, -0.5 to 0.5).
+   The scale is what keeps the turned picture covering the hero's corners: at 5deg a 16:10 box needs 1.14, plus room for the lean. */
+@keyframes amb-breathe{from{transform:rotate(-4deg) scale(1.13)}to{transform:rotate(5deg) scale(1.2)}}
+.b-main #top .fxw{animation:amb-breathe 29.44s ease-in-out infinite alternate;translate:calc(var(--px,0) * -44px) calc(var(--py,0) * -30px);rotate:calc(var(--px,0) * 1.5deg)}
+@keyframes amb-breathe-phone{from{transform:rotate(-2deg) scale(1.06)}to{transform:rotate(3deg) scale(1.14)}}
+.board.b-phone .fxw{animation:amb-breathe-phone 29.44s ease-in-out infinite alternate}
+
+/* The particle field sways as a whole, on top of each dot's own drift, and slides against the pointer */
+@keyframes amb-sway{from{transform:translate(-16px,10px)}to{transform:translate(20px,-14px)}}
+.b-main #top .pt{animation:amb-sway 22.08s ease-in-out infinite alternate;translate:calc(var(--px,0) * 56px) calc(var(--py,0) * 38px)}
+.board.b-phone .pt{animation:amb-sway 22.08s ease-in-out infinite alternate}
+
+/* Tiles. Ambient.tsx writes one transform per tile (its own depth against the pointer, a slow float, a push away from the pointer)
+   and --g, how near the pointer is (0 to 1). Never move their wrapper (.cl): it would become the box the tiles are placed in.
+   Near the pointer a tile shows some of its real colours and its frame lights; the hovered tile keeps the board's own hover rule. */
+.b-main #top .ft{will-change:transform}
+.b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible) .rc{opacity:calc(var(--g,0) * .85)}
+.b-main #top .ft:not(:hover):not(.is-on):not(:focus-visible){border-color:rgba(159,229,204,calc(.36 + var(--g,0) * .64))}
+
+/* Phone hero: no pointer, so the tiles simply float further, each at its own pace (CSS only, nothing to run) */
+@keyframes amb-float-a{from{translate:-.9cqw .6cqw}to{translate:.8cqw -1.6cqw}}
+@keyframes amb-float-b{from{translate:.8cqw .9cqw}to{translate:-1cqw -1.2cqw}}
+.board.b-phone .ft{animation-name:pop,amb-float-a;animation-duration:.6s,8.4s}
+.board.b-phone .ft:nth-child(3n){animation-name:pop,amb-float-b;animation-duration:.6s,10.6s}
+.board.b-phone .ft:nth-child(3n+1){animation-duration:.6s,6.8s}
+
+/* ---------- Home: timeline teaser (#line, nineteen year marks) ---------- */
+
+/* A light runs along the marks from 2008 to 2026, again and again (--i is the mark's place in the row, set by Ambient.tsx).
+   Under the pointer the nearest marks rise and whiten (--p, 0 to 1), the row glows there (--lx, --lo) and the year shows above it. */
+@keyframes amb-tick{0%,30%,100%{fill-opacity:.5;transform:scaleY(1)}11%{fill-opacity:1;fill:#ECE8DC;transform:scaleY(1.34)}}
+.b-main #line{position:relative}
+.b-main #line svg{overflow:visible;background:radial-gradient(circle 9cqw at var(--lx,-50%) 60%,rgba(159,229,204,calc(var(--lo,0) * .26)),rgba(159,229,204,0) 72%)}
+.b-main #line svg rect{transform-box:fill-box;transform-origin:50% 100%;animation:amb-tick 4.6s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * .15s - 4.6s);scale:1 calc(1 + var(--p,0) * .75);stroke:#ECE8DC;stroke-width:calc(var(--p,0) * 3.2px);stroke-opacity:var(--p,0);transition:scale .32s cubic-bezier(.4,0,.2,1),stroke-width .32s cubic-bezier(.4,0,.2,1),stroke-opacity .32s cubic-bezier(.4,0,.2,1)}
+.b-main #line::after{content:attr(data-year);position:absolute;left:var(--lxa,0px);top:.7cqw;translate:-50% 0;font:500 clamp(10px,.86cqw,13px)/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;color:#ECE8DC;opacity:var(--lo,0);transition:opacity .32s cubic-bezier(.4,0,.2,1);pointer-events:none}
+
+/* ---------- Footer wordmark (tacianomm, drawn in dots) ---------- */
+
+/* The board already lets soft patches of light wander over the word, one lap in 44 s (keyframes mxd), too slow to notice.
+   On top goes a second copy of the word in larger, whiter dots on the same grid (.78cqw, drifting in step with the board's first layer),
+   shown only through a mask: a band that sweeps across every few seconds, and a spotlight that follows the pointer
+   (--mx, --my in px from the word's corner, --mr its radius; Ambient.tsx sets them). The board uses ::after, so this is ::before. */
+@property --mr{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes amb-sweep{0%{-webkit-mask-position:0 0,90% 0;mask-position:0 0,90% 0}58%,100%{-webkit-mask-position:0 0,10% 0;mask-position:0 0,10% 0}}
+@keyframes amb-dots{to{background-position:3.9cqw 0}}
+footer .mxp{--mr:0;transition:--mr .6s cubic-bezier(.19,1,.22,1)}
+footer .mxp::before{content:'tacianomm';position:absolute;inset:0;color:transparent;pointer-events:none;
+  background-image:radial-gradient(circle,#fff 44%,transparent 49%);background-size:.78cqw .78cqw;-webkit-background-clip:text;background-clip:text;
+  -webkit-mask-image:radial-gradient(circle calc(var(--mr) * 1px) at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.7) 50%,transparent 100%),linear-gradient(100deg,transparent 44%,#000 50%,transparent 56%);
+  mask-image:radial-gradient(circle calc(var(--mr) * 1px) at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.7) 50%,transparent 100%),linear-gradient(100deg,transparent 44%,#000 50%,transparent 56%);
+  -webkit-mask-size:100% 100%,320% 100%;mask-size:100% 100%,320% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:0 0,90% 0;mask-position:0 0,90% 0;animation:amb-sweep 6.4s cubic-bezier(.4,0,.2,1) infinite,amb-dots 44.16s linear infinite}
+@media (prefers-reduced-motion: reduce){footer .mxp::before{display:none}}

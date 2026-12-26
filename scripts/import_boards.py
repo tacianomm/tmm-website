@@ -20,6 +20,12 @@ COPY = [
  (['work'], 'Five roles, nine projects.', 'Five roles, ten projects.'),
  (['main'], '<b>Revenue leak calculator</b>', '<b>Three lead magnets</b>'),
  (['main'], 'Live on three venture sites', 'Live on venture sites'),
+ (['work'], 'A coaching site for business partners. Live in five weeks.', 'A coaching site for business partners. Live in four days.'),   # Taciano 25 Dec: '5 weeks, from start to live' is wrong; the case study has prototype to live quiz in 4 days (5 to 9 Oct)
+ (['main'], 'Joinerii, live in five weeks', 'Joinerii, live in four days'),
+ (['main'], '>5 weeks</div>', '>4 days</div>'),
+ (['main'], 'From start to live', 'From prototype to live'),
+ (['timeline'], 'live in five weeks.', 'live in four days.'),
+ (['awards'], 'Trainer for Goiânia City Hall, UniCIETEC, InPós, UFG LABEC and Agroadvance.', "Trainer for Goiânia City Hall (Scrum, for the city's own team, 2018), UFG LABEC (agile projects, and networking through LinkedIn, 2018), UniCIETEC in Anápolis (Design Thinking, 2019), InPós (Business Intelligence for health professionals, online, 2020) and Agroadvance (a recorded innovation course in eleven lessons, 2022)."),   # subjects and dates from his own posts (social archive map, 'Corporate and postgraduate training')
  (['project'], 'I built the first version of each agent myself.', 'I built the first version of each agent, then worked with engineering on the voice stack.'),
 ]
 
@@ -38,8 +44,41 @@ SERENIDADE = """<div class="ch rv" style="align-items: center">
 </div>
 </div>
 """
+FAQ = json.loads((ROOT/'content/faq.json').read_text())
+def about_photo(slug, alt, pos, w, ar, op='center', z=1):
+    return (f'<div class="abp" style="position: absolute; {pos}; width: {w}%; z-index: {z}"><span class="dg" style="display: block; width: 100%">'
+            f'<img class="ab" src="img:{slug}" alt="{alt}" style="aspect-ratio: {ar}; object-position: {op}"></span></div>')
+# Taciano 25 Dec 23:40: the photos at the top of About are personal ones; he picked these six from his own posts (portfolio/media/MANIFEST.md)
+ABOUT_PHOTOS = ''.join([
+    about_photo('wedding-skydive-to-the-plane', 'Walking to the plane on our wedding day', 'left: 0; top: 7%', 26, '3 / 4', 'center'),
+    about_photo('wedding-skydive-plane-kiss', 'In the plane before the jump', 'left: 22%; top: 0', 34, '1 / 1', 'center', 2),
+    about_photo('wedding-skydive-in-plane', 'At the open door with the instructor', 'right: 0; top: 9%', 40, '4 / 3', 'center'),
+    about_photo('wedding-skydive-freefall', 'Freefall on our wedding day', 'left: 5%; top: 51%', 33, '1 / 1', 'center', 2),
+    about_photo('wedding-skydive-freefall-bride', 'My wife in freefall', 'left: 35%; top: 45%', 34, '1 / 1', 'center', 3),
+    about_photo('wedding-skydive-landed', 'On the ground after the jump', 'right: 0; top: 55%', 35, '4 / 3', 'center', 2),
+])
+def faq_html():
+    items = ''.join(f'<div class="fqi rv"><h3 class="fqq">{f["q"]}</h3><p class="b">{f["a"]}' + (f' <a class="go" href="{f["href"]}">{f["link"]} ↗</a>' if f.get('href') else '') + '</p></div>' for f in FAQ)
+    return ('<section data-bg="navy" class="faq" style="background: #06111C; padding: 2cqw 2.2cqw 8cqw"><p class="m rv" style="color: #9FE5CC">( Questions )</p>'
+            '<h2 class="k rv" style="font-size: 5.4cqw; margin: 1cqw 0 3.2cqw">Before you write, <span class="s" style="font-size: 1.04em">the short answers.</span></h2>'
+            f'<div class="fq">{items}</div></section>')
 def patch(key, body):
-    body = body.replace('<a href="/">[ How I work ]</a>', '<a href="/#how">[ How I work ]</a>')
+    body = body.replace('<a href="/">[ How I work ]</a>', '<a href="/how-i-work">[ How I work ]</a>')
+    body = body.replace('<a href="#how">[ How I work ]</a>', '<a href="/how-i-work">[ How I work ]</a>')   # home too: one target on every page (25 Dec)
+    # Taciano's review, 25 Dec 2026: lines to remove
+    if key not in ('main', 'phone'):
+        old = ' · teaches at George Brown College'; assert old in body, key; body = body.replace(old, '')
+    if key == 'main':
+        body, n = re.subn(r'<p class="m"[^>]*><span[^>]*>→</span> 54 moments from eighteen years\. Hover any of them\.</p>', '', body); assert n == 1
+        # the AI craft looks like the other five
+        body, n = re.subn(r'<div class="oc" style="\s*background: #9FE5CC; color: #06111C; border-color: #ECE8DC;\s*"><span style="display: grid;\s*">', '<div class="oc" style=""><span style="display: grid; color: #9FE5CC;">', body); assert n == 1
+    if key == 'work':
+        body, n = re.subn(r'<p[^>]*>Five roles, ten projects\. Each project opens a shorter page of its own\.</p>', '', body); assert n == 1
+    if key == 'about':
+        body, n = re.subn(r'(<div class="rv" style="position: relative; aspect-ratio: 40 / 34">)(\s*<div style="position: absolute;[^>]*><span class="dg"[^>]*><img[^>]*></span></div>){3}', lambda m: m.group(1) + ABOUT_PHOTOS, body); assert n == 1
+        body, n = re.subn(r'(<span class="pct"[^>]*><img)', r'\1 class="pc"', body); assert n > 10
+    if key == 'contact':
+        i = body.index('<footer'); body = body[:i] + faq_html() + body[i:]
     body, n = re.subn(r'<a class="pill" href="#top">(<svg.*?</svg>)Resume</a>', r'<span class="pill is-off" title="Resume PDF coming soon">\1Resume</span>', body, flags=re.S)
     if key == 'work':
         # the page title is the page's one h1 (the board drew it as an h2)
@@ -55,6 +94,10 @@ def patch(key, body):
             old = 'href="#work" style="margin-top: 1.6cqw">Open the full story'; assert old in body
             body = body.replace(old, 'href="/work/%s" style="margin-top: 1.6cqw">Open the full story' % slug, 1)
         i = body.index('On my own time'); j = body.rindex('<div class="ch', 0, i); body = body[:j] + SERENIDADE + body[j:]
+        # chapters alternate sides: every second one carries .alt (Taciano 25 Dec)
+        cnt = [0]
+        def alt(m): cnt[0] += 1; return '<div class="ch rv%s"' % (' alt' if cnt[0] % 2 == 0 else '')
+        body = re.sub(r'<div class="ch rv"', alt, body); assert cnt[0] == 7, cnt
     if key == 'education':
         for t, slug in {'Venture studio toolkit':'venture-studio-toolkit','AI agents for global banks':'global-banks','AI features for 1.2M users':'ai-for-1-2m-users','One mortgage API':'mortgage-api','Marketplace to 300K users':'marketplace-300k'}.items():
             body, n = re.subn(r'(<a class="pjc[^>]*href=")/work("[^>]*><span[^>]*>%s ↗)' % re.escape(t), r'\1/work/%s\2' % slug, body); assert n == 1, t

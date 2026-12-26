@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import '@/styles/backdrop.css';
 import '@/styles/site.css';
+import '@/styles/ambient.css';
 import Motion from '@/components/Motion';
+import Ambient from '@/components/Ambient';
 import MobileMenu from '@/components/MobileMenu';
 import Links from '@/components/Links';
 import { jsonLd, NAME, PAGES, pageMeta, personGraph, SITE } from '@/lib/seo';
@@ -33,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MobileMenu />
         <Links />
         <Motion />
+        <Ambient />
       </body>
     </html>
   );

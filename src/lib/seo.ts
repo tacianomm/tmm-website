@@ -17,7 +17,8 @@ export const SAME_AS = [
 /** One line per page, each taken from the page's own copy. Used for meta descriptions, the sitemap and llms.txt. */
 export const PAGES: { path: string; title: string; description: string }[] = [
   { path: '/', title: 'Taciano Moraes, AI product leader', description: 'I led AI products at scale. Now I build the agents myself. Portfolio of Taciano Moraes, AI product leader in Toronto.' },
-  { path: '/work', title: 'Work', description: 'What I built, and who I built it with: five roles and ten projects, from AI agents for global banks to three voice agents in live pilots.' },
+  { path: '/how-i-work', title: 'How I work', description: 'From risky idea to live pilot: interview customers, size the market, build the first version myself, test before any pilot. 87 customer interviews.' },
+  { path: '/work', title: 'Work', description: 'What I built, and who I built it with: from AI agents for global banks and AI features for 1.2M users to three voice agents in live pilots.' },
   { path: '/timeline', title: 'Timeline', description: 'Eighteen years, one career: from developer in 2008 to AI product leader, through Carnegie Mellon, Edoo, Staircase, Arteria.AI and FutureSight Ventures.' },
   { path: '/education', title: 'Education and skills', description: 'Learned in classrooms, sharpened in production: four degrees, a handful of short courses, and every skill mapped to the projects and roles that used it.' },
   { path: '/awards', title: 'Awards and teaching', description: 'Awards earned, knowledge shared: a TED scholarship, a Fulbright scholarship, guest professor at George Brown College and eight TEDx events organized.' },

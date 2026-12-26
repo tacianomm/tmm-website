@@ -7,6 +7,32 @@
 /* Page titles on the inner pages rise out of a mask, as the home headline does line by line */
 @keyframes h1in{from{clip-path:inset(0 0 100% 0);translate:0 .42em}to{clip-path:inset(-.3em -1em -.5em -1em);translate:0 0}}
 .board h1.k:not(:has(.ln)):not(.rv){animation:h1in 1s var(--ease-out) .12s both}
+/* Hero fits the screen: on screens wider than the hero's 1440 x 900 shape, the hero takes the screen's height and its type and tiles
+   shrink in steps (zoom), so the headline is never cut (Taciano 25 Dec, 2576 x 1259). Tile positions are percentages and follow by themselves. */
+@media (min-width:861px) and (min-aspect-ratio:164/100){.b-main #top{--hz:.95}}
+@media (min-width:861px) and (min-aspect-ratio:173/100){.b-main #top{--hz:.9}}
+@media (min-width:861px) and (min-aspect-ratio:183/100){.b-main #top{--hz:.85}}
+@media (min-width:861px) and (min-aspect-ratio:194/100){.b-main #top{--hz:.8}}
+@media (min-width:861px) and (min-aspect-ratio:207/100){.b-main #top{--hz:.75}}
+@media (min-width:861px) and (min-aspect-ratio:220/100){.b-main #top{--hz:.7}}
+@media (min-width:861px) and (min-aspect-ratio:237/100){.b-main #top{--hz:.65}}
+@media (min-width:861px) and (min-aspect-ratio:256/100){.b-main #top{--hz:.6}}
+@media (min-width:861px) and (min-aspect-ratio:280/100){.b-main #top{--hz:.55}}
+@media (min-width:861px) and (min-aspect-ratio:164/100){.b-main #top{zoom:var(--hz);aspect-ratio:auto!important;height:calc(100svh / var(--hz))}}
+/* Work: chapters alternate sides, and a chapter's pictures open its story (the story link stretches over the media column) */
+.b-work .ch{position:relative}
+.b-work .ch.alt{grid-template-columns:minmax(0,1fr) 29cqw}
+.b-work .ch.alt>div:first-child{order:2}
+.b-work .ch>div:first-child>a.go:first-of-type::after{content:"";position:absolute;top:0;bottom:0;right:0;left:34cqw;z-index:1}
+.b-work .ch.alt>div:first-child>a.go:first-of-type::after{left:0;right:34cqw}
+.b-work .ch .dv,.b-work .ch .dg{transition:translate .6s var(--ease-out)}
+.b-work .ch:has(>div:first-child>a.go:first-of-type:hover) :is(.dv,.dg){translate:0 -.5cqw}
+/* Contact: questions and short answers */
+.b-contact .fq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4cqw}
+.b-contact .fqi{padding:2.2cqw 0;border-top:1px solid rgba(236,232,220,.2)}
+.b-contact .fqq{margin:0 0 .8cqw;font:600 clamp(16px,1.7cqw,26px)/1.25 'Archivo',sans-serif;color:var(--bone)}
+.b-contact .fqi .b{max-width:44cqw}
+.b-contact .fqi a.go{display:inline-block;border-bottom:1px solid var(--mint);padding-bottom:.15cqw;white-space:nowrap}
 /* Contact form: the drawn field and button as real controls */
 .b-contact .cf{margin:0}
 .b-contact input.fi{font-family:inherit;color:var(--bone);outline:none;transition:border-color .32s cubic-bezier(.4,0,.2,1),box-shadow .32s cubic-bezier(.4,0,.2,1)}
@@ -135,6 +161,11 @@ html.menu-open{overflow:hidden}
   .b-contact .cc{grid-template-columns:40px minmax(0,1fr)!important;gap:14px!important;padding:14px 0!important}
   .b-contact .cc>span:first-child{width:40px!important}
   .b-contact .cc>span:first-child svg{width:17px!important;height:17px!important}
+  .b-work .ch.alt>div:first-child{order:0}
+  .b-work .ch>div:first-child>a.go:first-of-type::after,.b-work .ch.alt>div:first-child>a.go:first-of-type::after{left:0;right:0}
+  .b-contact .fq{grid-template-columns:minmax(0,1fr)}
+  .b-contact .fqi{padding:18px 0}
+  .b-contact .fqi .b{max-width:none}
   /* Contact form: roomier panel, and a 16 px field so iOS does not zoom on focus */
   .b-contact .rv:has(>.cf){padding:22px 20px 16px!important;border-radius:16px!important}
   .b-contact .rv:has(>.cf) h2{font-size:26px!important}
@@ -144,9 +175,5 @@ html.menu-open{overflow:hidden}
   .b-contact .cf button.pill{margin-top:12px!important;padding:14px 18px!important}
   .b-contact .cf-msg{margin-top:10px}
   /* About: the three framed photos keep their overlap, sized to the column */
-  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]{margin-top:10px}
-  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]>div:nth-child(1){width:42.5%}
-  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]>div:nth-child(2){width:50%}
-  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]>div:nth-child(3){width:57.5%}
-  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]>div>.dg{display:block;width:100%!important}
+  .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]{margin-top:14px}
 }

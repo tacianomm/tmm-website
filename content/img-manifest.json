@@ -872,5 +872,64 @@
    720,
    976
   ]
+ },
+ "wedding-skydive-freefall": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   180,
+   360,
+   720,
+   1080
+  ]
+ },
+ "wedding-skydive-freefall-bride": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   180,
+   360,
+   720,
+   1080
+  ]
+ },
+ "wedding-skydive-in-plane": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   180,
+   360,
+   720,
+   1080
+  ]
+ },
+ "wedding-skydive-landed": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   180,
+   360,
+   720,
+   1080
+  ]
+ },
+ "wedding-skydive-plane-kiss": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   180,
+   360,
+   720,
+   1080
+  ]
+ },
+ "wedding-skydive-to-the-plane": {
+  "w": 540,
+  "h": 840,
+  "widths": [
+   180,
+   360,
+   540
+  ]
  }
 }

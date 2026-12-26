@@ -33,6 +33,8 @@ function sizesFor(cls: string) {
   if (/\bfx\b/.test(cls)) return '140vw';                                   // hero fractals, bleed past the screen
   if (/\bgr\b/.test(cls)) return '(max-width: 860px) 24vw, 6vw';            // hero tiles at rest
   if (/\brc\b/.test(cls)) return '(max-width: 860px) 50vw, 18vw';           // hero tiles, opened
+  if (/\bpc\b/.test(cls)) return '(max-width: 860px) 34vw, 12vw';          // photo clouds on About: small frames
+  if (/\bab\b/.test(cls)) return '(max-width: 860px) 40vw, 17vw';          // the six photos at the top of About
   return DEFAULT_SIZES;
 }
 

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const links = [['/', 'Home'], ['/about', 'About'], ['/#how', 'How I work'], ['/work', 'Work'], ['/education', 'Education'], ['/awards', 'Teaching'], ['/timeline', 'Timeline'], ['/contact', "Let's talk"]] as const;
+const links = [['/', 'Home'], ['/about', 'About'], ['/how-i-work', 'How I work'], ['/work', 'Work'], ['/education', 'Education'], ['/awards', 'Teaching'], ['/timeline', 'Timeline'], ['/contact', "Let's talk"]] as const;
 
 /** Menu: a button fixed at the top right and a full-screen list. Always there on phones and tablets; on desktop it appears after the first screen. Also opens from the phone hero's own "Menu" link. */
 export default function MobileMenu() {
