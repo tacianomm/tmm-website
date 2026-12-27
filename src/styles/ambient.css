@@ -5,7 +5,7 @@
 /* ---------- Home hero ---------- */
 /* moved to src/styles/hero.css (26 Dec 2026) */
 
-/* ---------- Home: timeline teaser (#line, nineteen year marks) ---------- */
+/* ---------- Home: timeline teaser (#line, one mark per photo) ---------- */
 
 /* A light runs along the marks from 2008 to 2026, again and again (--i is the mark's place in the row, set by Ambient.tsx).
    Under the pointer the nearest marks rise and whiten (--p, 0 to 1), the row glows there (--lx, --lo) and the year shows above it. */

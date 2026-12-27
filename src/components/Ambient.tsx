@@ -44,7 +44,8 @@ export default function Ambient() {
       marks.forEach((r, i) => r.style.setProperty('--i', String(i)));
       undo.push(() => marks.forEach((r) => { r.style.removeProperty('--i'); r.style.removeProperty('--p'); }));
       if (!fine || !marks.length) return;
-      const first = 2008, vbw = svg.viewBox.baseVal.width || 1366;
+      const years = [...line.querySelectorAll<HTMLElement>('.tp')].map((p) => p.dataset.y ?? '');   // one photo per mark, in order
+      const vbw = svg.viewBox.baseVal.width || 1366;
       const xs = marks.map((r) => r.x.baseVal.value + r.width.baseVal.value / 2);
       let box: DOMRect | null = null, lbox: DOMRect | null = null, queued = false, cx = 0;
       const fade = () => { line.style.setProperty('--lo', '0'); marks.forEach((r) => r.style.setProperty('--p', '0')); };
@@ -64,7 +65,7 @@ export default function Ambient() {
         svg.style.setProperty('--lx', `${x.toFixed(1)}px`);
         line.style.setProperty('--lxa', `${(box.left - lbox.left + sx).toFixed(1)}px`);
         line.style.setProperty('--lo', '1');
-        line.dataset.year = String(first + best);
+        line.dataset.year = years[best] ?? '';
       };
       const onMove = (e: PointerEvent) => {
         if (e.pointerType === 'touch') return;
