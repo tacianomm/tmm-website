@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ProjectMeta } from '@/components/Project';
+import { videos, watchUrl } from '@/lib/videos';
 
 /** Where the site will live after cutover. Canonical links, the sitemap and the structured data all point here. */
 export const SITE = 'https://www.tacianomm.com.br';   // www is the address Vercel serves; the bare domain redirects to it (Taciano's domain setup, 26 Dec 2026)
@@ -89,6 +90,7 @@ export function pageGraph(path: string, title: string, description: string, proj
     { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${SITE}${c.path === '/' ? '' : c.path}` })) },
   ];
   if (project) graph.push({ '@type': 'CreativeWork', '@id': `${SITE}${path}#work`, name: project.summary, description, url: `${SITE}${path}`, creator: { '@id': PERSON_ID }, mainEntityOfPage: { '@id': `${SITE}${path}#page` } });
+  videos.filter((v) => path === (v.page ?? '/me')).forEach((v) => graph.push({ '@type': 'VideoObject', '@id': `${SITE}${path}#video-${v.id}`, name: v.title, description: v.text ?? `${v.title}, a video by ${NAME}.`, thumbnailUrl: `${SITE}/img/${v.img}-1280.webp`, uploadDate: v.date, duration: v.iso, url: watchUrl(v.id), embedUrl: `https://www.youtube.com/embed/${v.id}`, inLanguage: v.lang, isPartOf: { '@id': `${SITE}${path}#page` } }));
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 

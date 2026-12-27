@@ -165,6 +165,54 @@ html.menu-open{overflow:hidden}
   .b-about .pg>section:first-of-type .rv[style*="aspect-ratio"]{margin-top:14px}
 }
 
+/* Timeline: smaller photos on narrow screens, so they stay off the text above them */
+@media (min-width:861px) and (max-width:1023px){.b-timeline .tm .dg{width:10cqw!important}}
+
+/* Me and Highlights: videos (lib/videos.ts, components/Videos.tsx) */
+/* The cards lie loosely, like the photo clouds: own width, own height on the page, a slight tilt that straightens on hover. The words stay level. */
+.yvg{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:start;gap:3.4cqw 0;padding:1cqw 0}
+.yv{display:flex;flex-direction:column;gap:2cqw;grid-column:var(--c);margin-top:var(--y,0)}
+.yv:nth-child(1){--c:1 / 14;--r:-2.2deg}
+.yv:nth-child(2){--c:15 / 25;--y:8.5cqw;--r:2.6deg}
+.yv:nth-child(3){--c:2 / 7;--y:4.5cqw;--r:3.2deg}
+.yv:nth-child(4){--c:8 / 14;--y:0cqw;--r:-3deg}
+.yv:nth-child(5){--c:15 / 20;--y:5.6cqw;--r:-1.8deg}
+.yv:nth-child(6){--c:21 / 25;--y:1.4cqw;--r:4deg}
+.yv:nth-child(even) .yv-c{padding-left:1.2cqw}
+.yv-f{position:relative;display:block;aspect-ratio:16 / 9;overflow:hidden;border:1px solid rgba(159,229,204,.42);border-radius:.4cqw;background:#0C2230;rotate:var(--r,0deg);box-shadow:0 1.6cqw 3.4cqw rgba(0,0,0,.45);transition:rotate .6s cubic-bezier(.86,0,.07,1),border-color .32s cubic-bezier(.4,0,.2,1),box-shadow .32s cubic-bezier(.4,0,.2,1)}
+.yv-f img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.86,0,.07,1)}
+.yv-p{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:clamp(46px,4.6cqw,76px);aspect-ratio:1 / 1;border-radius:50%;background:rgba(6,17,28,.72);border:1px solid #9FE5CC;color:#9FE5CC;transition:background .32s cubic-bezier(.4,0,.2,1),color .32s cubic-bezier(.4,0,.2,1),scale .32s cubic-bezier(.4,0,.2,1)}
+.yv-small .yv-p{width:clamp(38px,3.3cqw,54px)}
+.yv-p svg{width:44%;margin-left:6%}
+.yv-t{position:absolute;right:.7cqw;bottom:.7cqw;padding:.2em .6em;background:rgba(6,17,28,.86);color:#ECE8DC;border-radius:3px}
+.yv:is(:hover,:focus-visible) .yv-f{rotate:0deg;border-color:#9FE5CC;box-shadow:0 0 3cqw rgba(159,229,204,.26)}
+.yv:is(:hover,:focus-visible) img{scale:1.04}
+.yv:is(:hover,:focus-visible) .yv-p{background:#9FE5CC;color:#06111C;scale:1.08}
+.yv-c{display:flex;flex-direction:column;align-items:flex-start;gap:.7cqw}
+.yv-k{color:#9FE5CC}
+.yv-n{font-size:clamp(20px,2.5cqw,40px);line-height:.98!important}
+.yv-small .yv-n{font-size:clamp(15px,1.55cqw,24px)}
+/* Highlights: links that play the talk */
+.ytl{display:inline-flex;align-items:center;gap:.55em;white-space:nowrap;border-bottom:1px solid #9FE5CC;font-weight:600;color:#ECE8DC}
+.ytl svg{width:.8em;height:.8em;flex:none;color:#9FE5CC}
+.ytl:is(:hover,:focus-visible){color:#9FE5CC}
+.b-awards .tkt .ytl{margin-top:.5em}
+.yvd{width:min(94vw,calc((100dvh - 120px) * 16 / 9));max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible}
+.yvd::backdrop{background:rgba(3,9,15,.9)}
+.yvd-f{aspect-ratio:16 / 9;background:#000;border:1px solid rgba(159,229,204,.5)}
+.yvd-f iframe{display:block;width:100%;height:100%;border:0}
+.yvd-x{position:absolute;right:0;top:-52px;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(236,232,220,.5);border-radius:50%;background:#06111C;color:#ECE8DC;font:400 24px/1 'Archivo',sans-serif;cursor:pointer}
+.yvd-x:is(:hover,:focus-visible){border-color:#9FE5CC;color:#9FE5CC}
+@media (max-width:860px){
+  .yvg{grid-template-columns:repeat(24,minmax(0,1fr));gap:38px 0}
+  .yv{gap:18px}.yv-c{gap:7px}
+  .yv:nth-child(1){--c:1 / 24}.yv:nth-child(2){--c:3 / 25;--y:0}
+  .yv:nth-child(3){--c:1 / 12;--y:14px}.yv:nth-child(4){--c:13 / 25;--y:0}
+  .yv:nth-child(5){--c:2 / 13;--y:0}.yv:nth-child(6){--c:15 / 25;--y:24px}
+  .yv:nth-child(even) .yv-c{padding-left:6px}
+  .yv-small .yv-p{width:38px}
+}
+
 /* Home: a short piece of each recommendation in a strip that slides (lib/said.ts, components/Carousel.tsx), linking to /testimonials */
 .b-home2 .tmh{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4cqw) / 3);gap:2cqw;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
 .b-home2 .tmh::-webkit-scrollbar{display:none}

@@ -42,6 +42,16 @@
    1080
   ]
  },
+ "canada-toronto-sign": {
+  "w": 1312,
+  "h": 820,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
+  ]
+ },
  "citizen-monitoring-network": {
   "w": 1032,
   "h": 774,
@@ -469,6 +479,16 @@
    1015
   ]
  },
+ "serenidade-app-cover": {
+  "w": 4063,
+  "h": 2344,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
+  ]
+ },
  "sesi-go-lab-sprint-brasilia": {
   "w": 1080,
   "h": 810,
@@ -499,6 +519,16 @@
    720,
    1280,
    1440
+  ]
+ },
+ "sport-climbing": {
+  "w": 770,
+  "h": 945,
+  "widths": [
+   180,
+   360,
+   720,
+   770
   ]
  },
  "sport-cycling-handlebar": {
@@ -545,6 +575,15 @@
    180,
    360,
    720
+  ]
+ },
+ "sport-slackline-park": {
+  "w": 460,
+  "h": 575,
+  "widths": [
+   180,
+   360,
+   460
   ]
  },
  "sport-snowboard-friends": {
@@ -633,6 +672,15 @@
    360,
    720,
    1080
+  ]
+ },
+ "talk-centeia-close": {
+  "w": 372,
+  "h": 372,
+  "widths": [
+   180,
+   360,
+   372
   ]
  },
  "talk-centeia-smart-cities": {
@@ -794,6 +842,16 @@
    1080
   ]
  },
+ "ufg-media-lab": {
+  "w": 2572,
+  "h": 1608,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
+  ]
+ },
  "ufg-teaching-lab": {
   "w": 1080,
   "h": 1080,
@@ -812,6 +870,76 @@
    360,
    720,
    1080
+  ]
+ },
+ "video-2013-arise": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
+  ]
+ },
+ "video-2014-conquer": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
+  ]
+ },
+ "video-2018-finale": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
+  ]
+ },
+ "video-canadian-dream": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
+  ]
+ },
+ "video-mont-tremblant": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
+  ]
+ },
+ "video-skydive-wedding": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
+  ]
+ },
+ "video-tedxgoiania": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   180,
+   360,
+   720,
+   1280
   ]
  },
  "vol-cmu-call": {

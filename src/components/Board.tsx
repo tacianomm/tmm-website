@@ -5,6 +5,7 @@ import parse, { attributesToProps, domToReact, Element, type DOMNode, type HTMLR
 import manifest from '../../content/img-manifest.json';
 import { heroHtml } from '@/lib/hero';
 import { saidHtml } from '@/lib/said';
+import { videosHtml } from '@/lib/videos';
 
 type Img = { w: number; h: number; widths: number[] };
 const images = manifest as Record<string, Img>;
@@ -34,6 +35,7 @@ function sizesFor(cls: string) {
   if (/\bab\b/.test(cls)) return '(max-width: 860px) 40vw, 17vw';          // the six photos at the top of About
   if (/\bfl\b/.test(cls)) return '(max-width: 860px) 78vw, 56vw';          // TEDx filmstrip on Awards: one large photo at a time
   if (/\btpi\b/.test(cls)) return '(max-width: 860px) 5vw, 3.2vw';          // tiny photos on the home timeline teaser
+  if (/\byvi\b/.test(cls)) return '(max-width: 860px) 92vw, 56vw';         // video covers on Me
   return DEFAULT_SIZES;
 }
 
@@ -95,5 +97,5 @@ export function readBoard(name: string) {
 
 /** One canvas board, served as static HTML from content/boards/<name>.html. */
 export default function Board({ name, className = '' }: { name: string; className?: string }) {
-  return <div className={`board b-${name} ${className}`} dangerouslySetInnerHTML={{ __html: boardHtml(heroHtml(name, readBoard(name)).replace('<!-- said: src/lib/said.ts -->', saidHtml), name !== 'home2') }} />;
+  return <div className={`board b-${name} ${className}`} dangerouslySetInnerHTML={{ __html: boardHtml(heroHtml(name, readBoard(name)).replace('<!-- said: src/lib/said.ts -->', saidHtml).replace('<!-- videos: src/lib/videos.ts -->', videosHtml), name !== 'home2') }} />;
 }

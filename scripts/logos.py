@@ -34,6 +34,9 @@ TALKS = [
     ('UFG Entrepreneurship Day', 'education/ufg.png', 'Entrepreneurship Day · 2017', ['Career and networking through LinkedIn']),
     ('IBM HackaTruck', 'talks/hackatruck.png', 'Sponsored by IBM · 2016', ['Is Silicon Valley really enchanted?']),
 ]
+# A talk that is on YouTube gets a link under its title; components/Videos.tsx plays it on the page
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4.2v15.6a.9.9 0 0 0 1.4.8l12.4-7.8a.9.9 0 0 0 0-1.6L7.4 3.4A.9.9 0 0 0 6 4.2z"/></svg>'
+WATCH = {'Is AI our fourth narcissistic wound?': ('FxUntehv7Og', 'Is AI our fourth narcissistic wound? TEDxGoiânia, in Portuguese')}
 # Talks given somewhere else than the 14 stages
 ELSEWHERE = [('State University of Goiás', 'talks/ueg.png', 'Trindade · 2017', ['In search of the enchanted Silicon Valley']),
              ('Goiânia City Hall', 'talks/goiania-city-hall.png', '2018', ['Agile project management with Scrum', 'User experience']),
@@ -66,7 +69,11 @@ def taught(m):    # Teaching: the logo at the left of the text, in place of the 
 def keep(t): return t.replace(' · ', ' ·&nbsp;')   # the dot stays with the year when the line wraps
 def cell(name, path, place, titles):
     mark = head_of(name, path) if path else f'<h3 class="tkn">{name}</h3>'
-    return f'<div class="tkc"><div class="tkl">{mark}</div><p class="m">{keep(place)}</p>' + ''.join(f'<p class="tkt">{t}</p>' for t in titles) + '</div>\n'
+    return f'<div class="tkc"><div class="tkl">{mark}</div><p class="m">{keep(place)}</p>' + ''.join(f'<p class="tkt">{t}{watch(t)}</p>' for t in titles) + '</div>\n'
+def watch(t):
+    if t not in WATCH: return ''
+    vid, title = WATCH[t]
+    return f'<br><a class="ytl" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" data-title="{title}">{PLAY}Watch it</a>'
 def talks(m):     # Teaching: the stages and the titles in one grid, each logo with the talk given there
     photo = re.search(r'<div class="grw">.*?</div>', m.group(0), re.S).group(0)
     return f'<div class="tkg rv">{photo}\n{"".join(cell(*t) for t in TALKS)}</div>\n<div class="tkg tka rv">{"".join(cell(*t) for t in ELSEWHERE)}</div>\n<p class="m tkp">The talks in Brazil were given in Portuguese. Titles translated.</p>\n'
