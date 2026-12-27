@@ -12,7 +12,14 @@
 .b-tm .tm-w strong{font-weight:600;font-size:clamp(15px,1.22cqw,18px)}
 .b-tm .tm-w .m{color:#B9C9C6;font-size:clamp(11px,.82cqw,12px);line-height:1.4}
 .b-tm .tm-w .tm-r{color:#8FA9A8}
+.b-tm .tm-at{position:absolute;top:1.8cqw;right:2.4cqw;display:flex;align-items:center;gap:1.2cqw;height:max(3.4cqw,40px)}
+.b-tm .tm-l{display:block;height:62%;width:auto;max-width:11cqw;object-fit:contain;object-position:right center}
+.b-tm .tm-l-ufg,.b-tm .tm-l-carnegie-mellon,.b-tm .tm-l-labtime{height:100%}
+.b-tm .tm-l-coupa{height:70%}
+.b-tm .tm-ln{font-size:max(1.5cqw,17px);color:#ECE8DC}
 @media (max-width:860px){
+  .b-tm .tm-at{top:14px;right:20px;gap:12px;height:40px}
+  .b-tm .tm-l{max-width:120px}
   .b-tm .tm{columns:1;margin-bottom:28px}
   .b-tm .tm-c{margin-bottom:16px;padding:22px 20px 18px;border-radius:14px}
   .b-tm .tm-c:hover{transform:none}

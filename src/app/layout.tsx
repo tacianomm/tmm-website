@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import '@/styles/backdrop.css';
 import '@/styles/site.css';
+import '@/styles/serenidade.css';
 import '@/styles/menu.css';
 import '@/styles/ambient.css';
 import '@/styles/footerfx.css';

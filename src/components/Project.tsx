@@ -19,7 +19,7 @@ export function Device({ kind, img, alt = '', label, w, ratio, lead = false }: M
   const pic = <Pic slug={img!} alt={alt} eager={lead} fetchPriority={lead ? 'high' : undefined} style={kind === 'frame' ? { aspectRatio: ratio ?? '4 / 3', objectPosition: 'center' } : { objectPosition: 'top left' }} />;
   if (kind === 'laptop') return <div className="lap dv" style={style}><div className="scr">{pic}</div><div className="base" /></div>;
   if (kind === 'monitor') return <div className="mon dv" style={style}><div className="scr">{pic}</div><div className="neck" /><div className="foot" /></div>;
-  if (kind === 'phone') return <div className="ph dv" style={style}>{pic}</div>;
+  if (kind === 'phone') return <div className="ph dv" style={ratio ? { ...style, aspectRatio: ratio } : style}>{pic}</div>;
   return <span className="dg" style={style}>{pic}</span>;
 }
 

@@ -1,0 +1,15 @@
+/* Serenidade: logo and app screens on Work, screens on the Entrepreneurship card on Me. Loaded after site.css (src/app/layout.tsx) */
+.b-work .bmh:has(.bm-serenidade){--bh:clamp(84px,8cqw,140px)}
+/* Serenidade on Work: three app screens, tilted and at different heights */
+.b-work .srp{display:flex;align-items:flex-start;width:44cqw;padding-left:.8cqw;padding-bottom:1.6cqw}
+.b-work .srp .ph{width:14.5cqw;aspect-ratio:750 / 1290;flex:none;position:relative}
+.b-work .srp .ph:nth-child(1){rotate:-5deg;margin-top:3.4cqw}
+.b-work .srp .ph:nth-child(2){z-index:1;margin-inline:-.7cqw}
+.b-work .srp .ph:nth-child(3){rotate:4deg;margin-top:5cqw}
+@media (max-width:860px){.b-work .srp{width:100%;justify-content:center;padding:6px 0 10px}.b-work .srp .ph{width:32%!important}.b-work .srp .ph:nth-child(2){margin-inline:-6px}}
+/* Entrepreneurship on Me: the Joinerii page and two Serenidade screens, in the 4:3 box of the other cards */
+.b-about .ent{position:relative;aspect-ratio:4 / 3}
+.b-about .ent .dg{position:absolute;left:0;top:0;width:84%!important}
+.b-about .ent .ph{position:absolute;width:23.5%!important;aspect-ratio:750 / 1290}
+.b-about .ent .ph:nth-child(2){right:26%;bottom:0;rotate:-4deg}
+.b-about .ent .ph:nth-child(3){right:1.2%;bottom:5%;rotate:3deg}

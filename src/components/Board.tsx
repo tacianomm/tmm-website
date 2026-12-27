@@ -36,6 +36,7 @@ function sizesFor(cls: string) {
   if (/\bfl\b/.test(cls)) return '(max-width: 860px) 78vw, 56vw';          // TEDx filmstrip on Awards: one large photo at a time
   if (/\btpi\b/.test(cls)) return '(max-width: 860px) 5vw, 3.2vw';          // tiny photos on the home timeline teaser
   if (/\byvi\b/.test(cls)) return '(max-width: 860px) 92vw, 56vw';         // video covers on Me
+  if (/\bsrs\b/.test(cls)) return '(max-width: 860px) 30vw, 15vw';         // Serenidade screens on Work
   return DEFAULT_SIZES;
 }
 

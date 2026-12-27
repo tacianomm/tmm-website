@@ -382,6 +382,17 @@
    1080
   ]
  },
+ "psychology-head-heart": {
+  "w": 1536,
+  "h": 1024,
+  "widths": [
+   180,
+   360,
+   720,
+   1280,
+   1536
+  ]
+ },
  "screen-ar-kickoff": {
   "w": 1200,
   "h": 750,
@@ -487,6 +498,46 @@
    360,
    720,
    1280
+  ]
+ },
+ "serenidade-goals": {
+  "w": 750,
+  "h": 1256,
+  "widths": [
+   180,
+   360,
+   720,
+   750
+  ]
+ },
+ "serenidade-home": {
+  "w": 750,
+  "h": 1290,
+  "widths": [
+   180,
+   360,
+   720,
+   750
+  ]
+ },
+ "serenidade-opening": {
+  "w": 750,
+  "h": 1290,
+  "widths": [
+   180,
+   360,
+   720,
+   750
+  ]
+ },
+ "serenidade-reminder": {
+  "w": 750,
+  "h": 1290,
+  "widths": [
+   180,
+   360,
+   720,
+   750
   ]
  },
  "sesi-go-lab-sprint-brasilia": {

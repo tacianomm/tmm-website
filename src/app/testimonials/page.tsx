@@ -32,6 +32,13 @@ export default function Page() {
               {items.map((t) => (
                 <figure className="tm-c rv" key={t.name}>
                   <span className="tm-q s" aria-hidden>“</span>
+                  {/* where Taciano worked or studied with the author; a name with no logo file stays written */}
+                  <span className="tm-at">
+                    {t.at.map((o) => 'logo' in o && o.logo
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img key={o.name} className={`tm-l tm-l-${o.logo.split('/')[1].split('.')[0]}`} src={`/img/logos/${o.logo}`} alt={o.name} loading="lazy" decoding="async" />
+                      : <span key={o.name} className="tm-ln k">{o.name}</span>)}
+                  </span>
                   <blockquote lang={t.lang} cite={LINKEDIN}>
                     {t.text.map((p, i) => <p className="b" key={i}>{p}</p>)}
                   </blockquote>

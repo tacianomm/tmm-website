@@ -10,7 +10,7 @@ SCHOOL = {'Udacity logo': 'udacity.svg', 'Carnegie Mellon logo': 'carnegie-mello
 SPECIAL = {'NodeJS': 'nodejs', '.NET': 'dotnet', 'CI/CD': 'ci-cd'}
 SOCIAL = {'linkedin.com/in/': 'linkedin', 'instagram.com/': 'instagram', 'youtube.com/': 'youtube', 'facebook.com/': 'facebook', 'goodreads.com/user/': 'goodreads'}
 # Company or school as written in the heading: its logo. No file for Serenidade or Sempreende yet, so they keep their written names
-NAMED = {'FutureSight Ventures': 'work/futuresight.svg', 'Arteria.AI': 'work/arteria.png', 'Edoo': 'work/edoo.svg', 'Staircase': 'work/staircase.png', 'Joinerii': 'work/joinerii.svg',
+NAMED = {'FutureSight Ventures': 'work/futuresight.svg', 'Arteria.AI': 'work/arteria.png', 'Edoo': 'work/edoo.svg', 'Staircase': 'work/staircase.png', 'Joinerii': 'work/joinerii.svg', 'Serenidade': 'work/serenidade.png',
          'George Brown College': 'work/george-brown.svg', 'Goiás Federal University': 'education/ufg.png'}
 # Short courses in the 'Also' line on Home: a small logo before the text
 COURSE = {'Project Leadership, PMI': 'pmi.png', 'Design Thinking Crash Course, Stanford': 'stanford.png'}
