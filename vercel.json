@@ -2,6 +2,11 @@
   "framework": "nextjs",
   "redirects": [
     {
+      "source": "/contact",
+      "destination": "/connect",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/me",
       "permanent": true

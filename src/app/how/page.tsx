@@ -161,7 +161,7 @@ export default function Page() {
           <ul className="hw-does hw-kit rv">{METHODS.map(([t, icon]) => <li key={t}><Ico name={icon} />{t}</li>)}</ul>
           <div className="hw-end rv">
             <Link className="k" href="/work">All the work, in detail ↗</Link>
-            <Link className="pill on" href="/contact">Let&apos;s talk ↗</Link>
+            <Link className="pill on" href="/connect">Let&apos;s talk ↗</Link>
           </div>
         </section>
         {renderHtml(readBoard('_footer'))}

@@ -34,7 +34,7 @@ ${projects.map((p) => `- [${p.meta.summary}](${url(`/work/${p.meta.slug}`)}): ${
 
 ## Contact
 
-- Contact page: ${url('/contact')}
+- Contact page: ${url('/connect')}
 - LinkedIn: ${SAME_AS[0]}
 - Also on: ${SAME_AS.slice(1).join(', ')}
 `;

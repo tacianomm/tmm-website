@@ -113,7 +113,7 @@ def desktop(b, base):
     for r in ROUTES:
         pg.goto(base + r, wait_until='load'); opens[r] = pg.evaluate("[...document.querySelectorAll('.board [data-bg]')].some(e=>e.dataset.bg==='green'&&e.offsetHeight&&e.getBoundingClientRect().top<innerHeight*.35)")
     got = {}
-    for r in ('/me', '/how', '/work', '/knowledge', '/highlights', '/timeline', '/testimonials', '/contact'):
+    for r in ('/me', '/how', '/work', '/knowledge', '/highlights', '/timeline', '/testimonials', '/connect'):
         pg.goto(base + '/', wait_until='load'); pg.wait_for_timeout(700); pg.locator(f'.board nav a[href="{r}"]').first.click(); pg.wait_for_timeout(120)
         got[r] = pg.evaluate("document.getElementById('sheet').dataset.c"); pg.wait_for_url('**' + r, timeout=8000)
     green = [r for r in ROUTES if opens[r]]

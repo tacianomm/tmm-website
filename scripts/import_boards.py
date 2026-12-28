@@ -8,7 +8,7 @@ if '--force' not in sys.argv: sys.exit('content/boards/ has been edited by hand 
 SRC = pathlib.Path(sys.argv[1]); ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOB = json.load(open(ROOT/'content/blob-map.json'))
 BOARDS = {'Main':'main','Home2':'home2','Work':'work','Timeline':'timeline','Learn':'education','Give':'awards','About':'about','Contact':'contact','Project':'project','Phone':'phone'}
-ROUTES = {'Main.dc.html':'/','Work.dc.html':'/work','Learn.dc.html':'/education','Give.dc.html':'/awards','Timeline.dc.html':'/timeline','About.dc.html':'/about','Contact.dc.html':'/contact','Project.dc.html':'/work/voice-agents'}
+ROUTES = {'Main.dc.html':'/','Work.dc.html':'/work','Learn.dc.html':'/education','Give.dc.html':'/awards','Timeline.dc.html':'/timeline','About.dc.html':'/about','Contact.dc.html':'/connect','Project.dc.html':'/work/voice-agents'}
 # (board keys, old, new, min count)
 COPY = [
  (['project'], 'The first greeting was losing 30 to 40% of callers. So the greeting was cut.', 'In one pilot, 30 to 40% of callers disengaged once the agent said it was an AI. The fixes: an honest greeting with a callback option, an SMS fallback and a faster handoff to a person.'),

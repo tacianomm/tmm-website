@@ -43,7 +43,7 @@ function sizesFor(cls: string) {
 /** Top menu: "[ About ]" and "Let's talk ↗" in parts, so src/styles/menu.css can move the brackets, the word and the arrow. The words stay the same. */
 const navHtml = (html: string) => html
   .replace(/>\[ ([^\]<]+) \]<\/a>/g, ' class="nl"><i>[</i> <span class="rw"><span class="rt" data-t="$1">$1</span></span> <i>]</i></a>')
-  .replace(/(<a href="\/contact" class="m)("[^>]*>)Let's talk ↗<\/a>/g, '$1 nt$2Let\'s talk <span class="rw"><span class="rt" data-t="↗">↗</span></span></a>');
+  .replace(/(<a href="\/connect" class="m)("[^>]*>)Let's talk ↗<\/a>/g, '$1 nt$2Let\'s talk <span class="rw"><span class="rt" data-t="↗">↗</span></span></a>');
 
 /**
  * Board markup to final HTML, as a string: images become pictures and outside links open in a new tab.

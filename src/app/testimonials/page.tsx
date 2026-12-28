@@ -56,7 +56,7 @@ export default function Page() {
             </div>
             <div className="hw-end rv">
               <a className="k" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Read them on LinkedIn ↗</a>
-              <Link className="pill on" href="/contact">Let&apos;s talk ↗</Link>
+              <Link className="pill on" href="/connect">Let&apos;s talk ↗</Link>
             </div>
           </section>
           {renderHtml(readBoard('_footer'))}

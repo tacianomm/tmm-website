@@ -22,7 +22,7 @@ export default function NotFound() {
           <div className="nf-go">
             <Link className="pill on" href="/work">See the work</Link>
             <Link className="pill" href="/timeline">Timeline</Link>
-            <Link className="pill" href="/contact">Contact</Link>
+            <Link className="pill" href="/connect">Contact</Link>
             <Link className="pill" href="/">Home</Link>
           </div>
         </section>

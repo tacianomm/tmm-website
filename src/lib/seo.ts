@@ -24,7 +24,7 @@ export const PAGES: { path: string; title: string; description: string }[] = [
   { path: '/knowledge', title: 'Education and skills', description: 'Learned in classrooms, sharpened in production: four degrees, a handful of short courses, and every skill mapped to the projects and roles that used it.' },
   { path: '/highlights', title: 'Awards and teaching', description: 'Awards earned, knowledge shared: a TED scholarship, a Fulbright scholarship, guest professor at George Brown College and eight TEDx events organized.' },
   { path: '/me', title: 'About', description: 'The person behind the professional: a product manager and educator in Toronto, and what I do outside work, from volunteering to sports.' },
-  { path: '/contact', title: 'Contact', description: "Let's connect. I'm always open to discussing product strategy, AI innovation, or educational opportunities. Based in Toronto." },
+  { path: '/connect', title: 'Contact', description: "Let's connect. I'm always open to discussing product strategy, AI innovation, or educational opportunities. Based in Toronto." },
 ];
 
 /** Title, description, canonical link and share card for one page. */

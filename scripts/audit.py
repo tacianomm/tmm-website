@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks on the built site (out/): sideways overflow and console errors at four widths,
 hidden content under reduced motion, internal links, and text set too small on phones.
-  audit.py            all routes          audit.py /highlights /contact   some routes"""
+  audit.py            all routes          audit.py /highlights /connect   some routes"""
 import sys, re, json, pathlib, os
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from shot import serve, ROOT

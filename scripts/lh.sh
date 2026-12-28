@@ -1,6 +1,6 @@
 #!/bin/bash
 # Lighthouse on the built site (out/), served with compression and clean URLs.  lh.sh <tag> [routes...]   (mobile, and desktop for /)
-cd "$(dirname "$0")/.." && TAG=${1:-run}; shift; ROUTES=${@:-/ /work /highlights /timeline /work/voice-agents /contact}
+cd "$(dirname "$0")/.." && TAG=${1:-run}; shift; ROUTES=${@:-/ /work /highlights /timeline /work/voice-agents /connect}
 OUTDIR=${LH_OUT:-/tmp/lh}; mkdir -p $OUTDIR
 cat > /tmp/serve.json <<J
 {"cleanUrls":true,"trailingSlash":false,"headers":[{"source":"**/*.@(avif|webp|woff2|js|css)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}]}
